@@ -31,12 +31,19 @@
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
 
+  function getLang() { return (window.__sedergLang) || 'es'; }
+  function burgerLabel(open) {
+    var l = getLang();
+    if (open) return l === 'ru' ? 'Закрыть меню' : (l === 'en' ? 'Close menu' : 'Cerrar menú');
+    return l === 'ru' ? 'Открыть меню' : (l === 'en' ? 'Open menu' : 'Abrir menú');
+  }
+
   function closeMenu() {
     if (!header || !burger || !nav) return;
     header.classList.remove('is-open');
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', 'Abrir menú');
+    burger.setAttribute('aria-label', burgerLabel(false));
   }
 
   if (burger && nav) {
@@ -44,7 +51,7 @@
       var open = nav.classList.toggle('is-open');
       header.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      burger.setAttribute('aria-label', burgerLabel(open));
     });
 
     nav.addEventListener('click', function (event) {
@@ -262,26 +269,28 @@
       var mensaje = fields.mensaje.value.trim();
       var valid = true;
 
+      var tr = function (k, fallback) { return (window.SEDERG_I18N && window.SEDERG_I18N.t(k, getLang())) || fallback; };
+
       if (nombre.length < 2) {
-        setError('nombre', 'Escriba su nombre para saber con quién hablo.');
+        setError('nombre', tr('ct.errName', 'Escriba su nombre para saber con quién hablo.'));
         valid = false;
       }
       if (contacto.length < 5) {
-        setError('contacto', 'Deje un WhatsApp o un email donde pueda responderle.');
+        setError('contacto', tr('ct.errContact', 'Deje un WhatsApp o un email donde pueda responderle.'));
         valid = false;
       }
       if (mensaje.length < 10) {
-        setError('mensaje', 'Cuénteme un poco más: al menos una frase sobre su proyecto.');
+        setError('mensaje', tr('ct.errMsg', 'Cuénteme un poco más: al menos una frase sobre su proyecto.'));
         valid = false;
       }
       if (!fields.consent.checked) {
-        setError('consent', 'Necesito su consentimiento para responderle.');
+        setError('consent', tr('ct.errConsent', 'Necesito su consentimiento para responderle.'));
         valid = false;
       }
 
       if (!valid) {
         if (status) {
-          status.textContent = 'Revise los campos marcados antes de enviar.';
+          status.textContent = tr('ct.errForm', 'Revise los campos marcados antes de enviar.');
           status.classList.add('is-error');
         }
         var firstError = form.querySelector('.has-error input, .has-error textarea, .has-error select');
@@ -301,7 +310,8 @@
       ].join('\n');
 
       var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
-      if (status) status.textContent = 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +53 6315 2212.';
+      var tr2 = function (k, fallback) { return (window.SEDERG_I18N && window.SEDERG_I18N.t(k, getLang())) || fallback; };
+      if (status) status.textContent = tr2('ct.opening', 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +53 6315 2212.');
 
       var opened = window.open(url, '_blank', 'noopener');
       if (!opened) window.location.href = url;

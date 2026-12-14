@@ -62,7 +62,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido"><span data-i18n="nav.skip">Saltar al contenido</span></a>
 
   <!-- Sprite de iconos -->
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -101,29 +101,41 @@
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
         </span>
-        <span class="brand__text"><strong>SEDERG</strong><small>Desarrollo web</small></span>
+        <span class="brand__text"><strong>SEDERG</strong><small data-i18n="brand.sub">Desarrollo web</small></span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#tarifas">Tarifas</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#faq">FAQ</a>
+      <nav class="nav" id="nav" aria-label="Navegación principal" data-i18n-aria="nav.aria">
+        <a href="#inicio" data-i18n="nav.home">Inicio</a>
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#tarifas" data-i18n="nav.pricing">Tarifas</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#proceso" data-i18n="nav.process">Proceso</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <div class="nav__mobile-extra">
           <a class="nav__mobile-phone" href="tel:+5363152212">+53 6315 2212</a>
-          <a class="btn btn--primary btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp</a>
+          <a class="btn btn--primary btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer" data-i18n="nav.whatsapp">Hablemos por WhatsApp</a>
         </div>
       </nav>
 
       <div class="header__actions">
-        <a class="icon-btn" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SEDERG"><svg class="ic ic--fill"><use href="#i-github"/></svg></a>
-        <a class="icon-btn" href="https://t.me/sederg" target="_blank" rel="noopener noreferrer" aria-label="Telegram de SEDERG"><svg class="ic ic--fill"><use href="#i-telegram"/></svg></a>
-        <a class="btn btn--primary btn--header" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer">
-          Hablemos <svg class="ic"><use href="#i-arrow"/></svg>
+        <div class="lang-select" id="lang-select">
+          <button class="lang-select__btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Seleccionar idioma">
+            <svg class="ic"><use href="#i-globe"/></svg>
+            <span class="lang-label" id="lang-current-label">ES</span>
+            <svg class="ic lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="lang-select__menu" id="lang-menu" role="listbox" aria-label="Idioma">
+            <button type="button" role="option" data-lang="es" class="is-active"><span class="lang-flag" aria-hidden="true">🇪🇸</span> Español</button>
+            <button type="button" role="option" data-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span> English</button>
+            <button type="button" role="option" data-lang="ru"><span class="lang-flag" aria-hidden="true">🇷🇺</span> Русский</button>
+          </div>
+        </div>
+        <a class="icon-btn" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SEDERG" data-i18n-aria="aria.github"><svg class="ic ic--fill"><use href="#i-github"/></svg></a>
+        <a class="icon-btn" href="https://t.me/sederg" target="_blank" rel="noopener noreferrer" aria-label="Telegram de SEDERG" data-i18n-aria="aria.telegram"><svg class="ic ic--fill"><use href="#i-telegram"/></svg></a>
+        <a class="btn btn--primary btn--header" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer" id="header-cta">
+          <span data-i18n="nav.cta">Hablemos</span> <svg class="ic"><use href="#i-arrow"/></svg>
         </a>
-        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" data-i18n-aria="nav.burger" aria-expanded="false" aria-controls="nav">
           <svg class="ic ic--menu"><use href="#i-menu"/></svg>
           <svg class="ic ic--close"><use href="#i-close"/></svg>
         </button>
@@ -137,16 +149,16 @@
       <div class="hero__deco" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="kicker"><span class="kicker__dot"></span> Diseño y desarrollo web · La Habana → el mundo</p>
-          <h1>Sitios web llave en mano que <span class="blue">trabajan por su negocio.</span></h1>
-          <p class="hero__sub">Del concepto al dominio: estructura, diseño, desarrollo, textos base, SEO y publicación. Usted se enfoca en su negocio; del resto me encargo yo.</p>
+          <p class="kicker"><span class="kicker__dot"></span> <span data-i18n="hero.kicker">Diseño y desarrollo web · La Habana → el mundo</span></p>
+          <h1 data-i18n-html="hero.title">Sitios web llave en mano que <span class="blue">trabajan por su negocio.</span></h1>
+          <p class="hero__sub" data-i18n="hero.sub">Del concepto al dominio: estructura, diseño, desarrollo, textos base, SEO y publicación. Usted se enfoca en su negocio; del resto me encargo yo.</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano.%20%C2%BFC%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">
-              Calcular mi proyecto <svg class="ic"><use href="#i-arrow"/></svg>
+              <span data-i18n="hero.cta1">Calcular mi proyecto</span> <svg class="ic"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn--ghost btn--lg" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn--ghost btn--lg" href="#proyectos" data-i18n="hero.cta2">Ver proyectos</a>
           </div>
-          <p class="hero__note">No necesita tener el diseño ni los textos listos. Conversamos, definimos la estructura y construimos sobre esa base.</p>
+          <p class="hero__note" data-i18n="hero.note">No necesita tener el diseño ni los textos listos. Conversamos, definimos la estructura y construimos sobre esa base.</p>
         </div>
 
         <div class="hero__visual" aria-hidden="true">
@@ -155,21 +167,21 @@
             <div class="browser__bar">
               <span class="browser__dots"><i></i><i></i><i></i></span>
               <span class="browser__url"><span class="browser__lock"></span> gutierrezsurl.com</span>
-              <span class="browser__live"><i></i> En línea</span>
+              <span class="browser__live"><i></i> <span data-i18n="hero.mock.live">En línea</span></span>
             </div>
             <div class="browser__page">
               <div class="mini-nav">
                 <span class="mini-logo">G</span>
-                <span>Inicio</span><span>Aluminio</span><span>Catálogo</span><span>Contacto</span>
+                <span data-i18n="hero.mock.home">Inicio</span><span data-i18n="hero.mock.alum">Aluminio</span><span data-i18n="hero.mock.catalog">Catálogo</span><span data-i18n="hero.mock.contact">Contacto</span>
                 <span class="mini-navbtn">WhatsApp</span>
               </div>
               <div class="mini-hero">
                 <div class="mini-hero__copy">
-                  <span class="mini-kicker">Aluminio a medida</span>
-                  <b>Espacios que se<br>abren a <em>su medida.</em></b>
+                  <span class="mini-kicker" data-i18n="hero.mock.kicker">Aluminio a medida</span>
+                  <b data-i18n-html="hero.mock.headline">Espacios que se<br>abren a <em>su medida.</em></b>
                   <span class="mini-line"></span>
                   <span class="mini-line mini-line--short"></span>
-                  <span class="mini-cta">Solicitar cotización <i>→</i></span>
+                  <span class="mini-cta" data-i18n-html="hero.mock.cta">Solicitar cotización <i>→</i></span>
                 </div>
                 <div class="mini-collage">
                   <span class="mini-img mini-img--1"></span>
@@ -178,35 +190,35 @@
                 </div>
               </div>
               <div class="mini-services">
-                <span><i></i> Ventanas</span>
-                <span><i></i> Puertas</span>
-                <span><i></i> Armarios</span>
-                <span><i></i> Fachadas</span>
+                <span data-i18n-html="hero.mock.s1"><i></i> Ventanas</span>
+                <span data-i18n-html="hero.mock.s2"><i></i> Puertas</span>
+                <span data-i18n-html="hero.mock.s3"><i></i> Armarios</span>
+                <span data-i18n-html="hero.mock.s4"><i></i> Fachadas</span>
               </div>
             </div>
           </div>
 
           <div class="float-card float-card--status">
             <span class="float-card__icon float-card__icon--green"><svg class="ic"><use href="#i-check"/></svg></span>
-            <span><b>Sitio publicado</b><small>Listo para recibir visitas</small></span>
+            <span><b data-i18n="hero.float.published">Sitio publicado</b><small data-i18n="hero.float.publishedSub">Listo para recibir visitas</small></span>
           </div>
           <div class="float-card float-card--speed">
             <span class="float-card__icon"><svg class="ic"><use href="#i-bolt"/></svg></span>
-            <span><b>Carga rápida</b><small>Optimizado desde el inicio</small></span>
+            <span><b data-i18n="hero.float.fast">Carga rápida</b><small data-i18n="hero.float.fastSub">Optimizado desde el inicio</small></span>
           </div>
           <div class="float-card float-card--mobile">
             <span class="float-card__icon"><svg class="ic"><use href="#i-mobile"/></svg></span>
-            <span><b>100 % adaptable</b><small>Móvil, tablet y escritorio</small></span>
+            <span><b data-i18n="hero.float.resp">100 % adaptable</b><small data-i18n="hero.float.respSub">Móvil, tablet y escritorio</small></span>
           </div>
         </div>
       </div>
 
       <div class="container">
         <ul class="trust-strip" aria-label="Ventajas del servicio">
-          <li><svg class="ic"><use href="#i-pen"/></svg> Diseño a medida</li>
-          <li><svg class="ic"><use href="#i-code"/></svg> Código propio y mantenible</li>
-          <li><svg class="ic"><use href="#i-bolt"/></svg> Entrega por etapas</li>
-          <li><svg class="ic"><use href="#i-users"/></svg> Trato directo con el desarrollador</li>
+          <li><svg class="ic"><use href="#i-pen"/></svg> <span data-i18n="trust.1">Diseño a medida</span></li>
+          <li><svg class="ic"><use href="#i-code"/></svg> <span data-i18n="trust.2">Código propio y mantenible</span></li>
+          <li><svg class="ic"><use href="#i-bolt"/></svg> <span data-i18n="trust.3">Entrega por etapas</span></li>
+          <li><svg class="ic"><use href="#i-users"/></svg> <span data-i18n="trust.4">Trato directo con el desarrollador</span></li>
         </ul>
       </div>
     </section>
@@ -215,53 +227,53 @@
     <section class="section" id="servicios">
       <div class="container">
         <div class="section-head">
-          <p class="kicker"><span class="kicker__num">01</span> Servicios</p>
-          <h2>Todo lo que necesita para<br class="br-desktop"> <span class="blue">tener presencia en internet.</span></h2>
-          <p class="lead">Desde una página enfocada en una campaña hasta un catálogo completo con panel de administración. El alcance se define según su negocio, no al revés.</p>
+          <p class="kicker"><span class="kicker__num">01</span> <span data-i18n="svc.kicker">Servicios</span></p>
+          <h2><span data-i18n-html="svc.title">Todo lo que necesita para<br class="br-desktop"> <span class="blue">tener presencia en internet.</span></span></h2>
+          <p class="lead" data-i18n="svc.lead">Desde una página enfocada en una campaña hasta un catálogo completo con panel de administración. El alcance se define según su negocio, no al revés.</p>
         </div>
 
         <div class="services-grid">
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-layout"/></svg></span>
             <span class="service-card__num">01</span>
-            <h3>Landing page</h3>
-            <p>Una sola página, enfocada en una acción: cotizar, reservar o escribir. Ideal para lanzamientos y campañas publicitarias.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20una%20landing%20page." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.1.title">Landing page</h3>
+            <p data-i18n="svc.1.desc">Una sola página, enfocada en una acción: cotizar, reservar o escribir. Ideal para lanzamientos y campañas publicitarias.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20una%20landing%20page." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-building"/></svg></span>
             <span class="service-card__num">02</span>
-            <h3>Sitio corporativo</h3>
-            <p>De 3 a 8 páginas para presentar su empresa, servicios, equipo y casos. La base digital que respalda su marca.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20sitio%20corporativo." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.2.title">Sitio corporativo</h3>
+            <p data-i18n="svc.2.desc">De 3 a 8 páginas para presentar su empresa, servicios, equipo y casos. La base digital que respalda su marca.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20sitio%20corporativo." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-cart"/></svg></span>
             <span class="service-card__num">03</span>
-            <h3>Catálogo o tienda</h3>
-            <p>Productos, categorías, fichas y consultas o pedidos. Con un panel para actualizar el contenido sin tocar código.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20cat%C3%A1logo%20o%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.3.title">Catálogo o tienda</h3>
+            <p data-i18n="svc.3.desc">Productos, categorías, fichas y consultas o pedidos. Con un panel para actualizar el contenido sin tocar código.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20cat%C3%A1logo%20o%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-refresh"/></svg></span>
             <span class="service-card__num">04</span>
-            <h3>Rediseño y migración</h3>
-            <p>Modernizo un sitio existente sin perder posiciones: nueva imagen, mejor velocidad, estructura y experiencia en móvil.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20redise%C3%B1ar%20mi%20sitio%20actual." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.4.title">Rediseño y migración</h3>
+            <p data-i18n="svc.4.desc">Modernizo un sitio existente sin perder posiciones: nueva imagen, mejor velocidad, estructura y experiencia en móvil.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20redise%C3%B1ar%20mi%20sitio%20actual." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-search"/></svg></span>
             <span class="service-card__num">05</span>
-            <h3>SEO técnico</h3>
-            <p>Metadatos, datos estructurados, sitemap, velocidad y accesibilidad para que los buscadores entiendan su contenido.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20SEO%20t%C3%A9cnico%20de%20mi%20sitio." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.5.title">SEO técnico</h3>
+            <p data-i18n="svc.5.desc">Metadatos, datos estructurados, sitemap, velocidad y accesibilidad para que los buscadores entiendan su contenido.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20SEO%20t%C3%A9cnico%20de%20mi%20sitio." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="service-card">
             <span class="service-card__icon"><svg class="ic"><use href="#i-wrench"/></svg></span>
             <span class="service-card__num">06</span>
-            <h3>Mantenimiento</h3>
-            <p>Actualizaciones, cambios de contenido, copias de seguridad y acompañamiento después del lanzamiento.</p>
-            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20necesito%20mantenimiento%20para%20mi%20sitio." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <h3 data-i18n="svc.6.title">Mantenimiento</h3>
+            <p data-i18n="svc.6.desc">Actualizaciones, cambios de contenido, copias de seguridad y acompañamiento después del lanzamiento.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20necesito%20mantenimiento%20para%20mi%20sitio." target="_blank" rel="noopener noreferrer"><span data-i18n="svc.cta">Solicitar</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
       </div>
@@ -272,49 +284,49 @@
       <div class="structure__bg" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head">
-          <p class="kicker"><span class="kicker__num">02</span> Estructura que genera confianza</p>
-          <h2>Una web clara que lleva<br class="br-desktop"> al visitante <span class="blue">paso a paso.</span></h2>
-          <p class="lead">No es un conjunto de bloques bonitos. Es un recorrido pensado para que la persona entienda su oferta, resuelva sus dudas y dé el siguiente paso.</p>
+          <p class="kicker"><span class="kicker__num">02</span> <span data-i18n="str.kicker">Estructura que genera confianza</span></p>
+          <h2><span data-i18n-html="str.title">Una web clara que lleva<br class="br-desktop"> al visitante <span class="blue">paso a paso.</span></span></h2>
+          <p class="lead" data-i18n="str.lead">No es un conjunto de bloques bonitos. Es un recorrido pensado para que la persona entienda su oferta, resuelva sus dudas y dé el siguiente paso.</p>
         </div>
 
         <div class="journey" role="list">
           <article class="journey__step" role="listitem">
             <span class="journey__icon"><svg class="ic"><use href="#i-spark"/></svg></span>
             <span class="journey__num">01</span>
-            <h3>Atención</h3>
-            <p>Un primer pantallazo que explica qué hace, para quién es y por qué importa.</p>
+            <h3 data-i18n="str.1.title">Atención</h3>
+            <p data-i18n="str.1.desc">Un primer pantallazo que explica qué hace, para quién es y por qué importa.</p>
           </article>
           <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
           <article class="journey__step" role="listitem">
             <span class="journey__icon"><svg class="ic"><use href="#i-chart"/></svg></span>
             <span class="journey__num">02</span>
-            <h3>Interés</h3>
-            <p>Beneficios concretos en lugar de listas interminables de características.</p>
+            <h3 data-i18n="str.2.title">Interés</h3>
+            <p data-i18n="str.2.desc">Beneficios concretos en lugar de listas interminables de características.</p>
           </article>
           <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
           <article class="journey__step" role="listitem">
             <span class="journey__icon"><svg class="ic"><use href="#i-shield"/></svg></span>
             <span class="journey__num">03</span>
-            <h3>Confianza</h3>
-            <p>Proyectos, experiencia, datos y pruebas que reducen la duda antes de contactar.</p>
+            <h3 data-i18n="str.3.title">Confianza</h3>
+            <p data-i18n="str.3.desc">Proyectos, experiencia, datos y pruebas que reducen la duda antes de contactar.</p>
           </article>
           <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
           <article class="journey__step" role="listitem">
             <span class="journey__icon"><svg class="ic"><use href="#i-rocket"/></svg></span>
             <span class="journey__num">04</span>
-            <h3>Deseo</h3>
-            <p>El resultado se vuelve tangible: cómo se ve su negocio después de dar el paso.</p>
+            <h3 data-i18n="str.4.title">Deseo</h3>
+            <p data-i18n="str.4.desc">El resultado se vuelve tangible: cómo se ve su negocio después de dar el paso.</p>
           </article>
           <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
           <article class="journey__step journey__step--accent" role="listitem">
             <span class="journey__icon"><svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></span>
             <span class="journey__num">05</span>
-            <h3>Contacto</h3>
-            <p>WhatsApp, formulario o llamada a un clic. Sin fricción y sin pasos innecesarios.</p>
+            <h3 data-i18n="str.5.title">Contacto</h3>
+            <p data-i18n="str.5.desc">WhatsApp, formulario o llamada a un clic. Sin fricción y sin pasos innecesarios.</p>
           </article>
         </div>
 
-        <p class="structure__caption">Cada bloque responde una pregunta y conduce al siguiente paso.</p>
+        <p class="structure__caption" data-i18n="str.caption">Cada bloque responde una pregunta y conduce al siguiente paso.</p>
       </div>
     </section>
 
@@ -323,8 +335,8 @@
       <div class="container">
         <div class="pricing__head">
           <div class="section-head">
-            <p class="kicker"><span class="kicker__num">03</span> Tarifas y alcance</p>
-            <h2>¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span></h2>
+            <p class="kicker"><span class="kicker__num">03</span> <span data-i18n="pr.kicker">Tarifas y alcance</span></p>
+            <h2><span data-i18n-html="pr.title">¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span></span></h2>
           </div>
           <p class="pricing__note">Precios de referencia en USD. El presupuesto final depende del alcance, las integraciones y los contenidos.</p>
         </div>
@@ -504,14 +516,14 @@
       <div class="cta__glow cta__glow--two" aria-hidden="true"></div>
       <div class="container cta__inner">
         <div class="cta__copy">
-          <p class="kicker kicker--light"><span class="kicker__num">06</span> Cuénteme su proyecto</p>
-          <h2>Hablemos de lo que<br> necesita <span class="blue-light">construir.</span></h2>
-          <p class="cta__lead">Respondo personalmente en menos de 24 horas laborables. Si aún no tiene todo definido, no se preocupe: lo vemos juntos y le propongo un camino concreto.</p>
+          <p class="kicker kicker--light"><span class="kicker__num">06</span> <span data-i18n="ct.kicker">Cuénteme su proyecto</span></p>
+          <h2><span data-i18n-html="ct.title">Hablemos de lo que<br> necesita <span class="blue-light">construir.</span></span></h2>
+          <p class="cta__lead" data-i18n="ct.lead">Respondo personalmente en menos de 24 horas laborables. Si aún no tiene todo definido, no se preocupe: lo vemos juntos y le propongo un camino concreto.</p>
 
           <ul class="cta__points">
-            <li><svg class="ic"><use href="#i-clock"/></svg><span><b>Respuesta rápida</b>Normalmente en menos de 24 h.</span></li>
-            <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Presupuesto sin compromiso</b>Alcance, precio y plazo claros.</span></li>
-            <li><svg class="ic"><use href="#i-users"/></svg><span><b>Trato directo</b>Habla con quien va a construir el sitio.</span></li>
+            <li><svg class="ic"><use href="#i-clock"/></svg><span><b data-i18n="ct.b1.t">Respuesta rápida</b><span data-i18n="ct.b1.d">Normalmente en menos de 24 h.</span></span></li>
+            <li><svg class="ic"><use href="#i-shield"/></svg><span><b data-i18n="ct.b2.t">Presupuesto sin compromiso</b><span data-i18n="ct.b2.d">Alcance, precio y plazo claros.</span></span></li>
+            <li><svg class="ic"><use href="#i-users"/></svg><span><b data-i18n="ct.b3.t">Trato directo</b><span data-i18n="ct.b3.d">Habla con quien va a construir el sitio.</span></span></li>
           </ul>
 
           <div class="cta__direct">
@@ -522,41 +534,41 @@
         </div>
 
         <div class="form-card">
-          <h3>Cuénteme qué necesita</h3>
-          <p>Complete los campos y el mensaje se abrirá en WhatsApp, listo para enviar.</p>
+          <h3 data-i18n="ct.formTitle">Cuénteme qué necesita</h3>
+          <p data-i18n="ct.formSub">Complete los campos y el mensaje se abrirá en WhatsApp, listo para enviar.</p>
           <form class="form" id="project-form" novalidate>
             <div class="field">
-              <label for="nombre">Su nombre <span aria-hidden="true">*</span></label>
+              <label for="nombre"><span data-i18n="ct.name">Nombre</span> <span aria-hidden="true">*</span></label>
               <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Ana Pérez" required>
               <span class="field__error" data-error-for="nombre" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="contacto-cliente">WhatsApp o email <span aria-hidden="true">*</span></label>
+              <label for="contacto-cliente"><span data-i18n="ct.contact">WhatsApp o email</span> <span aria-hidden="true">*</span></label>
               <input id="contacto-cliente" name="contacto" type="text" autocomplete="email" placeholder="Ej.: +53 5 123 4567 o ana@correo.com" required>
               <span class="field__error" data-error-for="contacto" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="tipo">Tipo de proyecto</label>
+              <label for="tipo" data-i18n="ct.type">Qué necesita</label>
               <select id="tipo" name="tipo">
-                <option value="">No estoy seguro todavía</option>
-                <option>Landing page</option>
-                <option>Sitio corporativo</option>
-                <option>Catálogo o tienda</option>
-                <option>Rediseño de un sitio existente</option>
-                <option>SEO técnico o mantenimiento</option>
+                <option value="" data-i18n="ct.type0">Seleccione una opción</option>
+                <option data-i18n="ct.type1">Landing page</option>
+                <option data-i18n="ct.type2">Sitio corporativo</option>
+                <option data-i18n="ct.type3">Catálogo / tienda</option>
+                <option data-i18n="ct.type4">Rediseño</option>
+                <option data-i18n="ct.type5">Otro / no estoy seguro</option>
               </select>
             </div>
             <div class="field">
-              <label for="mensaje">Cuénteme un poco más <span aria-hidden="true">*</span></label>
+              <label for="mensaje"><span data-i18n="ct.msg">Cuénteme brevemente</span> <span aria-hidden="true">*</span></label>
               <textarea id="mensaje" name="mensaje" rows="4" placeholder="Qué hace su negocio, qué necesita y para cuándo lo necesita." required></textarea>
               <span class="field__error" data-error-for="mensaje" aria-live="polite"></span>
             </div>
             <label class="consent">
               <input id="consent" name="consent" type="checkbox" required>
-              <span>Acepto que mis datos se usen únicamente para responder a esta consulta. <a href="privacidad.html">Política de privacidad</a>.</span>
+              <span><span data-i18n="ct.consent">Acepto que SEDERG use estos datos para responder a mi consulta.</span> <a href="privacidad.html" data-i18n="ct.privacy">Política de privacidad</a>.</span>
             </label>
             <span class="field__error" data-error-for="consent" aria-live="polite"></span>
-            <button class="btn btn--primary btn--lg form__submit" type="submit">Enviar por WhatsApp <svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></button>
+            <button class="btn btn--primary btn--lg form__submit" type="submit"><span data-i18n="ct.submit">Enviar por WhatsApp</span> <svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></button>
             <p class="form__status" id="form-status" role="status"></p>
           </form>
         </div>
@@ -568,24 +580,24 @@
       <div class="included__deco" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head">
-          <p class="kicker"><span class="kicker__num">07</span> Qué incluye</p>
-          <h2>Un sitio web<br class="br-desktop"> <span class="blue">completo, no solo bonito.</span></h2>
-          <p class="lead">Estas son las piezas que normalmente forman parte de un proyecto llave en mano. El alcance exacto se adapta a su caso.</p>
+          <p class="kicker"><span class="kicker__num">07</span> <span data-i18n="inc.kicker">Qué incluye</span></p>
+          <h2><span data-i18n-html="inc.title">Un sitio web<br class="br-desktop"> <span class="blue">completo, no solo bonito.</span></span></h2>
+          <p class="lead" data-i18n="inc.lead">Estas son las piezas que normalmente forman parte de un proyecto llave en mano. El alcance exacto se adapta a su caso.</p>
         </div>
 
         <div class="included-grid">
-          <article class="included-card"><span>01</span><h3>Análisis del negocio</h3><p>Producto, público, competencia y objetivo del sitio.</p></article>
-          <article class="included-card"><span>02</span><h3>Arquitectura del sitio</h3><p>Qué páginas existen y cómo se conectan entre sí.</p></article>
-          <article class="included-card"><span>03</span><h3>Prototipo de bloques</h3><p>Estructura y jerarquía antes del diseño visual.</p></article>
-          <article class="included-card"><span>04</span><h3>Diseño UX/UI</h3><p>Identidad, tipografía, color y componentes consistentes.</p></article>
-          <article class="included-card"><span>05</span><h3>Desarrollo a medida</h3><p>Código propio, rápido y fácil de mantener.</p></article>
-          <article class="included-card"><span>06</span><h3>Adaptación móvil</h3><p>Experiencia cuidada en teléfono, tablet y escritorio.</p></article>
-          <article class="included-card"><span>07</span><h3>Formularios y avisos</h3><p>Contacto por WhatsApp, email o el canal que prefiera.</p></article>
-          <article class="included-card"><span>08</span><h3>Integraciones</h3><p>Analítica, redes, mapas, pagos o herramientas del negocio.</p></article>
-          <article class="included-card"><span>09</span><h3>SEO técnico</h3><p>Metadatos, datos estructurados, sitemap y buenas URLs.</p></article>
-          <article class="included-card"><span>10</span><h3>Analítica</h3><p>Medición de visitas y acciones para saber qué funciona.</p></article>
-          <article class="included-card"><span>11</span><h3>Publicación y dominio</h3><p>Puesta en línea, certificado HTTPS y accesos a su nombre.</p></article>
-          <article class="included-card"><span>12</span><h3>Capacitación</h3><p>Una guía breve para que pueda mover el contenido básico.</p></article>
+          <article class="included-card"><span>01</span><h3 data-i18n="inc.1.t">Análisis del negocio</h3><p data-i18n="inc.1.d">Producto, público, competencia y objetivo del sitio.</p></article>
+          <article class="included-card"><span>02</span><h3 data-i18n="inc.2.t">Arquitectura del sitio</h3><p data-i18n="inc.2.d">Qué páginas existen y cómo se conectan entre sí.</p></article>
+          <article class="included-card"><span>03</span><h3 data-i18n="inc.3.t">Prototipo de bloques</h3><p data-i18n="inc.3.d">Estructura y jerarquía antes del diseño visual.</p></article>
+          <article class="included-card"><span>04</span><h3 data-i18n="inc.4.t">Diseño UX/UI</h3><p data-i18n="inc.4.d">Identidad, tipografía, color y componentes consistentes.</p></article>
+          <article class="included-card"><span>05</span><h3 data-i18n="inc.5.t">Desarrollo a medida</h3><p data-i18n="inc.5.d">Código propio, rápido y fácil de mantener.</p></article>
+          <article class="included-card"><span>06</span><h3 data-i18n="inc.6.t">Adaptación móvil</h3><p data-i18n="inc.6.d">Experiencia cuidada en teléfono, tablet y escritorio.</p></article>
+          <article class="included-card"><span>07</span><h3 data-i18n="inc.7.t">Formularios y avisos</h3><p data-i18n="inc.7.d">Contacto por WhatsApp, email o el canal que prefiera.</p></article>
+          <article class="included-card"><span>08</span><h3 data-i18n="inc.8.t">Integraciones</h3><p data-i18n="inc.8.d">Analítica, redes, mapas, pagos o herramientas del negocio.</p></article>
+          <article class="included-card"><span>09</span><h3 data-i18n="inc.9.t">SEO técnico</h3><p data-i18n="inc.9.d">Metadatos, datos estructurados, sitemap y buenas URLs.</p></article>
+          <article class="included-card"><span>10</span><h3 data-i18n="inc.10.t">Analítica</h3><p data-i18n="inc.10.d">Medición de visitas y acciones para saber qué funciona.</p></article>
+          <article class="included-card"><span>11</span><h3 data-i18n="inc.11.t">Publicación y dominio</h3><p data-i18n="inc.11.d">Puesta en línea, certificado HTTPS y accesos a su nombre.</p></article>
+          <article class="included-card"><span>12</span><h3 data-i18n="inc.12.t">Capacitación</h3><p data-i18n="inc.12.d">Una guía breve para que pueda mover el contenido básico.</p></article>
         </div>
       </div>
     </section>
@@ -594,18 +606,18 @@
     <section class="section why">
       <div class="container">
         <div class="session-head">
-          <p class="kicker"><span class="kicker__num">08</span> Por qué SEDERG</p>
-          <h2>Tecnología moderna,<br class="br-desktop"> <span class="blue">trato de persona.</span></h2>
-          <p class="lead">No hay una agencia detrás de varias capas de intermediarios. Hay un ingeniero de software que diseña, construye y responde por lo que entrega.</p>
+          <p class="kicker"><span class="kicker__num">08</span> <span data-i18n="why.kicker">Por qué SEDERG</span></p>
+          <h2><span data-i18n-html="why.title">Tecnología moderna,<br class="br-desktop"> <span class="blue">trato de persona.</span></span></h2>
+          <p class="lead" data-i18n="why.lead">No hay una agencia detrás de varias capas de intermediarios. Hay un ingeniero de software que diseña, construye y responde por lo que entrega.</p>
         </div>
 
         <div class="why-grid">
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-users"/></svg></span><h3>Trato directo</h3><p>Habla siempre con la misma persona: quien toma las decisiones técnicas y construye el sitio.</p></article>
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Diseño propio</h3><p>Nada de plantillas rígidas repetidas. La estructura y la imagen se piensan para su negocio.</p></article>
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-code"/></svg></span><h3>Código mantenible</h3><p>Astro, React, TypeScript y Tailwind. Un sitio que otro desarrollador puede entender y ampliar.</p></article>
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-bolt"/></svg></span><h3>Rendimiento</h3><p>Sitios estáticos cuando es posible: rápida carga, menos mantenimiento y mejor experiencia.</p></article>
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Transparencia</h3><p>Alcance, precio y plazos por escrito. Pagos por etapas y sin costes escondidos.</p></article>
-          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-wrench"/></svg></span><h3>Acompañamiento</h3><p>Soporte después del lanzamiento para ajustes, contenido y dudas reales del día a día.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-users"/></svg></span><h3 data-i18n="why.1.t">Trato directo</h3><p data-i18n="why.1.d">Habla siempre con la misma persona: quien toma las decisiones técnicas y construye el sitio.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-pen"/></svg></span><h3 data-i18n="why.2.t">Diseño propio</h3><p data-i18n="why.2.d">Nada de plantillas rígidas repetidas. La estructura y la imagen se piensan para su negocio.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-code"/></svg></span><h3 data-i18n="why.3.t">Código mantenible</h3><p data-i18n="why.3.d">Astro, React, TypeScript y Tailwind. Un sitio que otro desarrollador puede entender y ampliar.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-bolt"/></svg></span><h3 data-i18n="why.4.t">Rendimiento</h3><p data-i18n="why.4.d">Sitios estáticos cuando es posible: rápida carga, menos mantenimiento y mejor experiencia.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-shield"/></svg></span><h3 data-i18n="why.5.t">Transparencia</h3><p data-i18n="why.5.d">Alcance, precio y plazos por escrito. Pagos por etapas y sin costes escondidos.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-wrench"/></svg></span><h3 data-i18n="why.6.t">Acompañamiento</h3><p data-i18n="why.6.d">Soporte después del lanzamiento para ajustes, contenido y dudas reales del día a día.</p></article>
         </div>
 
         <div class="stack-strip">
@@ -685,12 +697,12 @@
         <div>
           <p class="kicker"><span class="kicker__num">10</span> Siguiente paso</p>
           <h2>¿Tiene un proyecto<br> en mente? <span class="blue">Hagámoslo real.</span></h2>
-          <p>Cuénteme qué necesita. Le respondo con una propuesta clara, sin compromiso y sin tecnicismos innecesarios.</p>
+          <p data-i18n="fcta.sub">Cuénteme qué necesita. Le respondo con una propuesta clara, sin compromiso y sin tecnicismos innecesarios.</p>
         </div>
         <div class="final-cta__actions">
-          <a class="btn btn--primary btn--lg" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20hablar%20de%20mi%20proyecto%20web." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <svg class="ic"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost btn--lg" href="mailto:sederg01@gmail.com">Enviar un email</a>
-          <span class="final-cta__small">O escríbame a <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a> en Telegram</span>
+          <a class="btn btn--primary btn--lg" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20hablar%20de%20mi%20proyecto%20web." target="_blank" rel="noopener noreferrer"><span data-i18n="fcta.btn1">Escribir por WhatsApp</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="mailto:sederg01@gmail.com" data-i18n="fcta.btn2">Enviar un email</a>
+          <span class="final-cta__small"><span data-i18n-html="fcta.small">O escríbame a <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a> en Telegram</span></span>
         </div>
       </div>
     </section>
@@ -703,34 +715,34 @@
           <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
           <span class="brand__text"><strong>SEDERG</strong><small>Desarrollo web</small></span>
         </a>
-        <p>Sitios web llave en mano para negocios que quieren presentarse bien y recibir contactos reales.</p>
-        <p class="footer__location"><svg class="ic"><use href="#i-globe"/></svg> La Habana, Cuba · Trabajo remoto</p>
+        <p data-i18n="ft.tag">Sitios web llave en mano para negocios que quieren presentarse bien y recibir contactos reales.</p>
+        <p class="footer__location"><svg class="ic"><use href="#i-globe"/></svg> <span data-i18n="ft.location">La Habana, Cuba · Trabajo remoto</span></p>
       </div>
 
       <div class="footer__col">
-        <h3>Servicios</h3>
+        <h3 data-i18n="ft.services">Servicios</h3>
         <ul>
-          <li><a href="#servicios">Landing page</a></li>
-          <li><a href="#servicios">Sitio corporativo</a></li>
-          <li><a href="#servicios">Catálogo o tienda</a></li>
-          <li><a href="#servicios">Rediseño y SEO</a></li>
-          <li><a href="#servicios">Mantenimiento</a></li>
+          <li><a href="#servicios" data-i18n="ft.s1">Landing page</a></li>
+          <li><a href="#servicios" data-i18n="ft.s2">Sitio corporativo</a></li>
+          <li><a href="#servicios" data-i18n="ft.s3">Catálogo o tienda</a></li>
+          <li><a href="#servicios" data-i18n="ft.s4">Rediseño y SEO</a></li>
+          <li><a href="#servicios" data-i18n="ft.s5">Mantenimiento</a></li>
         </ul>
       </div>
 
       <div class="footer__col">
-        <h3>Navegación</h3>
+        <h3 data-i18n="ft.nav">Navegación</h3>
         <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#tarifas">Tarifas</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#proceso">Proceso</a></li>
-          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="#tarifas" data-i18n="nav.pricing">Tarifas</a></li>
+          <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+          <li><a href="#proceso" data-i18n="nav.process">Proceso</a></li>
+          <li><a href="#faq" data-i18n="ft.faq">Preguntas frecuentes</a></li>
         </ul>
       </div>
 
       <div class="footer__col">
-        <h3>Contacto</h3>
+        <h3 data-i18n="ft.contact">Contacto</h3>
         <ul class="footer__contact">
           <li><a href="mailto:sederg01@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> sederg01@gmail.com</a></li>
           <li><a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-whatsapp"/></svg> +53 6315 2212</a></li>
@@ -741,17 +753,44 @@
     </div>
 
     <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> SEDERG · Todos los derechos reservados.</p>
-      <p><a href="privacidad.html">Política de privacidad</a> · Hecho con criterio, desde Cuba hacia el mundo.</p>
+      <p>© <span id="year">2026</span> SEDERG · <span data-i18n="ft.rights">Todos los derechos reservados.</span></p>
+      <p><a href="privacidad.html" data-i18n="ft.privacy">Política de privacidad</a> · <span data-i18n="ft.made">Hecho con criterio, desde Cuba hacia el mundo.</span></p>
     </div>
   </footer>
 
-  <a class="chat-widget" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20su%20portafolio%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir a SEDERG por WhatsApp">
-    <span class="chat-widget__avatar">S</span>
-    <span class="chat-widget__text"><b>SEDERG</b><small><i></i> En línea · respondo pronto</small></span>
-    <span class="chat-widget__go"><svg class="ic"><use href="#i-arrow"/></svg></span>
-  </a>
+  <!-- Chatbot -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Abrir chat de ayuda" aria-expanded="false" aria-controls="chat-panel">
+    <span class="chat-fab__avatar">S</span>
+    <span class="chat-fab__text">
+      <b>SEDERG</b>
+      <small><i></i> <span data-i18n="chat.fabStatus">En línea · respondo pronto</span></small>
+    </span>
+    <span class="chat-fab__close" aria-hidden="true"><svg class="ic"><use href="#i-close"/></svg></span>
+  </button>
 
+  <div class="chat-panel" id="chat-panel" aria-hidden="true" role="dialog" aria-label="Chat con SEDERG">
+    <div class="chat-panel__head">
+      <div class="chat-panel__head-avatar">S</div>
+      <div>
+        <b data-i18n="chat.title">Asistente de SEDERG</b>
+        <small data-i18n="chat.subtitle">Respuestas rápidas sobre el servicio</small>
+      </div>
+    </div>
+    <div class="chat-panel__body" id="chat-body" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-panel__input" id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Escriba su pregunta..." aria-label="Escriba su pregunta" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.inputAria">
+      <button class="chat-send" type="submit" aria-label="Enviar" data-i18n-aria="chat.send">
+        <svg class="ic"><use href="#i-arrow"/></svg>
+      </button>
+    </form>
+    <div class="chat-panel__foot">
+      <span data-i18n="chat.footer">¿Prefiere hablar con una persona?</span>
+      <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer" data-i18n="chat.whatsappLink">WhatsApp</a>
+    </div>
+  </div>
+
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
