@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitios web llave en mano | SEDERG · Desarrollo web</title>
+  <meta name="description" content="Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $299 USD. Contacto directo por WhatsApp, Telegram o email.">
+  <meta name="author" content="SEDERG">
+  <meta name="theme-color" content="#0b68fd">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://sedergsoft.github.io/portafolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SEDERG · Desarrollo web">
+  <meta property="og:title" content="Sitios web llave en mano que trabajan por su negocio | SEDERG">
+  <meta property="og:description" content="Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $299 USD.">
+  <meta property="og:url" content="https://sedergsoft.github.io/portafolio/">
+  <meta property="og:image" content="https://sedergsoft.github.io/portafolio/assets/og-sederg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SEDERG · Sitios web llave en mano">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitios web llave en mano | SEDERG">
+  <meta name="twitter:description" content="Diseño y desarrollo web a medida. Del concepto al dominio. Desde $299 USD.">
+  <meta name="twitter:image" content="https://sedergsoft.github.io/portafolio/assets/og-sederg.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SEDERG · Desarrollo web",
+    "description": "Diseño y desarrollo de sitios web llave en mano: landing pages, sitios corporativos, catálogos y tiendas en línea.",
+    "url": "https://sedergsoft.github.io/portafolio/",
+    "email": "sederg01@gmail.com",
+    "telephone": "+53 6315 2212",
+    "priceRange": "$299 - $1,190+ USD",
+    "areaServed": "Mundial",
+    "address": { "@type": "PostalAddress", "addressLocality": "La Habana", "addressCountry": "CU" },
+    "sameAs": [
+      "https://github.com/sedergsoft",
+      "https://t.me/sederg",
+      "https://wa.me/5363152212"
+    ],
+    "knowsAbout": ["Astro", "React", "TypeScript", "Tailwind CSS", "PHP", "Yii2", "PostgreSQL", "SEO técnico"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de desarrollo web",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitio web llave en mano" }, "priceCurrency": "USD", "price": "299" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa a medida" }, "priceCurrency": "USD", "price": "599" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Catálogo o tienda en línea" }, "priceCurrency": "USD", "price": "1190" }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Sprite de iconos -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 3-1 4-1 4s1 0 4-1"/><path d="M9 15l-3-3c4-6 8-9 15-9 0 7-3 11-9 15l-3-3z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M9 21V9"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.8h8.2a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M7 17V9M12 17V5M17 17v-5"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="8" r="3"/><path d="M22 21c0-3-2-5-5-5.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.2 16.8L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A8 8 0 1 1 12 20z"/><path d="M16.6 14c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.2.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.9 4.3L18.6 20c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8L17.8 7c.4-.3-.1-.5-.6-.2L6.5 13.3l-4.6-1.4c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.8.8z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#inicio" class="brand" aria-label="SEDERG, desarrollo web — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand__text"><strong>SEDERG</strong><small>Desarrollo web</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#tarifas">Tarifas</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav__mobile-extra">
+          <a class="nav__mobile-phone" href="tel:+5363152212">+53 6315 2212</a>
+          <a class="btn btn--primary btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-btn" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SEDERG"><svg class="ic ic--fill"><use href="#i-github"/></svg></a>
+        <a class="icon-btn" href="https://t.me/sederg" target="_blank" rel="noopener noreferrer" aria-label="Telegram de SEDERG"><svg class="ic ic--fill"><use href="#i-telegram"/></svg></a>
+        <a class="btn btn--primary btn--header" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer">
+          Hablemos <svg class="ic"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <svg class="ic ic--menu"><use href="#i-menu"/></svg>
+          <svg class="ic ic--close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__deco" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__dot"></span> Diseño y desarrollo web · La Habana → el mundo</p>
+          <h1>Sitios web llave en mano que <span class="blue">trabajan por su negocio.</span></h1>
+          <p class="hero__sub">Del concepto al dominio: estructura, diseño, desarrollo, textos base, SEO y publicación. Usted se enfoca en su negocio; del resto me encargo yo.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano.%20%C2%BFC%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">
+              Calcular mi proyecto <svg class="ic"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#proyectos">Ver proyectos</a>
+          </div>
+          <p class="hero__note">No necesita tener el diseño ni los textos listos. Conversamos, definimos la estructura y construimos sobre esa base.</p>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__ring"></div>
+          <div class="browser">
+            <div class="browser__bar">
+              <span class="browser__dots"><i></i><i></i><i></i></span>
+              <span class="browser__url"><span class="browser__lock"></span> gutierrezsurl.com</span>
+              <span class="browser__live"><i></i> En línea</span>
+            </div>
+            <div class="browser__page">
+              <div class="mini-nav">
+                <span class="mini-logo">G</span>
+                <span>Inicio</span><span>Aluminio</span><span>Catálogo</span><span>Contacto</span>
+                <span class="mini-navbtn">WhatsApp</span>
+              </div>
+              <div class="mini-hero">
+                <div class="mini-hero__copy">
+                  <span class="mini-kicker">Aluminio a medida</span>
+                  <b>Espacios que se<br>abren a <em>su medida.</em></b>
+                  <span class="mini-line"></span>
+                  <span class="mini-line mini-line--short"></span>
+                  <span class="mini-cta">Solicitar cotización <i>→</i></span>
+                </div>
+                <div class="mini-collage">
+                  <span class="mini-img mini-img--1"></span>
+                  <span class="mini-img mini-img--2"></span>
+                  <span class="mini-img mini-img--3"></span>
+                </div>
+              </div>
+              <div class="mini-services">
+                <span><i></i> Ventanas</span>
+                <span><i></i> Puertas</span>
+                <span><i></i> Armarios</span>
+                <span><i></i> Fachadas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--status">
+            <span class="float-card__icon float-card__icon--green"><svg class="ic"><use href="#i-check"/></svg></span>
+            <span><b>Sitio publicado</b><small>Listo para recibir visitas</small></span>
+          </div>
+          <div class="float-card float-card--speed">
+            <span class="float-card__icon"><svg class="ic"><use href="#i-bolt"/></svg></span>
+            <span><b>Carga rápida</b><small>Optimizado desde el inicio</small></span>
+          </div>
+          <div class="float-card float-card--mobile">
+            <span class="float-card__icon"><svg class="ic"><use href="#i-mobile"/></svg></span>
+            <span><b>100 % adaptable</b><small>Móvil, tablet y escritorio</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="trust-strip" aria-label="Ventajas del servicio">
+          <li><svg class="ic"><use href="#i-pen"/></svg> Diseño a medida</li>
+          <li><svg class="ic"><use href="#i-code"/></svg> Código propio y mantenible</li>
+          <li><svg class="ic"><use href="#i-bolt"/></svg> Entrega por etapas</li>
+          <li><svg class="ic"><use href="#i-users"/></svg> Trato directo con el desarrollador</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="kicker__num">01</span> Servicios</p>
+          <h2>Todo lo que necesita para<br class="br-desktop"> <span class="blue">tener presencia en internet.</span></h2>
+          <p class="lead">Desde una página enfocada en una campaña hasta un catálogo completo con panel de administración. El alcance se define según su negocio, no al revés.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-layout"/></svg></span>
+            <span class="service-card__num">01</span>
+            <h3>Landing page</h3>
+            <p>Una sola página, enfocada en una acción: cotizar, reservar o escribir. Ideal para lanzamientos y campañas publicitarias.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20una%20landing%20page." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-building"/></svg></span>
+            <span class="service-card__num">02</span>
+            <h3>Sitio corporativo</h3>
+            <p>De 3 a 8 páginas para presentar su empresa, servicios, equipo y casos. La base digital que respalda su marca.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20sitio%20corporativo." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-cart"/></svg></span>
+            <span class="service-card__num">03</span>
+            <h3>Catálogo o tienda</h3>
+            <p>Productos, categorías, fichas y consultas o pedidos. Con un panel para actualizar el contenido sin tocar código.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20un%20cat%C3%A1logo%20o%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-refresh"/></svg></span>
+            <span class="service-card__num">04</span>
+            <h3>Rediseño y migración</h3>
+            <p>Modernizo un sitio existente sin perder posiciones: nueva imagen, mejor velocidad, estructura y experiencia en móvil.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20redise%C3%B1ar%20mi%20sitio%20actual." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-search"/></svg></span>
+            <span class="service-card__num">05</span>
+            <h3>SEO técnico</h3>
+            <p>Metadatos, datos estructurados, sitemap, velocidad y accesibilidad para que los buscadores entiendan su contenido.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20SEO%20t%C3%A9cnico%20de%20mi%20sitio." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service-card">
+            <span class="service-card__icon"><svg class="ic"><use href="#i-wrench"/></svg></span>
+            <span class="service-card__num">06</span>
+            <h3>Mantenimiento</h3>
+            <p>Actualizaciones, cambios de contenido, copias de seguridad y acompañamiento después del lanzamiento.</p>
+            <a href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20necesito%20mantenimiento%20para%20mi%20sitio." target="_blank" rel="noopener noreferrer">Solicitar <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTRUCTURA -->
+    <section class="section section--tint structure">
+      <div class="structure__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="kicker__num">02</span> Estructura que genera confianza</p>
+          <h2>Una web clara que lleva<br class="br-desktop"> al visitante <span class="blue">paso a paso.</span></h2>
+          <p class="lead">No es un conjunto de bloques bonitos. Es un recorrido pensado para que la persona entienda su oferta, resuelva sus dudas y dé el siguiente paso.</p>
+        </div>
+
+        <div class="journey" role="list">
+          <article class="journey__step" role="listitem">
+            <span class="journey__icon"><svg class="ic"><use href="#i-spark"/></svg></span>
+            <span class="journey__num">01</span>
+            <h3>Atención</h3>
+            <p>Un primer pantallazo que explica qué hace, para quién es y por qué importa.</p>
+          </article>
+          <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
+          <article class="journey__step" role="listitem">
+            <span class="journey__icon"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <span class="journey__num">02</span>
+            <h3>Interés</h3>
+            <p>Beneficios concretos en lugar de listas interminables de características.</p>
+          </article>
+          <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
+          <article class="journey__step" role="listitem">
+            <span class="journey__icon"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <span class="journey__num">03</span>
+            <h3>Confianza</h3>
+            <p>Proyectos, experiencia, datos y pruebas que reducen la duda antes de contactar.</p>
+          </article>
+          <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
+          <article class="journey__step" role="listitem">
+            <span class="journey__icon"><svg class="ic"><use href="#i-rocket"/></svg></span>
+            <span class="journey__num">04</span>
+            <h3>Deseo</h3>
+            <p>El resultado se vuelve tangible: cómo se ve su negocio después de dar el paso.</p>
+          </article>
+          <span class="journey__arrow" aria-hidden="true"><svg viewBox="0 0 40 21"><path d="M0 10.5h34M29 3l7 7.5-7 7.5"/></svg></span>
+          <article class="journey__step journey__step--accent" role="listitem">
+            <span class="journey__icon"><svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></span>
+            <span class="journey__num">05</span>
+            <h3>Contacto</h3>
+            <p>WhatsApp, formulario o llamada a un clic. Sin fricción y sin pasos innecesarios.</p>
+          </article>
+        </div>
+
+        <p class="structure__caption">Cada bloque responde una pregunta y conduce al siguiente paso.</p>
+      </div>
+    </section>
+
+    <!-- TARIFAS -->
+    <section class="section pricing" id="tarifas">
+      <div class="container">
+        <div class="pricing__head">
+          <div class="section-head">
+            <p class="kicker"><span class="kicker__num">03</span> Tarifas y alcance</p>
+            <h2>¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span></h2>
+          </div>
+          <p class="pricing__note">Precios de referencia en USD. El presupuesto final depende del alcance, las integraciones y los contenidos.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-card__chip">Presencia rápida</span>
+            <h3 class="price-card__name">Start</h3>
+            <p class="price-card__desc">Para lanzar una página profesional cuanto antes, con lo esencial bien hecho.</p>
+            <p class="price-card__price"><small>desde</small> $299 <span>USD</span></p>
+            <p class="price-card__term">3 – 5 días · 1 página</p>
+            <p class="price-card__text">Ideal para una service, un producto o una campaña concreta cuando los textos y las fotos ya están disponibles.</p>
+            <ul class="price-card__list">
+              <li>Landing de hasta 6 bloques</li>
+              <li>Estructura y textos base guiados</li>
+              <li>Diseño adaptable a móvil</li>
+              <li>Botones de WhatsApp y Telegram</li>
+              <li>Formulario de contacto</li>
+              <li>SEO básico y metadatos</li>
+              <li>Conexión de dominio</li>
+              <li>2 rondas de ajustes</li>
+            </ul>
+            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Start%20(desde%20%24299)." target="_blank" rel="noopener noreferrer">Quiero el plan Start <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="price-card price-card--dark">
+            <span class="price-card__chip">Más elegido</span>
+            <h3 class="price-card__name">Business</h3>
+            <p class="price-card__desc">Diseño y desarrollo a medida para un negocio que necesita una presencia completa.</p>
+            <p class="price-card__price"><small>desde</small> $599 <span>USD</span></p>
+            <p class="price-card__term">7 – 14 días · hasta 8 páginas</p>
+            <p class="price-card__text">Para empresas que quieren explicar bien sus servicios, diferenciarse y recibir contactos de calidad.</p>
+            <ul class="price-card__list">
+              <li>Análisis del negocio y la competencia</li>
+              <li>Arquitectura de la información</li>
+              <li>Prototipo de bloques y navegación</li>
+              <li>Diseño UX/UI personalizado</li>
+              <li>Desarrollo en Astro o React</li>
+              <li>Animaciones e interacciones</li>
+              <li>Formularios e integraciones</li>
+              <li>SEO técnico y datos estructurados</li>
+              <li>Velocidad y accesibilidad</li>
+              <li>Publicación y dominio</li>
+              <li>3 rondas de ajustes</li>
+              <li>60 días de soporte</li>
+            </ul>
+            <a class="btn btn--primary price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Business%20(desde%20%24599)." target="_blank" rel="noopener noreferrer">Quiero el plan Business <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-card__chip">Proyecto completo</span>
+            <h3 class="price-card__name">Pro</h3>
+            <p class="price-card__desc">Catálogo, tienda o plataforma con panel de administración y procesos de venta.</p>
+            <p class="price-card__price"><small>desde</small> $1,190 <span>USD</span></p>
+            <p class="price-card__term">21 días o más · a medida</p>
+            <p class="price-card__text">Para negocios que venden productos o gestionan un catálogo amplio y necesitan autonomía para actualizarlo.</p>
+            <ul class="price-card__list">
+              <li>Todo lo incluido en Business</li>
+              <li>Catálogo con categorías y búsqueda</li>
+              <li>Fichas de producto</li>
+              <li>Panel de administración</li>
+              <li>Carrito y pedidos (o consulta directa)</li>
+              <li>Pasarela de pago según el país</li>
+              <li>Integración con inventario (opcional)</li>
+              <li>Analítica y embudos</li>
+              <li>Capacitación de uso</li>
+              <li>90 días de soporte</li>
+            </ul>
+            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Pro%20(desde%20%241%2C190)." target="_blank" rel="noopener noreferrer">Quiero el plan Pro <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <div class="pricing__foot">
+          <span><svg class="ic"><use href="#i-shield"/></svg> Sin costes ocultos</span>
+          <span><svg class="ic"><use href="#i-check"/></svg> 50 % para empezar, 50 % al publicar</span>
+          <span><svg class="ic"><use href="#i-globe"/></svg> Dominio y hosting a su nombre</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section section--tint portfolio" id="proyectos">
+      <div class="container">
+        <div class="portfolio__head">
+          <div class="section-head">
+            <p class="kicker"><span class="kicker__num">04</span> Proyectos reales</p>
+            <h2>Sitios que ya están<br class="br-desktop"> <span class="blue">en línea.</span></h2>
+          </div>
+          <div class="portfolio__controls" aria-label="Controles del carrusel">
+            <button class="round-btn" id="portfolio-prev" type="button" aria-label="Proyecto anterior"><svg class="ic"><use href="#i-arrow"/></svg></button>
+            <button class="round-btn" id="portfolio-next" type="button" aria-label="Proyecto siguiente"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="portfolio__track" id="portfolio-track" tabindex="0" aria-label="Carrusel de proyectos">
+          <article class="project-card">
+            <a class="project-card__media" href="https://sedergsoft.github.io/gutierrezsurl/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio de Gutierrez S.U.R.L.">
+              <img src="assets/proyectos/gutierrezsurl.png" alt="Vista del sitio web de Gutierrez S.U.R.L., empresa de aluminio y materiales de construcción" width="1200" height="630" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__tags"><span>Astro</span><span>Catálogo</span><span>Panel admin</span></div>
+              <h3>Gutierrez S.U.R.L.</h3>
+              <p>Sitio corporativo y catálogo para una empresa de aluminio y materiales de construcción en Cuba. 24 productos, fichas individuales, consultas por WhatsApp y un panel que publica cambios sin tocar el código.</p>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/gutierrezsurl/" target="_blank" rel="noopener noreferrer">Ver sitio <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20el%20proyecto%20Gutierrez%20S.U.R.L.%20y%20quiero%20algo%20as%C3%AD." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-card__media" href="https://sedergsoft.github.io/SedergPay_oficial/" target="_blank" rel="noopener noreferrer" aria-label="Visitar la demostración de SEDERG PAY">
+              <img src="assets/proyectos/sederg-pay.png" alt="Vista de SEDERG PAY, plataforma de remesas entre Rusia y Cuba" width="1200" height="630" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__tags"><span>React</span><span>TypeScript</span><span>Yii2</span><span>PostgreSQL</span></div>
+              <h3>SEDERG PAY</h3>
+              <p>Plataforma fintech para remesas entre Rusia y Cuba. Cotización en vivo, trazabilidad por operación, KYC, ledger de partida doble y panel administrativo, con interfaz en español y ruso.</p>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/SedergPay_oficial/" target="_blank" rel="noopener noreferrer">Ver demo <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20SEDERG%20PAY%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-card__media" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer" aria-label="Visitar el perfil de GitHub de SEDERG">
+              <img src="assets/proyectos/sederg-perfil.png" alt="Perfil de ingeniería de SEDERG con stack técnico y repositorios open source" width="1200" height="630" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div class="project-card__tags"><span>Open source</span><span>Documentación</span><span>Ingeniería</span></div>
+              <h3>SEDERG · Perfil técnico</h3>
+              <p>Identidad de ingeniería y documentación de proyectos: stack, arquitectura, decisiones técnicas y repositorios públicos. Una muestra de cómo trabajo y cómo explico lo que construyo.</p>
+              <div class="project-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer">Ver GitHub <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20revis%C3%A9%20tu%20perfil%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener noreferrer">Hablemos</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="portfolio__dots" id="portfolio-dots" aria-hidden="true"></div>
+
+        <div class="portfolio__all">
+          <a class="btn btn--outline" href="https://github.com/sedergsoft?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos los repositorios <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section process" id="proceso">
+      <div class="container">
+        <div class="session-head">
+          <p class="kicker"><span class="kicker__num">05</span> Cómo trabajamos</p>
+          <h2>Un proceso claro,<br class="br-desktop"> <span class="blue">sin sorpresas.</span></h2>
+          <p class="lead">Usted siempre sabe en qué etapa estamos, qué falta y qué viene después. Cada fase termina con algo revisable.</p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step"><span class="process-step__num">01</span><h3>Conversación inicial</h3><p>Objetivo, público, alcance y referencias. Sin compromiso.</p></li>
+          <li class="process-step"><span class="process-step__num">02</span><h3>Propuesta y alcance</h3><p>Qué incluye, cuánto cuesta y en qué plazo. Todo por escrito.</p></li>
+          <li class="process-step"><span class="process-step__num">03</span><h3>Brief y contenidos</h3><p>Información, textos, fotos y datos de contacto del negocio.</p></li>
+          <li class="process-step"><span class="process-step__num">04</span><h3>Estructura y prototipo</h3><p>Mapa de páginas y bloques antes de diseñar una sola pantalla.</p></li>
+          <li class="process-step"><span class="process-step__num">05</span><h3>Diseño UX/UI</h3><p>Identidad visual, componentes y adaptación a cada pantalla.</p></li>
+          <li class="process-step"><span class="process-step__num">06</span><h3>Desarrollo</h3><p>Astro o React, formularios, integraciones y contenido real.</p></li>
+          <li class="process-step"><span class="process-step__num">07</span><h3>Pruebas y SEO</h3><p>Navegadores, móvil, velocidad, metadatos y enlaces.</p></li>
+          <li class="process-step"><span class="process-step__num">08</span><h3>Publicación y entrega</h3><p>Dominio, analítica, accesos y una breve capacitación de uso.</p></li>
+        </ol>
+
+        <p class="process__caption"><svg class="ic"><use href="#i-clock"/></svg> Tiempo típico: de 5 a 21 días según el plan y la disponibilidad de contenidos.</p>
+      </div>
+    </section>
+
+    <!-- CTA + FORMULARIO -->
+    <section class="cta" id="contacto">
+      <div class="cta__glow cta__glow--one" aria-hidden="true"></div>
+      <div class="cta__glow cta__glow--two" aria-hidden="true"></div>
+      <div class="container cta__inner">
+        <div class="cta__copy">
+          <p class="kicker kicker--light"><span class="kicker__num">06</span> Cuénteme su proyecto</p>
+          <h2>Hablemos de lo que<br> necesita <span class="blue-light">construir.</span></h2>
+          <p class="cta__lead">Respondo personalmente en menos de 24 horas laborables. Si aún no tiene todo definido, no se preocupe: lo vemos juntos y le propongo un camino concreto.</p>
+
+          <ul class="cta__points">
+            <li><svg class="ic"><use href="#i-clock"/></svg><span><b>Respuesta rápida</b>Normalmente en menos de 24 h.</span></li>
+            <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Presupuesto sin compromiso</b>Alcance, precio y plazo claros.</span></li>
+            <li><svg class="ic"><use href="#i-users"/></svg><span><b>Trato directo</b>Habla con quien va a construir el sitio.</span></li>
+          </ul>
+
+          <div class="cta__direct">
+            <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-telegram"/></svg> Telegram</a>
+            <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+            <a href="mailto:sederg01@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> Email</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Cuénteme qué necesita</h3>
+          <p>Complete los campos y el mensaje se abrirá en WhatsApp, listo para enviar.</p>
+          <form class="form" id="project-form" novalidate>
+            <div class="field">
+              <label for="nombre">Su nombre <span aria-hidden="true">*</span></label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Ana Pérez" required>
+              <span class="field__error" data-error-for="nombre" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="contacto-cliente">WhatsApp o email <span aria-hidden="true">*</span></label>
+              <input id="contacto-cliente" name="contacto" type="text" autocomplete="email" placeholder="Ej.: +53 5 123 4567 o ana@correo.com" required>
+              <span class="field__error" data-error-for="contacto" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="tipo">Tipo de proyecto</label>
+              <select id="tipo" name="tipo">
+                <option value="">No estoy seguro todavía</option>
+                <option>Landing page</option>
+                <option>Sitio corporativo</option>
+                <option>Catálogo o tienda</option>
+                <option>Rediseño de un sitio existente</option>
+                <option>SEO técnico o mantenimiento</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mensaje">Cuénteme un poco más <span aria-hidden="true">*</span></label>
+              <textarea id="mensaje" name="mensaje" rows="4" placeholder="Qué hace su negocio, qué necesita y para cuándo lo necesita." required></textarea>
+              <span class="field__error" data-error-for="mensaje" aria-live="polite"></span>
+            </div>
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>Acepto que mis datos se usen únicamente para responder a esta consulta. <a href="privacidad.html">Política de privacidad</a>.</span>
+            </label>
+            <span class="field__error" data-error-for="consent" aria-live="polite"></span>
+            <button class="btn btn--primary btn--lg form__submit" type="submit">Enviar por WhatsApp <svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section class="section section--tint included">
+      <div class="included__deco" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="kicker__num">07</span> Qué incluye</p>
+          <h2>Un sitio web<br class="br-desktop"> <span class="blue">completo, no solo bonito.</span></h2>
+          <p class="lead">Estas son las piezas que normalmente forman parte de un proyecto llave en mano. El alcance exacto se adapta a su caso.</p>
+        </div>
+
+        <div class="included-grid">
+          <article class="included-card"><span>01</span><h3>Análisis del negocio</h3><p>Producto, público, competencia y objetivo del sitio.</p></article>
+          <article class="included-card"><span>02</span><h3>Arquitectura del sitio</h3><p>Qué páginas existen y cómo se conectan entre sí.</p></article>
+          <article class="included-card"><span>03</span><h3>Prototipo de bloques</h3><p>Estructura y jerarquía antes del diseño visual.</p></article>
+          <article class="included-card"><span>04</span><h3>Diseño UX/UI</h3><p>Identidad, tipografía, color y componentes consistentes.</p></article>
+          <article class="included-card"><span>05</span><h3>Desarrollo a medida</h3><p>Código propio, rápido y fácil de mantener.</p></article>
+          <article class="included-card"><span>06</span><h3>Adaptación móvil</h3><p>Experiencia cuidada en teléfono, tablet y escritorio.</p></article>
+          <article class="included-card"><span>07</span><h3>Formularios y avisos</h3><p>Contacto por WhatsApp, email o el canal que prefiera.</p></article>
+          <article class="included-card"><span>08</span><h3>Integraciones</h3><p>Analítica, redes, mapas, pagos o herramientas del negocio.</p></article>
+          <article class="included-card"><span>09</span><h3>SEO técnico</h3><p>Metadatos, datos estructurados, sitemap y buenas URLs.</p></article>
+          <article class="included-card"><span>10</span><h3>Analítica</h3><p>Medición de visitas y acciones para saber qué funciona.</p></article>
+          <article class="included-card"><span>11</span><h3>Publicación y dominio</h3><p>Puesta en línea, certificado HTTPS y accesos a su nombre.</p></article>
+          <article class="included-card"><span>12</span><h3>Capacitación</h3><p>Una guía breve para que pueda mover el contenido básico.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ -->
+    <section class="section why">
+      <div class="container">
+        <div class="session-head">
+          <p class="kicker"><span class="kicker__num">08</span> Por qué SEDERG</p>
+          <h2>Tecnología moderna,<br class="br-desktop"> <span class="blue">trato de persona.</span></h2>
+          <p class="lead">No hay una agencia detrás de varias capas de intermediarios. Hay un ingeniero de software que diseña, construye y responde por lo que entrega.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-users"/></svg></span><h3>Trato directo</h3><p>Habla siempre con la misma persona: quien toma las decisiones técnicas y construye el sitio.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Diseño propio</h3><p>Nada de plantillas rígidas repetidas. La estructura y la imagen se piensan para su negocio.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-code"/></svg></span><h3>Código mantenible</h3><p>Astro, React, TypeScript y Tailwind. Un sitio que otro desarrollador puede entender y ampliar.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-bolt"/></svg></span><h3>Rendimiento</h3><p>Sitios estáticos cuando es posible: rápida carga, menos mantenimiento y mejor experiencia.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Transparencia</h3><p>Alcance, precio y plazos por escrito. Pagos por etapas y sin costes escondidos.</p></article>
+          <article class="why-card"><span class="why-card__icon"><svg class="ic"><use href="#i-wrench"/></svg></span><h3>Acompañamiento</h3><p>Soporte después del lanzamiento para ajustes, contenido y dudas reales del día a día.</p></article>
+        </div>
+
+        <div class="stack-strip">
+          <span>Herramientas con las que trabajo</span>
+          <ul>
+            <li>Astro</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>PHP / Yii2</li><li>PostgreSQL</li><li>GitHub Actions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--tint faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="kicker__num">09</span> Preguntas frecuentes</p>
+          <h2>Lo que suele<br class="br-desktop"> <span class="blue">preguntarse.</span></h2>
+          <p class="lead">Precios, plazos, contenidos, pagos y qué pasa después de publicar. Si falta algo, escríbame y lo resolvemos.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>¿Cuánto cuesta un sitio web?</summary>
+            <p>Depende del alcance. Un landing page parte de $299 USD, un sitio corporativo a medida desde $599 USD y un catálogo o tienda desde $1,190 USD. Después de una conversación breve le doy un presupuesto cerrado con lo que incluye y lo que no.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tarda el proyecto?</summary>
+            <p>Entre 3 y 5 días para un landing, 7 a 14 días para un sitio corporativo y 21 días o más para un catálogo o tienda. El plazo empieza cuando están definidos el alcance y los contenidos principales.</p>
+          </details>
+          <details>
+            <summary>¿Qué necesito para empezar?</summary>
+            <p>Solo contar qué hace su negocio, a quién quiere llegar y qué necesita lograr con el sitio. Si tiene logo, fotos o textos, mejor; si no, trabajamos con lo que haya y definimos qué falta. No hace falta un documento técnico.</p>
+          </details>
+          <details>
+            <summary>¿Los textos y las fotos los pone usted?</summary>
+            <p>Puedo redactar los textos base a partir de la información que me dé. Las fotos profesionales las aporta el negocio o se seleccionan recursos con licencia. En el presupuesto queda claro qué incluye cada parte.</p>
+          </details>
+          <details>
+            <summary>¿El sitio será mío?</summary>
+            <p>Sí. El dominio, el hosting y las cuentas se crean a su nombre, y recibe los accesos al finalizar. El código y el contenido quedan bajo su control.</p>
+          </details>
+          <details>
+            <summary>¿Puedo editar el sitio yo mismo?</summary>
+            <p>En proyectos con panel de administración, sí: puede cambiar productos, servicios, imágenes y textos sin tocar código. En sitios más sencillos se editan los archivos de contenido o me pide los cambios. Siempre entrego una guía breve.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se paga?</summary>
+            <p>Normalmente 50 % para reservar el proyecto y comenzar, y 50 % al publicar. Para proyectos grandes se puede dividir en más etapas. Acepto transferencias y los métodos acordados según el país del cliente.</p>
+          </details>
+          <details>
+            <summary>¿Trabaja con clientes de otros países?</summary>
+            <p>Sí. Trabajo en remoto desde La Habana, Cuba, con clientes de cualquier lugar. La comunicación es por WhatsApp, Telegram, email o videollamada, en español o ruso.</p>
+          </details>
+          <details>
+            <summary>¿Incluye dominio y hosting?</summary>
+            <p>La configuración está incluida; el costo anual del dominio y del hosting lo paga el cliente directamente al proveedor. Para sitios estáticos se puede usar GitHub Pages sin coste de hosting.</p>
+          </details>
+          <details>
+            <summary>¿Hace SEO y publicidad?</summary>
+            <p>Incluyo SEO técnico: metadatos, datos estructurados, sitemap, velocidad y accesibilidad. La estrategia de contenidos y la publicidad pagada (Google Ads, Meta Ads, etc.) se cotizan aparte o se trabajan con un especialista.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa después de publicar?</summary>
+            <p>Incluyo un periodo de soporte según el plan. Después puede contratar mantenimiento mensual para actualizaciones, cambios de contenido, copias de seguridad y mejoras. No desaparece al entregar el sitio.</p>
+          </details>
+          <details>
+            <summary>¿Puedo contratar solo el diseño o solo el desarrollo?</summary>
+            <p>Sí, si ya tiene una parte hecha. Reviso el material, le digo qué se puede aprovechar y cotizo solo la parte que falta. Lo importante es que el resultado final funcione como un conjunto.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta">
+      <div class="container final-cta__inner">
+        <div>
+          <p class="kicker"><span class="kicker__num">10</span> Siguiente paso</p>
+          <h2>¿Tiene un proyecto<br> en mente? <span class="blue">Hagámoslo real.</span></h2>
+          <p>Cuénteme qué necesita. Le respondo con una propuesta clara, sin compromiso y sin tecnicismos innecesarios.</p>
+        </div>
+        <div class="final-cta__actions">
+          <a class="btn btn--primary btn--lg" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20quiero%20hablar%20de%20mi%20proyecto%20web." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="mailto:sederg01@gmail.com">Enviar un email</a>
+          <span class="final-cta__small">O escríbame a <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a> en Telegram</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand brand--footer" aria-label="SEDERG — inicio">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
+          <span class="brand__text"><strong>SEDERG</strong><small>Desarrollo web</small></span>
+        </a>
+        <p>Sitios web llave en mano para negocios que quieren presentarse bien y recibir contactos reales.</p>
+        <p class="footer__location"><svg class="ic"><use href="#i-globe"/></svg> La Habana, Cuba · Trabajo remoto</p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="#servicios">Landing page</a></li>
+          <li><a href="#servicios">Sitio corporativo</a></li>
+          <li><a href="#servicios">Catálogo o tienda</a></li>
+          <li><a href="#servicios">Rediseño y SEO</a></li>
+          <li><a href="#servicios">Mantenimiento</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Navegación</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#tarifas">Tarifas</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Contacto</h3>
+        <ul class="footer__contact">
+          <li><a href="mailto:sederg01@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> sederg01@gmail.com</a></li>
+          <li><a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-whatsapp"/></svg> +53 6315 2212</a></li>
+          <li><a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-telegram"/></svg> @sederg</a></li>
+          <li><a href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer"><svg class="ic ic--fill"><use href="#i-github"/></svg> github.com/sedergsoft</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> SEDERG · Todos los derechos reservados.</p>
+      <p><a href="privacidad.html">Política de privacidad</a> · Hecho con criterio, desde Cuba hacia el mundo.</p>
+    </div>
+  </footer>
+
+  <a class="chat-widget" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20su%20portafolio%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir a SEDERG por WhatsApp">
+    <span class="chat-widget__avatar">S</span>
+    <span class="chat-widget__text"><b>SEDERG</b><small><i></i> En línea · respondo pronto</small></span>
+    <span class="chat-widget__go"><svg class="ic"><use href="#i-arrow"/></svg></span>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

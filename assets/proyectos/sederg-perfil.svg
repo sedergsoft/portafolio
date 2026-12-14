@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a33"/>
+      <stop offset="0.55" stop-color="#051327"/>
+      <stop offset="1" stop-color="#020b18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#0b68fd" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0b68fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e2340"/>
+      <stop offset="1" stop-color="#091a30"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b68fd"/>
+      <stop offset="1" stop-color="#4b9bff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="1080" cy="90" r="220" fill="none" stroke="#1a4f99" stroke-opacity="0.35"/>
+  <circle cx="1080" cy="90" r="150" fill="none" stroke="#1a4f99" stroke-opacity="0.22"/>
+
+  <!-- marca -->
+  <rect x="72" y="62" width="54" height="54" rx="15" fill="#0b68fd"/>
+  <path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" transform="translate(82,63) scale(1.3)" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="100" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="bold" letter-spacing="4" fill="#ffffff">SEDERG</text>
+  <text x="145" y="121" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="4.5" fill="#7fa9dd">INGENIERÍA DE SOFTWARE</text>
+
+  <text x="72" y="235" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" letter-spacing="-1.5" fill="#ffffff">Producto digital</text>
+  <text x="72" y="300" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="bold" letter-spacing="-1" fill="#6ea8ff">de extremo a extremo.</text>
+  <text x="74" y="348" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#a9bfdc">Interfaces claras, APIs confiables y despliegues mantenibles.</text>
+
+  <!-- chips -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#dce9ff">
+    <rect x="72" y="400" width="126" height="44" rx="22" fill="#0e2340" stroke="#244a7c"/>
+    <text x="94" y="428">TypeScript</text>
+    <rect x="210" y="400" width="104" height="44" rx="22" fill="#0e2340" stroke="#244a7c"/>
+    <text x="232" y="428">Astro</text>
+    <rect x="326" y="400" width="108" height="44" rx="22" fill="#0e2340" stroke="#244a7c"/>
+    <text x="348" y="428">React</text>
+    <rect x="446" y="400" width="90" height="44" rx="22" fill="#0e2340" stroke="#244a7c"/>
+    <text x="468" y="428">PHP</text>
+    <rect x="548" y="400" width="152" height="44" rx="22" fill="#0e2340" stroke="#244a7c"/>
+    <text x="570" y="428">PostgreSQL</text>
+  </g>
+
+  <text x="74" y="525" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2.5" fill="#6f8aab">GITHUB.COM/SEDERGSOFT</text>
+  <text x="74" y="560" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#9fb0c9">La Habana, Cuba · Trabajo remoto</text>
+
+  <!-- ventana de código -->
+  <g>
+    <rect x="760" y="62" width="376" height="496" rx="20" fill="url(#card)" stroke="#1e3d66"/>
+    <rect x="760" y="62" width="376" height="48" rx="20" fill="#0c1e37"/>
+    <rect x="760" y="94" width="376" height="16" fill="#0c1e37"/>
+    <circle cx="788" cy="86" r="5" fill="#ff9b95"/>
+    <circle cx="806" cy="86" r="5" fill="#ffd47e"/>
+    <circle cx="824" cy="86" r="5" fill="#7fdb9c"/>
+    <text x="850" y="91" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6f8aab">proyecto.ts</text>
+
+    <g font-family="Consolas, monospace" font-size="16">
+      <text x="790" y="152" fill="#6ea8ff">const</text>
+      <text x="844" y="152" fill="#e7f0ff">proyecto</text>
+      <text x="925" y="152" fill="#a9bfdc">= {</text>
+      <text x="810" y="186" fill="#8fd6a8">objetivo</text>
+      <text x="898" y="186" fill="#a9bfdc">:</text>
+      <text x="916" y="186" fill="#ffd68a">"vender más"</text>
+      <text x="1030" y="186" fill="#a9bfdc">,</text>
+      <text x="810" y="220" fill="#8fd6a8">diseño</text>
+      <text x="878" y="220" fill="#a9bfdc">:</text>
+      <text x="896" y="220" fill="#ffd68a">"a medida"</text>
+      <text x="1005" y="220" fill="#a9bfdc">,</text>
+      <text x="810" y="254" fill="#8fd6a8">código</text>
+      <text x="878" y="254" fill="#a9bfdc">:</text>
+      <text x="896" y="254" fill="#ffd68a">"mantenible"</text>
+      <text x="1010" y="254" fill="#a9bfdc">,</text>
+      <text x="810" y="288" fill="#8fd6a8">movil</text>
+      <text x="870" y="288" fill="#a9bfdc">:</text>
+      <text x="888" y="288" fill="#6ea8ff">true</text>
+      <text x="938" y="288" fill="#a9bfdc">,</text>
+      <text x="810" y="322" fill="#8fd6a8">seo</text>
+      <text x="854" y="322" fill="#a9bfdc">:</text>
+      <text x="872" y="322" fill="#6ea8ff">true</text>
+      <text x="922" y="322" fill="#a9bfdc">,</text>
+      <text x="790" y="356" fill="#a9bfdc">};</text>
+    </g>
+
+    <rect x="790" y="392" width="316" height="1" fill="#1e3d66"/>
+    <text x="790" y="430" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2" fill="#6f8aab">STACK PRINCIPAL</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#b9cde8">
+      <text x="790" y="462">TypeScript · React · Astro</text>
+      <text x="790" y="488">Tailwind CSS · PHP / Yii2</text>
+      <text x="790" y="514">PostgreSQL · GitHub Actions</text>
+    </g>
+    <rect x="790" y="526" width="316" height="4" rx="2" fill="#132c4d"/>
+    <rect x="790" y="526" width="228" height="4" rx="2" fill="url(#accent)"/>
+  </g>
+</svg>
