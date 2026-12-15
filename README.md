@@ -13,6 +13,7 @@ portafolio/
 ├── styles.css              Estilos completos y responsive (tokens, componentes, animaciones)
 ├── script.js               Menú móvil, nav activa, animaciones, carrusel, FAQ, formulario
 ├── i18n.js                 Traducciones ES/EN/RU, detección de idioma por IP y chatbot
+├── ESTRATEGIA-PROMOCION.md Precios competitivos, programa fundador y plan de promoción
 ├── README.md
 └── assets/
     ├── favicon.svg         Marca SEDERG (SVG)
@@ -46,7 +47,7 @@ Luego abrir `http://localhost:8080` (o el puerto que indique la herramienta).
 1. **Hero** con propuesta de valor, doble CTA, mockup de navegador y tarjetas flotantes.
 2. **Servicios** (6 tarjetas): landing pages, webs corporativas, catálogos y tiendas, rediseño y migración, SEO técnico y mantenimiento.
 3. **Estructura que convierte** (5 pasos tipo journey).
-4. **Tarifas**: Start desde **$600 USD** (≈15 h), Business desde **$1,400 USD** (≈35 h, destacado) y Pro desde **$2,800 USD** (≈70 h); 50 % al inicio y 50 % al publicar. Incluye bloque «Método de cálculo» con la fórmula, la tarifa base y las referencias.
+4. **Tarifas**: Start desde **$490 USD** (≈12 h), Business desde **$990 USD** (≈25 h, destacado) y Pro desde **$1,990 USD** (≈50 h); 50 % al inicio y 50 % al publicar, 5 % de descuento con pago completo. Incluye el **Programa fundador** (primeros 10 proyectos con dominio gratis y un mes de Care), el plan recurrente **Care a $39/mes** y el bloque «Método de cálculo» con la fórmula, la tarifa base y las referencias.
 5. **Portafolio** en carrusel con proyectos reales:
    - [Gutierrez S.U.R.L.](https://sedergsoft.github.io/gutierrezsurl/) — sitio en producción.
    - [SEDERG PAY](https://sedergsoft.github.io/SedergPay_oficial/) — demo pública.
@@ -60,19 +61,22 @@ Luego abrir `http://localhost:8080` (o el puerto que indique la herramienta).
 
 Los precios publicados no son una tarifa fija de catálogo: salen de una estimación bottom-up por tareas. El modelo que se muestra en la web es:
 
-| Plan | Alcance | Horas estimadas | Precio (USD) |
+| Plan | Alcance base | Horas estimadas | Precio (USD) |
 |---|---|---:|---:|
-| Start | Landing de 1 página, hasta 6 bloques | ≈15 h | 600 |
-| Business | Web corporativa de hasta 8 páginas | ≈35 h | 1,400 |
-| Pro | Catálogo o tienda con panel, carrito y pagos | ≈70 h | 2,800 |
+| Start | Landing de 1 página, hasta 6 bloques | ≈12 h | 490 |
+| Business | Web corporativa de hasta 6 páginas | ≈25 h | 990 |
+| Pro | Catálogo o tienda de hasta 30 productos | ≈50 h | 1,990 |
+| Custom | Sistemas, integraciones y automatizaciones | A cotizar | desde 3,500 |
 
 `Precio = horas estimadas × $40/h`
 
 Las horas incluyen descubrimiento, estructura, diseño UI, desarrollo, SEO técnico, pruebas y publicación. La tarifa base de **$40/h** queda por debajo del rango habitual de agencias ($50–100/h) y cerca de la mediana de EE. UU. ($45.85/h, BLS). El resultado se contrasta con métodos formales de estimación —function points (IFPUG / ISO/IEC 20926), use case points y COCOMO II— y con benchmarks de mercado (GoodFirms 2026). El presupuesto se cierra por escrito tras el brief con un margen de estimación de ±15 %; dominio y hosting se pagan aparte al proveedor.
 
+**Promoción y recurrencia:** los primeros 10 proyectos incluyen dominio gratis el primer año y un mes de Care; el plan **Care** cuesta **$39/mes** (actualizaciones, backups, monitoreo y 1 h de cambios). El pago completo tiene 5 % de descuento. La estrategia completa —segmentos, canales, guiones, calendario y KPIs— está en [`ESTRATEGIA-PROMOCION.md`](ESTRATEGIA-PROMOCION.md).
+
 Las cifras viven en dos sitios que deben mantenerse sincronizados:
 
-- `index.html`: tarjetas de precios, bloque de método, FAQ inicial, metadatos y JSON-LD.
+- `index.html`: tarjetas de precios, bloque de promoción, Care, método, FAQ, metadatos y JSON-LD.
 - `i18n.js`: `META`, claves `pr.*`, respuestas del chatbot y `FAQ` en ES/EN/RU.
 
 ## Idiomas y detección por IP
@@ -116,6 +120,8 @@ Para cambiar el número de destino, edita la constante `WHATSAPP` en `script.js`
 | Colores, radios, sombras y tipografía | Variables `:root` al inicio de `styles.css` |
 | Traducciones, texto del chatbot y FAQ | `i18n.js` |
 | Precios visibles, planes y enlaces de proyectos | `index.html` (secciones `#tarifas` y `#proyectos`) |
+| Programa fundador, plan Care y textos promocionales | `index.html` y claves `pr.promo.*` / `pr.care.*` en `i18n.js` |
+| Estrategia comercial, canales y guiones | `ESTRATEGIA-PROMOCION.md` |
 | SEO, canonical, Open Graph y JSON-LD | `<head>` de `index.html` (bloque inicial) |
 | Número de WhatsApp del formulario | `script.js` y enlaces `wa.me` del HTML |
 | Países que activan cada idioma | `ES_COUNTRIES` y `RU_COUNTRIES` en `i18n.js` |

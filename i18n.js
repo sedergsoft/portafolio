@@ -1,5 +1,5 @@
 /* ============================================================
-   SEDERG · i18n + Chatbot
+   SedergSoft · i18n + Chatbot
    Idiomas: es (por defecto), en, ru
    ============================================================ */
 (function () {
@@ -19,9 +19,10 @@
   var T = {
     // NAV / BRAND
     'nav.skip':        { es: 'Saltar al contenido', en: 'Skip to content', ru: 'Перейти к содержанию' },
-    'brand.sub':       { es: 'Desarrollo web', en: 'Web development', ru: 'Веб-разработка' },
+    'brand.sub':       { es: 'Software studio', en: 'Software studio', ru: 'Студия разработки' },
     'nav.home':        { es: 'Inicio', en: 'Home', ru: 'Главная' },
     'nav.services':    { es: 'Servicios', en: 'Services', ru: 'Услуги' },
+    'nav.ai':          { es: 'IA', en: 'AI', ru: 'ИИ' },
     'nav.pricing':     { es: 'Tarifas', en: 'Pricing', ru: 'Цены' },
     'nav.projects':    { es: 'Proyectos', en: 'Projects', ru: 'Проекты' },
     'nav.process':     { es: 'Proceso', en: 'Process', ru: 'Процесс' },
@@ -32,28 +33,56 @@
     'nav.burger':      { es: 'Abrir menú', en: 'Open menu', ru: 'Открыть меню' },
     'nav.burgerClose': { es: 'Cerrar menú', en: 'Close menu', ru: 'Закрыть меню' },
     'nav.langAria':    { es: 'Seleccionar idioma', en: 'Select language', ru: 'Выбрать язык' },
-    'aria.github':     { es: 'GitHub de SEDERG', en: 'SEDERG on GitHub', ru: 'SEDERG на GitHub' },
-    'aria.telegram':   { es: 'Telegram de SEDERG', en: 'SEDERG on Telegram', ru: 'SEDERG в Telegram' },
+    'header.status':   { es: 'Disponible para proyectos', en: 'Available for projects', ru: 'Открыты для проектов' },
+    'aria.github':     { es: 'GitHub de SedergSoft', en: 'SedergSoft on GitHub', ru: 'SedergSoft на GitHub' },
+    'aria.telegram':   { es: 'Telegram de SedergSoft', en: 'SedergSoft on Telegram', ru: 'SedergSoft в Telegram' },
 
     // HERO
-    'hero.kicker': { es: 'Diseño y desarrollo web · La Habana → el mundo', en: 'Web design & development · Havana → the world', ru: 'Веб-дизайн и разработка · Гавана → мир' },
+    'hero.kicker': { es: 'Estudio de software · La Habana → el mundo', en: 'Software studio · Havana → the world', ru: 'Студия разработки · Гавана → весь мир' },
+    'hero.badge': { es: 'Nuevo · Asistente IA integrado', en: 'New · AI assistant built in', ru: 'Новое · Встроенный ИИ-ассистент' },
     'hero.title': {
-      es: 'Sitios web llave en mano que <span class="blue">trabajan por su negocio.</span>',
-      en: 'Turnkey websites that <span class="blue">work for your business.</span>',
-      ru: 'Сайты под ключ, которые <span class="blue">работают на ваш бизнес.</span>'
+      es: 'Sitios web que <span class="grad">trabajan por su negocio.</span>',
+      en: 'Websites that <span class="grad">work for your business.</span>',
+      ru: 'Сайты, которые <span class="grad">работают на ваш бизнес.</span>'
     },
     'hero.sub': {
-      es: 'Del concepto al dominio: estructura, diseño, desarrollo, textos base, SEO y publicación. Usted se enfoca en su negocio; del resto me encargo yo.',
-      en: 'From concept to domain: structure, design, development, base copy, SEO and launch. You focus on your business; I handle the rest.',
-      ru: 'От идеи до домена: структура, дизайн, разработка, базовые тексты, SEO и запуск. Вы занимаетесь бизнесом — остальное беру на себя.'
+      es: 'Diseño, desarrollo e IA aplicada. Del concepto al dominio, con alcance cerrado, precio claro y entrega por etapas.',
+      en: 'Design, development and applied AI. From concept to domain, with a fixed scope, clear pricing and staged delivery.',
+      ru: 'Дизайн, разработка и практическое применение ИИ. От идеи до домена — с фиксированным объёмом, понятной ценой и поэтапной сдачей.'
     },
     'hero.cta1': { es: 'Calcular mi proyecto', en: 'Get a project estimate', ru: 'Рассчитать проект' },
     'hero.cta2': { es: 'Ver proyectos', en: 'See projects', ru: 'Смотреть проекты' },
     'hero.note': {
-      es: 'No necesita tener el diseño ni los textos listos. Conversamos, definimos la estructura y construimos sobre esa base.',
-      en: "You don't need to have the design or copy ready. We talk, define the structure, and build from there.",
-      ru: 'Не нужно заранее готовить дизайн или тексты. Мы обсудим задачу, определим структуру и построим сайт на этой основе.'
+      es: 'Planes desde $490 USD. Los primeros 10 proyectos incluyen dominio gratis y un mes de Care.',
+      en: 'Plans from $490 USD. The first 10 projects include a free domain and one month of Care.',
+      ru: 'Планы от $490 USD. Первые 10 проектов — домен бесплатно и месяц Care.'
     },
+    'hero.stat1.v': { es: '10', en: '10', ru: '10' },
+    'hero.stat1.l': { es: 'proyectos fundadores', en: 'founder projects', ru: 'проектов основателя' },
+    'hero.stat2.v': { es: '3', en: '3', ru: '3' },
+    'hero.stat2.l': { es: 'idiomas de trabajo', en: 'working languages', ru: 'рабочих языка' },
+    'hero.stat3.v': { es: '24 h', en: '24 h', ru: '24 ч' },
+    'hero.stat3.l': { es: 'respuesta media', en: 'average response', ru: 'средний ответ' },
+    'hero.stat4.v': { es: '98', en: '98', ru: '98' },
+    'hero.stat4.l': { es: 'rendimiento objetivo', en: 'performance target', ru: 'целевая производительность' },
+    'hero.visual.project': { es: 'Nuevo sitio web', en: 'New website', ru: 'Новый сайт' },
+    'hero.visual.status': { es: 'En progreso', en: 'In progress', ru: 'В работе' },
+    'hero.visual.kicker': { es: 'Estudio de software', en: 'Software studio', ru: 'Студия разработки' },
+    'hero.visual.headline': {
+      es: 'Diseño que convierte.<br>Código que escala.',
+      en: 'Design that converts.<br>Code that scales.',
+      ru: 'Дизайн, который продаёт.<br>Код, который масштабируется.'
+    },
+    'hero.visual.cta': { es: 'Solicitar propuesta', en: 'Request a proposal', ru: 'Запросить предложение' },
+    'hero.visual.perf': { es: 'Rendimiento', en: 'Performance', ru: 'Производительность' },
+    'hero.visual.seo': { es: 'SEO', en: 'SEO', ru: 'SEO' },
+    'hero.visual.a11y': { es: 'Accesibilidad', en: 'Accessibility', ru: 'Доступность' },
+    'hero.visual.deploy': { es: 'Deploy listo', en: 'Deploy ready', ru: 'Деплой готов' },
+    'hero.visual.deploySub': { es: 'HTTPS · GitHub Pages', en: 'HTTPS · GitHub Pages', ru: 'HTTPS · GitHub Pages' },
+    'hero.float.ai.t': { es: 'Asistente IA', en: 'AI assistant', ru: 'ИИ-ассистент' },
+    'hero.float.ai.d': { es: 'Responde 24/7 en 3 idiomas', en: 'Replies 24/7 in 3 languages', ru: 'Отвечает 24/7 на 3 языках' },
+    'hero.scroll': { es: 'Desliza para explorar', en: 'Scroll to explore', ru: 'Листайте дальше' },
+    'marquee.label': { es: 'Stack moderno · IA aplicada · Entrega real', en: 'Modern stack · Applied AI · Real delivery', ru: 'Современный стек · ИИ на практике · Реальный результат' },
     'hero.mock.live': { es: 'En línea', en: 'Live', ru: 'Онлайн' },
     'hero.mock.home': { es: 'Inicio', en: 'Home', ru: 'Главная' },
     'hero.mock.alum': { es: 'Aluminio', en: 'Aluminum', ru: 'Алюминий' },
@@ -90,7 +119,7 @@
     'svc.1.title': { es: 'Landing page', en: 'Landing page', ru: 'Лендинг' },
     'svc.1.desc': { es: 'Una sola página, enfocada en una acción: cotizar, reservar o escribir. Ideal para lanzamientos y campañas publicitarias.', en: 'A single page focused on one action: get a quote, book, or get in touch. Ideal for launches and ad campaigns.', ru: 'Одна страница с одним действием: запросить расчёт, записаться или написать. Идеально для запусков и рекламы.' },
     'svc.2.title': { es: 'Sitio corporativo', en: 'Corporate website', ru: 'Корпоративный сайт' },
-    'svc.2.desc': { es: 'De 3 a 8 páginas para presentar su empresa, servicios, equipo y casos. La base digital que respalda su marca.', en: '3 to 8 pages to present your company, services, team and work. The digital foundation that supports your brand.', ru: 'От 3 до 8 страниц для презентации компании, услуг, команды и кейсов. Цифровая основа вашего бренда.' },
+    'svc.2.desc': { es: 'De 3 a 6 páginas para presentar su empresa, servicios, equipo y casos. La base digital que respalda su marca.', en: '3 to 6 pages to present your company, services, team and work. The digital foundation that supports your brand.', ru: 'От 3 до 6 страниц для презентации компании, услуг, команды и кейсов. Цифровая основа вашего бренда.' },
     'svc.3.title': { es: 'Catálogo o tienda', en: 'Catalog or store', ru: 'Каталог или магазин' },
     'svc.3.desc': { es: 'Productos, categorías, fichas y consultas o pedidos. Con un panel para actualizar el contenido sin tocar código.', en: 'Products, categories, detail pages and inquiries or orders. With a panel to update content without touching code.', ru: 'Товары, категории, карточки и заявки или заказы. С панелью для обновления контента без кода.' },
     'svc.4.title': { es: 'Rediseño y migración', en: 'Redesign & migration', ru: 'Редизайн и перенос' },
@@ -99,7 +128,31 @@
     'svc.5.desc': { es: 'Metadatos, datos estructurados, sitemap, velocidad y accesibilidad para que los buscadores entiendan su contenido.', en: 'Metadata, structured data, sitemap, speed and accessibility so search engines understand your content.', ru: 'Метаданные, структурированные данные, sitemap, скорость и доступность, чтобы поисковики понимали ваш контент.' },
     'svc.6.title': { es: 'Mantenimiento', en: 'Maintenance', ru: 'Поддержка' },
     'svc.6.desc': { es: 'Actualizaciones, cambios de contenido, copias de seguridad y acompañamiento después del lanzamiento.', en: 'Updates, content changes, backups and ongoing support after launch.', ru: 'Обновления, изменение контента, резервные копии и сопровождение после запуска.' },
+    'svc.7.title': { es: 'IA aplicada', en: 'Applied AI', ru: 'ИИ на практике' },
+    'svc.7.desc': { es: 'Asistentes de atención, automatizaciones y contenido asistido por IA, conectados a su web y a sus procesos.', en: 'Support assistants, automations and AI-assisted content, connected to your website and workflows.', ru: 'Ассистенты поддержки, автоматизации и контент с помощью ИИ — в связке с сайтом и процессами.' },
     'svc.cta': { es: 'Solicitar', en: 'Request', ru: 'Запросить' },
+    'svc.7.cta': { es: 'Quiero IA en mi web', en: 'Add AI to my site', ru: 'Хочу ИИ на сайте' },
+
+    // AI SECTION
+    'ai.kicker': { es: 'IA aplicada', en: 'Applied AI', ru: 'ИИ на практике' },
+    'ai.title': { es: 'Un asistente que <span class="grad">atiende mientras usted trabaja.</span>', en: 'An assistant that <span class="grad">works while you do.</span>', ru: 'Ассистент, который <span class="grad">работает, пока вы заняты.</span>' },
+    'ai.lead': { es: 'Integramos IA en su sitio para responder preguntas, calificar clientes y automatizar tareas. Este mismo sitio ya usa un asistente entrenado con nuestros servicios, precios y procesos.', en: 'We integrate AI into your site to answer questions, qualify leads and automate tasks. This very site already uses an assistant trained on our services, pricing and process.', ru: 'Встраиваем ИИ в сайт: он отвечает на вопросы, квалифицирует клиентов и автоматизирует задачи. Этот сайт уже использует ассистента, обученного на наших услугах, ценах и процессе.' },
+    'ai.1.t': { es: 'Atención 24/7', en: '24/7 support', ru: 'Поддержка 24/7' },
+    'ai.1.d': { es: 'Responde dudas frecuentes y recoge el contexto del cliente antes de pasar a WhatsApp.', en: 'Answers common questions and gathers context before handing off to WhatsApp.', ru: 'Отвечает на частые вопросы и собирает контекст до перехода в WhatsApp.' },
+    'ai.2.t': { es: 'Tres idiomas', en: 'Three languages', ru: 'Три языка' },
+    'ai.2.d': { es: 'Detecta el idioma del visitante y responde en español, inglés o ruso.', en: 'Detects the visitor’s language and replies in Spanish, English or Russian.', ru: 'Определяет язык посетителя и отвечает на испанском, английском или русском.' },
+    'ai.3.t': { es: 'Enfocado en vender', en: 'Built to convert', ru: 'Ориентирован на продажи' },
+    'ai.3.d': { es: 'Califica el proyecto, recomienda un plan y entrega un resumen listo para cotizar.', en: 'Qualifies the project, recommends a plan and delivers a quote-ready summary.', ru: 'Квалифицирует проект, рекомендует план и передаёт готовую к расчёту сводку.' },
+    'ai.4.t': { es: 'Con límites claros', en: 'Clear boundaries', ru: 'Чёткие границы' },
+    'ai.4.d': { es: 'No inventa precios ni promesas: cuando no sabe, deriva a una persona.', en: 'It does not invent prices or promises: when unsure, it hands off to a person.', ru: 'Не выдумывает цены и обещания: если не знает — передаёт человеку.' },
+    'ai.cta': { es: 'Probar el asistente', en: 'Try the assistant', ru: 'Попробовать ассистента' },
+    'ai.note': { es: 'Asistente híbrido: conocimiento local + IA generativa. Sin enviar datos sensibles.', en: 'Hybrid assistant: local knowledge + generative AI. Do not send sensitive data.', ru: 'Гибридный ассистент: локальные знания + генеративный ИИ. Не отправляйте конфиденциальные данные.' },
+    'ai.mock.badge': { es: 'IA en línea', en: 'AI online', ru: 'ИИ онлайн' },
+    'ai.mock.q1': { es: '¿Cuánto cuesta una tienda?', en: 'How much does a store cost?', ru: 'Сколько стоит магазин?' },
+    'ai.mock.a1': { es: 'El plan <b>Pro</b> parte de <b>$1,990</b> e incluye hasta 30 productos. ¿Cuántos necesita?', en: 'The <b>Pro</b> plan starts at <b>$1,990</b> and includes up to 30 products. How many do you need?', ru: 'План <b>Pro</b> — от <b>$1,990</b>, до 30 товаров. Сколько вам нужно?' },
+    'ai.mock.q2': { es: 'Unos 20', en: 'About 20', ru: 'Около 20' },
+    'ai.mock.a2': { es: 'Perfecto: Pro encaja. ¿Quiere que prepare el alcance y el plazo?', en: 'Perfect: Pro fits. Want me to prepare the scope and timeline?', ru: 'Отлично: Pro подходит. Подготовить объём и сроки?' },
+    'ai.mock.typing': { es: 'Escribiendo…', en: 'Typing…', ru: 'Печатает…' },
 
     // STRUCTURE
     'str.kicker': { es: 'Estructura que genera confianza', en: 'A structure that builds trust', ru: 'Структура, которая вызывает доверие' },
@@ -120,8 +173,17 @@
     // PRICING
     'pr.kicker': { es: 'Tarifas y alcance', en: 'Pricing & scope', ru: 'Тарифы и объём' },
     'pr.title': { es: '¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span>', en: 'How much does<br class="br-desktop"> <span class="blue">your website cost?</span>', ru: 'Сколько стоит<br class="br-desktop"> <span class="blue">ваш сайт?</span>' },
-    'pr.note': { es: 'Precios de referencia en USD, calculados por horas estimadas × tarifa base. El presupuesto final se cierra por escrito según el alcance, las integraciones y los contenidos.', en: 'Reference prices in USD, calculated as estimated hours × base rate. The final quote is fixed in writing according to scope, integrations and content.', ru: 'Ориентировочные цены в USD, рассчитанные как оценка часов × базовая ставка. Итоговая стоимость фиксируется письменно по объёму, интеграциям и контенту.' },
+    'pr.note': { es: 'Precios de introducción en USD, calculados por horas estimadas × tarifa base. El presupuesto final se cierra por escrito según el alcance, las integraciones y los contenidos.', en: 'Introductory prices in USD, calculated as estimated hours × base rate. The final quote is fixed in writing according to scope, integrations and content.', ru: 'Вводные цены в USD, рассчитанные как оценка часов × базовая ставка. Итоговая стоимость фиксируется письменно по объёму, интеграциям и контенту.' },
     'pr.from': { es: 'desde', en: 'from', ru: 'от' },
+    'pr.promo.badge': { es: 'Programa fundador', en: 'Founder program', ru: 'Программа основателя' },
+    'pr.promo.title': { es: 'Primeros 10 proyectos: dominio gratis y 1 mes de Care.', en: 'First 10 projects: free domain and 1 month of Care.', ru: 'Первые 10 проектов: домен бесплатно и 1 месяц Care.' },
+    'pr.promo.text': { es: 'Precio de introducción, acompañamiento posterior y caso de estudio opcional. Sin letra pequeña.', en: 'Introductory pricing, post-launch support and an optional case study. No fine print.', ru: 'Вводная цена, поддержка после запуска и кейс по желанию. Без мелкого шрифта.' },
+    'pr.promo.btn': { es: 'Reservar cupo', en: 'Reserve a spot', ru: 'Забронировать место' },
+    'pr.care.kicker': { es: 'Después de publicar', en: 'After launch', ru: 'После запуска' },
+    'pr.care.title': { es: 'Plan Care · $39/mes', en: 'Care plan · $39/month', ru: 'План Care · $39/мес' },
+    'pr.care.text': { es: 'Actualizaciones, copias de seguridad, monitoreo y 1 hora de cambios al mes. Sin permanencia.', en: 'Updates, backups, monitoring and 1 hour of changes per month. No lock-in.', ru: 'Обновления, резервные копии, мониторинг и 1 час правок в месяц. Без обязательств.' },
+    'pr.care.btn': { es: 'Añadir Care', en: 'Add Care', ru: 'Подключить Care' },
+    'pr.foot4': { es: 'Pago completo: 5 % de descuento', en: 'Paid in full: 5% off', ru: 'Полная оплата: скидка 5 %' },
     'pr.currency': { es: 'USD', en: 'USD', ru: 'USD' },
     'pr.1.chip': { es: 'Presencia rápida', en: 'Quick launch', ru: 'Быстрый старт' },
     'pr.1.desc': { es: 'Para lanzar una página profesional cuanto antes, con lo esencial bien hecho.', en: 'To launch a professional page as soon as possible, with the essentials done right.', ru: 'Чтобы запустить профессиональную страницу как можно быстрее, с качественной базой.' },
@@ -135,10 +197,11 @@
     'pr.1.i6': { es: 'SEO básico y metadatos', en: 'Basic SEO and metadata', ru: 'Базовое SEO и метаданные' },
     'pr.1.i7': { es: 'Conexión de dominio', en: 'Domain connection', ru: 'Подключение домена' },
     'pr.1.i8': { es: '2 rondas de ajustes', en: '2 rounds of revisions', ru: '2 раунда правок' },
+    'pr.1.i9': { es: '30 días de soporte', en: '30 days of support', ru: '30 дней поддержки' },
     'pr.1.btn': { es: 'Quiero el plan Start', en: 'Choose Start plan', ru: 'Выбрать план Start' },
     'pr.2.chip': { es: 'Más elegido', en: 'Most popular', ru: 'Самый популярный' },
     'pr.2.desc': { es: 'Diseño y desarrollo a medida para un negocio que necesita una presencia completa.', en: 'Custom design and development for a business that needs a complete presence.', ru: 'Индивидуальный дизайн и разработка для бизнеса, которому нужно полноценное присутствие.' },
-    'pr.2.term': { es: '7 – 14 días · hasta 8 páginas', en: '7 – 14 days · up to 8 pages', ru: '7 – 14 дней · до 8 страниц' },
+    'pr.2.term': { es: '7 – 14 días · hasta 6 páginas', en: '7 – 14 days · up to 6 pages', ru: '7 – 14 дней · до 6 страниц' },
     'pr.2.text': { es: 'Para empresas que quieren explicar bien sus servicios, diferenciarse y recibir contactos de calidad.', en: 'For companies that want to explain their services clearly, stand out, and get quality leads.', ru: 'Для компаний, которые хотят ясно представить услуги, выделиться и получать качественные заявки.' },
     'pr.2.i1': { es: 'Análisis del negocio y la competencia', en: 'Business and competitor analysis', ru: 'Анализ бизнеса и конкурентов' },
     'pr.2.i2': { es: 'Arquitectura de la información', en: 'Information architecture', ru: 'Архитектура информации' },
@@ -150,15 +213,15 @@
     'pr.2.i8': { es: 'SEO técnico y datos estructurados', en: 'Technical SEO and structured data', ru: 'Техническое SEO и структурированные данные' },
     'pr.2.i9': { es: 'Velocidad y accesibilidad', en: 'Speed and accessibility', ru: 'Скорость и доступность' },
     'pr.2.i10': { es: 'Publicación y dominio', en: 'Launch and domain setup', ru: 'Публикация и домен' },
-    'pr.2.i11': { es: '3 rondas de ajustes', en: '3 rounds of revisions', ru: '3 раунда правок' },
-    'pr.2.i12': { es: '60 días de soporte', en: '60 days of support', ru: '60 дней поддержки' },
+    'pr.2.i11': { es: '2 rondas de ajustes', en: '2 rounds of revisions', ru: '2 раунда правок' },
+    'pr.2.i12': { es: '30 días de soporte', en: '30 days of support', ru: '30 дней поддержки' },
     'pr.2.btn': { es: 'Quiero el plan Business', en: 'Choose Business plan', ru: 'Выбрать план Business' },
     'pr.3.chip': { es: 'Proyecto completo', en: 'Full project', ru: 'Полный проект' },
     'pr.3.desc': { es: 'Catálogo, tienda o plataforma con panel de administración y procesos de venta.', en: 'Catalog, store or platform with an admin panel and sales workflows.', ru: 'Каталог, магазин или платформа с админ-панелью и процессами продаж.' },
-    'pr.3.term': { es: '21 – 35 días · a medida', en: '21 – 35 days · custom', ru: '21 – 35 дней · индивидуально' },
+    'pr.3.term': { es: '21 – 30 días · a medida', en: '21 – 30 days · custom', ru: '21 – 30 дней · индивидуально' },
     'pr.3.text': { es: 'Para negocios que venden productos o gestionan un catálogo amplio y necesitan autonomía para actualizarlo.', en: 'For businesses that sell products or manage a large catalog and need autonomy to update it.', ru: 'Для бизнеса, который продаёт товары или управляет большим каталогом и хочет обновлять его самостоятельно.' },
     'pr.3.i1': { es: 'Todo lo incluido en Business', en: 'Everything in Business', ru: 'Всё из плана Business' },
-    'pr.3.i2': { es: 'Catálogo con categorías y búsqueda', en: 'Catalog with categories and search', ru: 'Каталог с категориями и поиском' },
+    'pr.3.i2': { es: 'Catálogo de hasta 30 productos con búsqueda', en: 'Catalog of up to 30 products with search', ru: 'Каталог до 30 товаров с поиском' },
     'pr.3.i3': { es: 'Fichas de producto', en: 'Product detail pages', ru: 'Карточки товаров' },
     'pr.3.i4': { es: 'Panel de administración', en: 'Admin panel', ru: 'Панель администратора' },
     'pr.3.i5': { es: 'Carrito y pedidos (o consulta directa)', en: 'Cart and orders (or direct inquiry)', ru: 'Корзина и заказы (или прямая заявка)' },
@@ -166,7 +229,8 @@
     'pr.3.i7': { es: 'Integración con inventario (opcional)', en: 'Inventory integration (optional)', ru: 'Интеграция со складом (опционально)' },
     'pr.3.i8': { es: 'Analítica y embudos', en: 'Analytics and funnels', ru: 'Аналитика и воронки' },
     'pr.3.i9': { es: 'Capacitación de uso', en: 'Usage training', ru: 'Обучение работе' },
-    'pr.3.i10': { es: '90 días de soporte', en: '90 days of support', ru: '90 дней поддержки' },
+    'pr.3.i11': { es: '3 rondas de ajustes', en: '3 rounds of revisions', ru: '3 раунда правок' },
+    'pr.3.i10': { es: '60 días de soporte', en: '60 days of support', ru: '60 дней поддержки' },
     'pr.3.btn': { es: 'Quiero el plan Pro', en: 'Choose Pro plan', ru: 'Выбрать план Pro' },
     'pr.foot1': { es: 'Sin costes ocultos', en: 'No hidden costs', ru: 'Без скрытых платежей' },
     'pr.foot2': { es: '50 % para empezar, 50 % al publicar', en: '50% to start, 50% on launch', ru: '50% в начале, 50% при запуске' },
@@ -175,7 +239,7 @@
     'pr.method.title': { es: 'El precio sale de un cálculo, no de un número al azar.', en: 'The price comes from a calculation, not a random number.', ru: 'Цена — результат расчёта, а не случайное число.' },
     'pr.method.lead': { es: 'Estimo el trabajo por tareas, lo convierto en horas y aplico una tarifa base. Después contrasto el resultado con métodos formales de ingeniería de software y con el mercado.', en: 'I estimate the work task by task, turn it into hours and apply a base rate. Then I cross-check the result against formal software engineering methods and the market.', ru: 'Оцениваю работу по задачам, перевожу в часы и применяю базовую ставку. Затем сверяю результат с формальными методами программной инженерии и рынком.' },
     'pr.method.1.t': { es: 'Alcance en horas', en: 'Scope in hours', ru: 'Объём в часах' },
-    'pr.method.1.d': { es: 'Start ≈ 15 h · Business ≈ 35 h · Pro ≈ 70 h. Incluye diseño, desarrollo, SEO, pruebas y publicación.', en: 'Start ≈ 15 h · Business ≈ 35 h · Pro ≈ 70 h. Includes design, development, SEO, testing and launch.', ru: 'Start ≈ 15 ч · Business ≈ 35 ч · Pro ≈ 70 ч. Включает дизайн, разработку, SEO, тесты и запуск.' },
+    'pr.method.1.d': { es: 'Start ≈ 12 h · Business ≈ 25 h · Pro ≈ 50 h. Incluye diseño, desarrollo, SEO, pruebas y publicación.', en: 'Start ≈ 12 h · Business ≈ 25 h · Pro ≈ 50 h. Includes design, development, SEO, testing and launch.', ru: 'Start ≈ 12 ч · Business ≈ 25 ч · Pro ≈ 50 ч. Включает дизайн, разработку, SEO, тесты и запуск.' },
     'pr.method.2.t': { es: 'Tarifa base', en: 'Base rate', ru: 'Базовая ставка' },
     'pr.method.2.d': { es: '$40/h, por debajo del rango habitual de agencias ($50–100/h) y cerca de la mediana de EE. UU. ($45.85/h, BLS).', en: '$40/h, below the usual agency range ($50–100/h) and close to the US median ($45.85/h, BLS).', ru: '$40/ч — ниже обычного диапазона агентств ($50–100/ч) и близко к медиане США ($45.85/ч, BLS).' },
     'pr.method.3.t': { es: 'Contraste técnico', en: 'Technical cross-check', ru: 'Техническая сверка' },
@@ -204,7 +268,7 @@
     'pf.tag.eng': { es: 'Ingeniería', en: 'Engineering', ru: 'Инженерия' },
     'pf.1.desc': { es: 'Sitio corporativo y catálogo para una empresa de aluminio y materiales de construcción en Cuba. 24 productos, fichas individuales, consultas por WhatsApp y un panel que publica cambios sin tocar el código.', en: 'Corporate website and catalog for an aluminum and construction materials company in Cuba. 24 products, detail pages, WhatsApp inquiries and an admin panel that publishes changes without touching code.', ru: 'Корпоративный сайт и каталог для компании по алюминию и стройматериалам на Кубе. 24 товара, карточки, заявки в WhatsApp и панель, которая публикует изменения без кода.' },
     'pf.2.desc': { es: 'Plataforma fintech para remesas entre Rusia y Cuba. Cotización en vivo, trazabilidad por operación, KYC, ledger de partida doble y panel administrativo, con interfaz en español y ruso.', en: 'Fintech platform for remittances between Russia and Cuba. Live rates, per-operation traceability, KYC, double-entry ledger and admin panel, with Spanish and Russian UI.', ru: 'Финтех-платформа для переводов между Россией и Кубой. Живой курс, трассировка операций, KYC, двойная бухгалтерия и админ-панель на испанском и русском.' },
-    'pf.3.title': { es: 'SEDERG · Perfil técnico', en: 'SEDERG · Technical profile', ru: 'SEDERG · Технический профиль' },
+    'pf.3.title': { es: 'SedergSoft · Perfil técnico', en: 'SedergSoft · Technical profile', ru: 'SedergSoft · Технический профиль' },
     'pf.3.desc': { es: 'Identidad de ingeniería y documentación de proyectos: stack, arquitectura, decisiones técnicas y repositorios públicos. Una muestra de cómo trabajo y cómo explico lo que construyo.', en: 'Engineering identity and project documentation: stack, architecture, technical decisions and public repositories. A sample of how I work and explain what I build.', ru: 'Инженерный профиль и документация проектов: стек, архитектура, технические решения и публичные репозитории. Пример того, как я работаю и объясняю свои решения.' },
 
     // PROCESS
@@ -254,7 +318,7 @@
     'ct.type5': { es: 'Otro / no estoy seguro', en: 'Other / not sure', ru: 'Другое / не уверен' },
     'ct.msg': { es: 'Cuénteme brevemente', en: 'Tell me briefly', ru: 'Кратко опишите' },
     'ct.msgPh': { es: '¿Qué hace su negocio y qué le gustaría lograr con el sitio?', en: 'What does your business do and what would you like to achieve with the site?', ru: 'Чем занимается ваш бизнес и чего вы хотите достичь с сайтом?' },
-    'ct.consent': { es: 'Acepto que SEDERG use estos datos para responder a mi consulta.', en: 'I agree that SEDERG may use this data to reply to my inquiry.', ru: 'Я согласен(на), что SEDERG использует эти данные для ответа на мой запрос.' },
+    'ct.consent': { es: 'Acepto que SedergSoft use estos datos para responder a mi consulta.', en: 'I agree that SedergSoft may use this data to reply to my inquiry.', ru: 'Я согласен(на), что SedergSoft использует эти данные для ответа на мой запрос.' },
     'ct.privacy': { es: 'Política de privacidad', en: 'Privacy policy', ru: 'Политика конфиденциальности' },
     'ct.submit': { es: 'Enviar por WhatsApp', en: 'Send via WhatsApp', ru: 'Отправить в WhatsApp' },
     'ct.note': { es: 'El formulario abre WhatsApp con su mensaje listo. No se guardan datos en ningún servidor.', en: 'The form opens WhatsApp with your message ready. No data is stored on any server.', ru: 'Форма откроет WhatsApp с готовым сообщением. Данные не сохраняются на сервере.' },
@@ -263,7 +327,7 @@
     'ct.errMsg': { es: 'Cuénteme un poco más: al menos una frase sobre su proyecto.', en: 'Tell me a bit more: at least one sentence about your project.', ru: 'Расскажите чуть больше: хотя бы одно предложение о проекте.' },
     'ct.errConsent': { es: 'Necesito su consentimiento para responderle.', en: 'I need your consent to reply.', ru: 'Нужно ваше согласие, чтобы я мог ответить.' },
     'ct.errForm': { es: 'Revise los campos marcados antes de enviar.', en: 'Please check the highlighted fields before sending.', ru: 'Проверьте отмеченные поля перед отправкой.' },
-    'ct.opening': { es: 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +53 6315 2212.', en: 'Opening WhatsApp with your message… If it doesn\'t open, message me directly at +53 6315 2212.', ru: 'Открываю WhatsApp с вашим сообщением… Если не открылось, напишите мне напрямую: +53 6315 2212.' },
+    'ct.opening': { es: 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +7 985 509-12-19.', en: 'Opening WhatsApp with your message… If it doesn\'t open, message me directly at +7 985 509-12-19.', ru: 'Открываю WhatsApp с вашим сообщением… Если не открылось, напишите мне напрямую: +7 985 509-12-19.' },
 
     // FAQ
     'faq.kicker': { es: 'Preguntas frecuentes', en: 'Frequently asked questions', ru: 'Частые вопросы' },
@@ -288,24 +352,43 @@
     'ft.available': { es: 'Disponible para proyectos', en: 'Available for projects', ru: 'Открыт для проектов' },
 
     // CHAT
-    'chat.fabStatus': { es: 'En línea · respondo pronto', en: 'Online · quick replies', ru: 'Онлайн · отвечаю быстро' },
-    'chat.title': { es: 'Asistente de SEDERG', en: 'SEDERG Assistant', ru: 'Ассистент SEDERG' },
-    'chat.subtitle': { es: 'Respuestas rápidas sobre el servicio', en: 'Quick answers about the service', ru: 'Быстрые ответы о сервисе' },
-    'chat.placeholder': { es: 'Escriba su pregunta...', en: 'Type your question...', ru: 'Введите вопрос...' },
+    'chat.fabStatus': { es: 'IA en línea · responde al instante', en: 'AI online · instant replies', ru: 'ИИ онлайн · отвечает сразу' },
+    'chat.title': { es: 'Asistente de SedergSoft', en: 'SedergSoft Assistant', ru: 'Ассистент SedergSoft' },
+    'chat.subtitle': { es: 'IA + conocimiento del estudio', en: 'AI + studio knowledge', ru: 'ИИ + знания студии' },
+    'chat.placeholder': { es: 'Cuénteme su proyecto o haga una pregunta…', en: 'Tell me about your project or ask anything…', ru: 'Расскажите о проекте или задайте вопрос…' },
     'chat.inputAria': { es: 'Escriba su pregunta', en: 'Type your question', ru: 'Введите вопрос' },
     'chat.send': { es: 'Enviar', en: 'Send', ru: 'Отправить' },
     'chat.footer': { es: '¿Prefiere hablar con una persona?', en: 'Prefer to talk to a person?', ru: 'Хотите поговорить с человеком?' },
     'chat.whatsappLink': { es: 'WhatsApp', en: 'WhatsApp', ru: 'WhatsApp' },
+    'chat.handoff': { es: 'Hablar con una persona', en: 'Talk to a person', ru: 'Связаться с человеком' },
+    'chat.disclaimer': { es: 'Asistente IA: puede cometer errores. Para datos sensibles, use WhatsApp.', en: 'AI assistant: it can make mistakes. For sensitive data, use WhatsApp.', ru: 'ИИ-ассистент: может ошибаться. Для конфиденциальных данных используйте WhatsApp.' },
+    'chat.aiBadge': { es: 'IA', en: 'AI', ru: 'ИИ' },
+    'chat.online': { es: 'En línea', en: 'Online', ru: 'Онлайн' },
+    'chat.thinking': { es: 'Analizando…', en: 'Thinking…', ru: 'Думаю…' },
+    'chat.reset': { es: 'Nueva conversación', en: 'New conversation', ru: 'Новый диалог' },
+    'chat.resetAria': { es: 'Empezar una conversación nueva', en: 'Start a new conversation', ru: 'Начать новый диалог' },
+    'chat.close': { es: 'Cerrar chat', en: 'Close chat', ru: 'Закрыть чат' },
+    'chat.open': { es: 'Abrir el asistente IA', en: 'Open the AI assistant', ru: 'Открыть ИИ-ассистента' },
     'chat.greeting': {
-      es: 'Hola 👋 Soy el asistente de SEDERG. Puedo resolver dudas sobre servicios, precios, plazos y cómo empezamos. ¿Qué le gustaría saber?',
-      en: "Hi 👋 I'm SEDERG's assistant. I can answer questions about services, pricing, timelines, and how to get started. What would you like to know?",
-      ru: 'Привет 👋 Я ассистент SEDERG. Могу ответить на вопросы об услугах, ценах, сроках и о том, как начать. Что вас интересует?'
+      es: 'Hola 👋 Soy el asistente IA de SedergSoft. Puedo recomendarle un plan, explicar precios y plazos, o preparar el resumen de su proyecto para pasarlo a una persona. ¿Qué necesita?',
+      en: "Hi 👋 I'm SedergSoft's AI assistant. I can recommend a plan, explain pricing and timelines, or prepare a project summary for a human. What do you need?",
+      ru: 'Привет 👋 Я ИИ-ассистент SedergSoft. Могу рекомендовать план, объяснить цены и сроки или подготовить сводку проекта для человека. Что вам нужно?'
     },
     'chat.fallback': {
-      es: 'Buena pregunta. Para darle una respuesta precisa, lo mejor es comentarlo directamente. Puede escribirme por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> o por <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">Telegram</a>.',
-      en: 'Good question. For a precise answer, it\'s best to discuss it directly. You can message me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">Telegram</a>.',
-      ru: 'Хороший вопрос. Для точного ответа лучше обсудить это напрямую. Напишите мне в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> или <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">Telegram</a>.'
+      es: 'No quiero inventarle una respuesta. Puedo ayudarle con precios, plazos, alcance, pagos, IA o recomendarle un plan; si prefiere, le paso con una persona por <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.',
+      en: 'I don’t want to make up an answer. I can help with pricing, timelines, scope, payments, AI or recommend a plan; if you prefer, I’ll hand you over to a person on <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.',
+      ru: 'Не хочу выдумывать ответ. Могу помочь с ценами, сроками, объёмом, оплатой, ИИ или рекомендовать план; если хотите, передам человеку в <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
     },
+    'chat.aiUnavailable': {
+      es: 'La IA no está disponible en este momento, pero puedo responder con la información del sitio. Si su pregunta es muy específica, escríbame por <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.',
+      en: 'AI is unavailable right now, but I can answer from the site information. If your question is very specific, message me on <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.',
+      ru: 'ИИ сейчас недоступен, но я могу ответить по информации сайта. Если вопрос очень специфичный, напишите в <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
+    },
+    'chat.quoteStart': { es: 'Perfecto. ¿Qué necesita?', en: 'Great. What do you need?', ru: 'Отлично. Что вам нужно?' },
+    'chat.quotePages': { es: '¿Cuántas páginas o secciones necesita?', en: 'How many pages or sections do you need?', ru: 'Сколько страниц или разделов нужно?' },
+    'chat.quoteProducts': { es: '¿Cuántos productos tendrá el catálogo?', en: 'How many products will the catalog have?', ru: 'Сколько товаров будет в каталоге?' },
+    'chat.quoteDeadline': { es: '¿Para cuándo lo necesita?', en: 'When do you need it?', ru: 'К какому сроку нужно?' },
+    'chat.handoffSummary': { es: 'Resumen para WhatsApp', en: 'WhatsApp summary', ru: 'Сводка для WhatsApp' },
 
     // CONTACT (actual copy)
     'ct.lead': { es: 'Respondo personalmente en menos de 24 horas laborables. Si aún no tiene todo definido, no se preocupe: lo vemos juntos y le propongo un camino concreto.', en: "I reply personally within 24 business hours. If you don't have everything defined yet, no worries: we'll figure it out together and I'll propose a clear path.", ru: 'Отвечаю лично в течение 24 рабочих часов. Если у вас ещё не всё определено — не переживайте: разберёмся вместе и я предложу конкретный план.' },
@@ -349,7 +432,7 @@
     'inc.12.d': { es: 'Una guía breve para que pueda mover el contenido básico.', en: 'A short guide so you can manage basic content.', ru: 'Краткая инструкция, чтобы вы могли менять базовый контент.' },
 
     // WHY
-    'why.kicker': { es: 'Por qué SEDERG', en: 'Why SEDERG', ru: 'Почему SEDERG' },
+    'why.kicker': { es: 'Por qué SedergSoft', en: 'Why SedergSoft', ru: 'Почему SedergSoft' },
     'why.title': { es: 'Tecnología moderna,<br class="br-desktop"> <span class="blue">trato de persona.</span>', en: 'Modern technology,<br class="br-desktop"> <span class="blue">human touch.</span>', ru: 'Современные технологии,<br class="br-desktop"> <span class="blue">человеческий подход.</span>' },
     'why.lead': { es: 'No hay una agencia detrás de varias capas de intermediarios. Hay un ingeniero de software que diseña, construye y responde por lo que entrega.', en: "There's no agency behind layers of middlemen. There's a software engineer who designs, builds and stands behind what he delivers.", ru: 'За этим нет агентства со слоями посредников. Есть инженер-программист, который проектирует, создаёт и отвечает за результат.' },
     'why.1.t': { es: 'Trato directo', en: 'Direct contact', ru: 'Прямой контакт' },
@@ -385,24 +468,24 @@
   // ---- Meta / page-level translations ----
   var META = {
     es: {
-      title: 'Sitios web llave en mano | SEDERG · Desarrollo web',
-      description: 'Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $600 USD. Contacto directo por WhatsApp, Telegram o email.',
-      ogTitle: 'Sitios web llave en mano que trabajan por su negocio | SEDERG',
-      ogDescription: 'Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $600 USD.',
+      title: 'Sitios web llave en mano | SedergSoft · Desarrollo web',
+      description: 'Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $490 USD. Contacto directo por WhatsApp, Telegram o email.',
+      ogTitle: 'Sitios web llave en mano que trabajan por su negocio | SedergSoft',
+      ogDescription: 'Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $490 USD.',
       ogLocale: 'es_ES'
     },
     en: {
-      title: 'Turnkey websites | SEDERG · Web development',
-      description: 'Turnkey website design and development for businesses: landing pages, corporate sites, catalogs and stores. Astro, React and TypeScript. From $600 USD. Direct contact via WhatsApp, Telegram or email.',
-      ogTitle: 'Turnkey websites that work for your business | SEDERG',
-      ogDescription: 'From concept to domain: structure, design, development, SEO and launch. Custom sites from $600 USD.',
+      title: 'Turnkey websites | SedergSoft · Web development',
+      description: 'Turnkey website design and development for businesses: landing pages, corporate sites, catalogs and stores. Astro, React and TypeScript. From $490 USD. Direct contact via WhatsApp, Telegram or email.',
+      ogTitle: 'Turnkey websites that work for your business | SedergSoft',
+      ogDescription: 'From concept to domain: structure, design, development, SEO and launch. Custom sites from $490 USD.',
       ogLocale: 'en_US'
     },
     ru: {
-      title: 'Сайты под ключ | SEDERG · Веб-разработка',
-      description: 'Разработка сайтов под ключ для бизнеса: лендинги, корпоративные сайты, каталоги и магазины. Astro, React и TypeScript. От $600 USD. Связь через WhatsApp, Telegram или email.',
-      ogTitle: 'Сайты под ключ, которые работают на ваш бизнес | SEDERG',
-      ogDescription: 'От идеи до домена: структура, дизайн, разработка, SEO и запуск. Индивидуальные сайты от $600 USD.',
+      title: 'Сайты под ключ | SedergSoft · Веб-разработка',
+      description: 'Разработка сайтов под ключ для бизнеса: лендинги, корпоративные сайты, каталоги и магазины. Astro, React и TypeScript. От $490 USD. Связь через WhatsApp, Telegram или email.',
+      ogTitle: 'Сайты под ключ, которые работают на ваш бизнес | SedergSoft',
+      ogDescription: 'От идеи до домена: структура, дизайн, разработка, SEO и запуск. Индивидуальные сайты от $490 USD.',
       ogLocale: 'ru_RU'
     }
   };
@@ -410,46 +493,46 @@
   // ---- FAQ translations (by index, matching DOM order) ----
   var FAQ = {
     es: [
-      ['¿Cómo se calcula el precio?', 'Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈15 h → $600 USD; Business ≈35 h → $1,400 USD; Pro ≈70 h → $2,800 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte.'],
+      ['¿Cómo se calcula el precio?', 'Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈12 h → $490 USD; Business ≈25 h → $990 USD; Pro ≈50 h → $1,990 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte. Los primeros 10 proyectos incluyen dominio gratis el primer año y un mes de Care.'],
       ['¿Qué incluye un sitio "llave en mano"?', 'Incluye la estructura, el diseño, el desarrollo, la adaptación a móvil, el SEO técnico básico, la conexión del dominio y la publicación. Usted recibe el sitio funcionando, no un archivo a medio terminar.'],
       ['¿Necesito tener los textos y las fotos?', 'Ayuda, pero no es obligatorio. Puedo trabajar con lo que tenga y proponer una estructura de textos base. Si necesita redacción completa o fotografía, lo presupuestamos aparte.'],
-      ['¿Cuánto tarda el proyecto?', 'Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 35 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.'],
-      ['¿Cómo se paga?', 'Se trabaja con un 50 % al iniciar y un 50 % al publicar. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).'],
+      ['¿Cuánto tarda el proyecto?', 'Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 30 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.'],
+      ['¿Cómo se paga?', 'Se trabaja con un 50 % al iniciar y un 50 % al publicar. Si paga el 100 % por adelantado, aplico un 5 % de descuento. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).'],
       ['¿El sitio será mío?', 'Sí. El dominio, el hosting y el código quedan a su nombre. No lo dejo atado a una plataforma propietaria ni a mensualidades obligatorias para que el sitio siga existiendo.'],
       ['¿Podré editar el contenido después?', 'Depende del plan. En los proyectos con catálogo o blog se incluye un panel de administración. En landings sencillas, los cambios pequeños se pueden hacer por soporte o con una guía.'],
       ['¿Trabaja con clientes fuera de Cuba?', 'Sí. Trabajo de forma remota con clientes en cualquier país. La comunicación se hace por WhatsApp, Telegram, correo o videollamada, y los pagos se coordinan según el país.'],
       ['¿Mi web aparecerá en Google?', 'Se entrega con SEO técnico: metadatos, sitemap, estructura semántica, velocidad y datos estructurados. El posicionamiento orgánico también depende del contenido y del tiempo, pero la base queda bien puesta.'],
-      ['¿Qué pasa si necesito algo que no está en los planes?', 'Los planes son referencias. Si necesita una integración específica, un sistema a medida o una funcionalidad especial, lo revisamos y le doy un presupuesto personalizado.'],
+      ['¿Qué pasa si necesito algo que no está en los planes?', 'Los planes son referencias. Si necesita una integración específica, un sistema a medida o una funcionalidad especial, lo revisamos y le doy un presupuesto personalizado. Los sistemas a medida parten de $3,500.'],
       ['¿Ofrece mantenimiento después de publicar?', 'Sí. Puedo encargarme de cambios, nuevas secciones, actualizaciones y soporte continuo. También puede quedarse con todo y gestionarlo por su cuenta.'],
       ['¿Qué tecnologías usa?', 'Para sitios rápidos y estáticos: Astro, HTML, CSS y JavaScript. Para interfaces más dinámicas: React y TypeScript. Para backends y paneles: PHP (Yii2) y PostgreSQL. Elijo la herramienta por el problema, no al revés.'],
       ['¿Qué pasa si no me gusta el diseño?', 'Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.']
     ],
     en: [
-      ['How is the price calculated?', 'I estimate hours per task and apply a $40/h base rate: Start ≈15 h → $600 USD; Business ≈35 h → $1,400 USD; Pro ≈70 h → $2,800 USD. The result is cross-checked with function points, use case points and COCOMO II, and against the market. The quote is fixed in writing after the brief; domain and hosting are separate.'],
+      ['How is the price calculated?', 'I estimate hours per task and apply a $40/h base rate: Start ≈12 h → $490 USD; Business ≈25 h → $990 USD; Pro ≈50 h → $1,990 USD. The result is cross-checked with function points, use case points and COCOMO II, and against the market. The quote is fixed in writing after the brief; domain and hosting are separate. The first 10 projects include a free domain for the first year and one month of Care.'],
       ['What does a "turnkey" website include?', 'It includes structure, design, development, mobile adaptation, basic technical SEO, domain connection and launch. You receive a working website, not a half-finished file.'],
       ['Do I need to have the copy and photos ready?', "It helps, but it's not required. I can work with what you have and propose a base content structure. If you need full copywriting or photography, we can quote it separately."],
-      ['How long does a project take?', 'A landing page is usually ready in 3 to 5 days. A corporate site takes 7 to 14 days. A catalog or store takes 21 to 35 days. The real timeline depends on how quickly content is approved.'],
-      ['How does payment work?', '50% at the start and 50% at launch. Larger projects can be split into more milestones. The payment method is agreed based on your country (transfer, crypto or another available option).'],
+      ['How long does a project take?', 'A landing page is usually ready in 3 to 5 days. A corporate site takes 7 to 14 days. A catalog or store takes 21 to 30 days. The real timeline depends on how quickly content is approved.'],
+      ['How does payment work?', '50% at the start and 50% at launch. If you pay 100% upfront, I apply a 5% discount. Larger projects can be split into more milestones. The payment method is agreed based on your country (transfer, crypto or another available option).'],
       ['Will the website be mine?', "Yes. The domain, hosting and code are in your name. I won't lock you into a proprietary platform or mandatory monthly fees just to keep the site online."],
       ['Will I be able to edit the content later?', 'It depends on the plan. Catalog or blog projects include an admin panel. For simple landing pages, small changes can be handled through support or a short guide.'],
       ['Do you work with clients outside Cuba?', 'Yes. I work remotely with clients in any country. Communication happens via WhatsApp, Telegram, email or video call, and payments are coordinated based on your country.'],
       ['Will my website show up on Google?', "It's delivered with technical SEO: metadata, sitemap, semantic structure, speed and structured data. Organic ranking also depends on content and time, but the foundation is set properly."],
-      ["What if I need something not in the plans?", "The plans are reference points. If you need a specific integration, a custom system or a special feature, we'll review it and I'll give you a custom quote."],
+      ["What if I need something not in the plans?", "The plans are reference points. If you need a specific integration, a custom system or a special feature, we'll review it and I'll give you a custom quote. Custom systems start at $3,500."],
       ['Do you offer maintenance after launch?', 'Yes. I can handle changes, new sections, updates and ongoing support. You can also keep everything and manage it yourself.'],
       ['What technologies do you use?', 'For fast static sites: Astro, HTML, CSS and JavaScript. For more dynamic interfaces: React and TypeScript. For backends and panels: PHP (Yii2) and PostgreSQL. I choose the tool for the problem, not the other way around.'],
       ["What if I don't like the design?", 'The structure and visual direction are validated before development. The process includes revision rounds (2 or 3 depending on the plan) so the final result feels like yours.']
     ],
     ru: [
-      ['Как рассчитывается цена?', 'Оцениваю часы по задачам и применяю базовую ставку $40/ч: Start ≈15 ч → $600 USD; Business ≈35 ч → $1,400 USD; Pro ≈70 ч → $2,800 USD. Результат сверяю с function points, use case points и COCOMO II, а также с рынком. Смета фиксируется письменно после брифа; домен и хостинг оплачиваются отдельно.'],
+      ['Как рассчитывается цена?', 'Оцениваю часы по задачам и применяю базовую ставку $40/ч: Start ≈12 ч → $490 USD; Business ≈25 ч → $990 USD; Pro ≈50 ч → $1,990 USD. Результат сверяю с function points, use case points и COCOMO II, а также с рынком. Смета фиксируется письменно после брифа; домен и хостинг оплачиваются отдельно. Первые 10 проектов включают бесплатный домен на первый год и месяц Care.'],
       ['Что входит в сайт «под ключ»?', 'Входит структура, дизайн, разработка, мобильная адаптация, базовое техническое SEO, подключение домена и запуск. Вы получаете работающий сайт, а не недоделанный файл.'],
       ['Нужны ли готовые тексты и фото?', 'Это помогает, но не обязательно. Я могу работать с тем, что есть, и предложить базовую структуру текстов. Если нужна полноценная копирайтинг или фотосъёмка — посчитаем отдельно.'],
-      ['Сколько занимает проект?', 'Лендинг обычно готов за 3–5 дней. Корпоративный сайт — за 7–14 дней. Каталог или магазин — 21–35 дней. Реальный срок зависит от скорости согласования материалов.'],
-      ['Как происходит оплата?', '50% в начале и 50% при запуске. Крупные проекты можно разделить на больше этапов. Способ оплаты согласуем в зависимости от страны (перевод, крипто или другой вариант).'],
+      ['Сколько занимает проект?', 'Лендинг обычно готов за 3–5 дней. Корпоративный сайт — за 7–14 дней. Каталог или магазин — 21–30 дней. Реальный срок зависит от скорости согласования материалов.'],
+      ['Как происходит оплата?', '50% в начале и 50% при запуске. При полной предоплате действует скидка 5 %. Крупные проекты можно разделить на больше этапов. Способ оплаты согласуем в зависимости от страны (перевод, крипто или другой вариант).'],
       ['Сайт будет моим?', 'Да. Домен, хостинг и код оформляются на ваше имя. Я не привязываю вас к проприетарной платформе или обязательной ежемесячной плате, чтобы сайт продолжал работать.'],
       ['Смогу ли я потом редактировать контент?', 'Зависит от плана. В проектах с каталогом или блогом есть админ-панель. Для простых лендингов небольшие изменения можно сделать через поддержку или по инструкции.'],
       ['Вы работаете с клиентами вне Кубы?', 'Да. Я работаю удалённо с клиентами из любой страны. Общение — через WhatsApp, Telegram, email или видеозвонок, а оплату согласуем в зависимости от страны.'],
       ['Мой сайт появится в Google?', 'Сайт сдаётся с техническим SEO: метаданные, sitemap, семантическая структура, скорость и структурированные данные. Органическое продвижение зависит и от контента, и от времени, но основа будет правильной.'],
-      ['Что если мне нужно что-то не из тарифов?', 'Тарифы — это ориентиры. Если нужна особая интеграция, индивидуальная система или специальная функция, мы обсудим это и я подготовлю персональный расчёт.'],
+      ['Что если мне нужно что-то не из тарифов?', 'Тарифы — это ориентиры. Если нужна особая интеграция, индивидуальная система или специальная функция, мы обсудим это и я подготовлю персональный расчёт. Индивидуальные системы — от $3,500.'],
       ['Есть ли поддержка после запуска?', 'Да. Я могу взять на себя изменения, новые разделы, обновления и постоянную поддержку. Также вы можете забрать всё и управлять сайтом самостоятельно.'],
       ['Какие технологии вы используете?', 'Для быстрых статических сайтов: Astro, HTML, CSS и JavaScript. Для динамичных интерфейсов: React и TypeScript. Для бэкенда и панелей: PHP (Yii2) и PostgreSQL. Выбираю инструмент под задачу, а не наоборот.'],
       ['Что если мне не понравится дизайн?', 'Структура и визуальное направление согласуются до разработки. В процессе есть раунды правок (2 или 3 в зависимости от плана), чтобы результат был вашим.']
@@ -475,7 +558,7 @@
     var ru = lang === 'ru';
 
     var explicitPrice = /precio|presupuesto|tarifa|coste|costo|\bprice\b|pricing|\bcost\b|budget|quote|стои|цен|бюджет|тариф/.test(t);
-    var explicitTime = /plazo|tiempo|tarda|tardan|demora|dias|semanas|how long|timeline|deadline|\bdays\b|\bweeks\b|срок|дней|недел|когда|долго|время/.test(t);
+    var explicitTime = /plazo|tiempo|tarda|tardan|demora|dias|semanas|how long|timeline|deadline|\bdays\b|\bweeks\b|срок|дней|недел|когда|долго|время|занима/.test(t);
     var priceQuestion = /cuanto (cuesta|vale|sale|cobra|es)|cuanto sale|precio|presupuesto|tarifa|coste|costo|price|pricing|cost|budget|quote|стои|цен|бюджет|сколько стоит|тариф/.test(t);
     // If the visitor names a project type, the specific answer below is more useful
     // than the generic price list (it still includes the relevant price).
@@ -483,16 +566,16 @@
 
     // timeline first when the question is explicitly about time
     if (explicitTime && !explicitPrice) {
-      if (ru) return 'Обычные сроки:\n• <b>Start</b>: 3–5 дней (лендинг)\n• <b>Business</b>: 7–14 дней (корпоративный сайт)\n• <b>Pro</b>: 21–35 дней (каталог или магазин)\n\nСрок начинается после утверждения объёма и основного контента. Есть дедлайн? Напишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>, обсудим.';
-      if (en) return 'Typical timelines:\n• <b>Start</b>: 3–5 days (landing page)\n• <b>Business</b>: 7–14 days (corporate site)\n• <b>Pro</b>: 21–35 days (catalog or store)\n\nThe timeline starts once the scope and main content are approved. Do you have a deadline? Message me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will check it.';
-      return 'Plazos habituales:\n• <b>Start</b>: 3–5 días (landing)\n• <b>Business</b>: 7–14 días (web corporativa)\n• <b>Pro</b>: 21–35 días (catálogo o tienda)\n\nEl plazo empieza cuando están aprobados el alcance y los contenidos principales. ¿Tiene una fecha límite? Escríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo revisamos.';
+      if (ru) return 'Обычные сроки:\n• <b>Start</b>: 3–5 дней (лендинг)\n• <b>Business</b>: 7–14 дней (корпоративный сайт)\n• <b>Pro</b>: 21–30 дней (каталог или магазин)\n\nСрок начинается после утверждения объёма и основного контента. Есть дедлайн? Напишите в <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>, обсудим.';
+      if (en) return 'Typical timelines:\n• <b>Start</b>: 3–5 days (landing page)\n• <b>Business</b>: 7–14 days (corporate site)\n• <b>Pro</b>: 21–30 days (catalog or store)\n\nThe timeline starts once the scope and main content are approved. Do you have a deadline? Message me on <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will check it.';
+      return 'Plazos habituales:\n• <b>Start</b>: 3–5 días (landing)\n• <b>Business</b>: 7–14 días (web corporativa)\n• <b>Pro</b>: 21–30 días (catálogo o tienda)\n\nEl plazo empieza cuando están aprobados el alcance y los contenidos principales. ¿Tiene una fecha límite? Escríbame por <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo revisamos.';
     }
 
     // pricing (generic; specific project questions fall through to their branch)
     if (priceQuestion && !namedProject) {
-      if (ru) return 'Ориентировочные цены (USD), с фиксированным объёмом:\n• <b>Start</b> — $600 · лендинг на 1 страницу · 3–5 дней\n• <b>Business</b> — $1,400 · корпоративный сайт до 8 страниц · 7–14 дней\n• <b>Pro</b> — $2,800 · каталог или магазин с админ-панелью · 21–35 дней\n\nЦена складывается из оценки часов × $40/ч, а не из случайного числа. Если объём меняется, цена пересчитывается. Нужен расчёт под ваш проект? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
-      if (en) return 'Reference prices (USD), with a fixed scope:\n• <b>Start</b> — $600 · 1-page landing · 3–5 days\n• <b>Business</b> — $1,400 · corporate site up to 8 pages · 7–14 days\n• <b>Pro</b> — $2,800 · catalog or store with admin panel · 21–35 days\n\nThe price comes from estimated hours × $40/h, not a random number. If the scope changes, it is recalculated. Want a quote for your case? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
-      return 'Precios de referencia (USD), con alcance cerrado:\n• <b>Start</b> — $600 · landing de 1 página · 3–5 días\n• <b>Business</b> — $1,400 · web corporativa de hasta 8 páginas · 7–14 días\n• <b>Pro</b> — $2,800 · catálogo o tienda con panel · 21–35 días\n\nEl precio sale de las horas estimadas × $40/h, no de un número al azar. Si el alcance cambia, se recalcula. ¿Quiere un presupuesto para su caso? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (ru) return 'Ориентировочные цены (USD), с фиксированным объёмом:\n• <b>Start</b> — $490 · лендинг на 1 страницу · 3–5 дней\n• <b>Business</b> — $990 · корпоративный сайт до 6 страниц · 7–14 дней\n• <b>Pro</b> — $1,990 · каталог или магазин с админ-панелью · 21–30 дней\n\nЦена складывается из оценки часов × $40/ч, а не из случайного числа. Если объём меняется, цена пересчитывается. Нужен расчёт под ваш проект? <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (en) return 'Reference prices (USD), with a fixed scope:\n• <b>Start</b> — $490 · 1-page landing · 3–5 days\n• <b>Business</b> — $990 · corporate site up to 6 pages · 7–14 days\n• <b>Pro</b> — $1,990 · catalog or store with admin panel · 21–30 days\n\nThe price comes from estimated hours × $40/h, not a random number. If the scope changes, it is recalculated. Want a quote for your case? <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      return 'Precios de referencia (USD), con alcance cerrado:\n• <b>Start</b> — $490 · landing de 1 página · 3–5 días\n• <b>Business</b> — $990 · web corporativa de hasta 6 páginas · 7–14 días\n• <b>Pro</b> — $1,990 · catálogo o tienda con panel · 21–30 días\n\nEl precio sale de las horas estimadas × $40/h, no de un número al azar. Si el alcance cambia, se recalcula. ¿Quiere un presupuesto para su caso? <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
     }
 
     // price objection
@@ -504,16 +587,16 @@
 
     // store / ecommerce project
     if (/tienda|ecommerce|e-commerce|carrito|catalogo|shop|store|магазин|каталог|товар/.test(t)) {
-      if (ru) return 'Для магазина или каталога план <b>Pro</b> начинается от <b>$2,800</b>: каталог с категориями и поиском, карточки товаров, админ-панель, корзина и заказы, платёжный шлюз для вашей страны, аналитика и 90 дней поддержки. Если каталог без онлайн-оплаты, объём корректируется и цена снижается. Примерно сколько у вас товаров?';
-      if (en) return 'For a store or catalog, the <b>Pro</b> plan starts at <b>$2,800</b> and includes a catalog with categories and search, product pages, admin panel, cart and orders, a payment gateway for your country, analytics and 90 days of support. If it is a catalog without online payment, the scope is adjusted and the price goes down. Roughly how many products do you have?';
-      return 'Para una tienda o catálogo, el plan <b>Pro</b> parte de <b>$2,800</b> e incluye catálogo con categorías y búsqueda, fichas de producto, panel de administración, carrito y pedidos, pasarela de pago según el país, analítica y 90 días de soporte. Si es un catálogo sin pago online, el alcance se ajusta y baja el precio. ¿Cuántos productos tiene aproximadamente?';
+      if (ru) return 'Для магазина или каталога план <b>Pro</b> начинается от <b>$1,990</b>: каталог с категориями и поиском, карточки товаров, админ-панель, корзина и заказы, платёжный шлюз для вашей страны, аналитика и 60 дней поддержки. Если каталог без онлайн-оплаты, объём корректируется и цена снижается. Примерно сколько у вас товаров?';
+      if (en) return 'For a store or catalog, the <b>Pro</b> plan starts at <b>$1,990</b> and includes a catalog with categories and search, product pages, admin panel, cart and orders, a payment gateway for your country, analytics and 60 days of support. If it is a catalog without online payment, the scope is adjusted and the price goes down. Roughly how many products do you have?';
+      return 'Para una tienda o catálogo, el plan <b>Pro</b> parte de <b>$1,990</b> e incluye catálogo con categorías y búsqueda, fichas de producto, panel de administración, carrito y pedidos, pasarela de pago según el país, analítica y 60 días de soporte. Si es un catálogo sin pago online, el alcance se ajusta y baja el precio. ¿Cuántos productos tiene aproximadamente?';
     }
 
     // landing / corporate project
     if (/landing|pagina web|sitio web|web corporativa|website|corporate site|лендинг|сайт|корпоратив/.test(t)) {
-      if (ru) return 'Для лендинга план <b>Start</b> начинается от <b>$600</b> (1 страница, 3–5 дней). Если нужно несколько страниц, индивидуальный дизайн и более полное SEO, план <b>Business</b> начинается от <b>$1,400</b> (до 8 страниц, 7–14 дней). Расскажите, какой у вас бизнес?';
-      if (en) return 'For a landing page, the <b>Start</b> plan starts at <b>$600</b> (1 page, 3–5 days). If you need several pages, custom design and fuller SEO, the <b>Business</b> plan starts at <b>$1,400</b> (up to 8 pages, 7–14 days). What kind of business do you have?';
-      return 'Para una landing page, el plan <b>Start</b> parte de <b>$600</b> (1 página, 3–5 días). Si necesita varias páginas, diseño a medida y SEO más completo, el plan <b>Business</b> parte de <b>$1,400</b> (hasta 8 páginas, 7–14 días). ¿Me cuenta qué tipo de negocio es?';
+      if (ru) return 'Для лендинга план <b>Start</b> начинается от <b>$490</b> (1 страница, 3–5 дней). Если нужно несколько страниц, индивидуальный дизайн и более полное SEO, план <b>Business</b> начинается от <b>$990</b> (до 6 страниц, 7–14 дней). Расскажите, какой у вас бизнес?';
+      if (en) return 'For a landing page, the <b>Start</b> plan starts at <b>$490</b> (1 page, 3–5 days). If you need several pages, custom design and fuller SEO, the <b>Business</b> plan starts at <b>$990</b> (up to 6 pages, 7–14 days). What kind of business do you have?';
+      return 'Para una landing page, el plan <b>Start</b> parte de <b>$490</b> (1 página, 3–5 días). Si necesita varias páginas, diseño a medida y SEO más completo, el plan <b>Business</b> parte de <b>$990</b> (hasta 6 páginas, 7–14 días). ¿Me cuenta qué tipo de negocio es?';
     }
 
     // services
@@ -531,24 +614,24 @@
     }
 
     // payment
-    if (/pago|pagar|forma de pago|payment|pay|how to pay|оплат|платеж|заплат/.test(t)) {
-      if (ru) return 'Оплата: 50% в начале и 50% при запуске. Для крупных проектов возможна разбивка на этапы. Способ оплаты согласуем по вашей стране (перевод, крипто или другой доступный вариант).';
-      if (en) return 'Payment: 50% to start and 50% on launch. Larger projects can be split into milestones. The payment method is agreed based on your country (transfer, crypto or another available option).';
-      return 'Pago: 50 % al iniciar y 50 % al publicar. Para proyectos grandes se puede dividir en hitos. El método se acuerda según su país (transferencia, cripto u otro medio disponible).';
+    if (/pago|pagar|paga|forma de pago|payment|pay|how to pay|оплат|платеж|заплат/.test(t)) {
+      if (ru) return 'Оплата: 50% в начале и 50% при запуске. При полной предоплате действует скидка 5 %. Для крупных проектов возможна разбивка на этапы. Способ оплаты согласуем по вашей стране (перевод, крипто или другой доступный вариант).';
+      if (en) return 'Payment: 50% to start and 50% on launch. If you pay 100% upfront, I apply a 5% discount. Larger projects can be split into milestones. The payment method is agreed based on your country (transfer, crypto or another available option).';
+      return 'Pago: 50 % al iniciar y 50 % al publicar. Si paga el 100 % por adelantado, aplico un 5 % de descuento. Para proyectos grandes se puede dividir en hitos. El método se acuerda según su país (transferencia, cripto u otro medio disponible).';
     }
 
     // start / process
     if (/empez|comenz|iniciar|proceso|start|begin|how.*work|process|начать|старт|процесс|как работ/.test(t)) {
-      if (ru) return 'Начать просто:\n1. Вы пишете мне о своём проекте\n2. Я задаю вопросы и предлагаю структуру + бюджет\n3. После согласования — 50% и старт работ\n4. Вы получаете готовый сайт\n\nНапишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>, и начнём.';
-      if (en) return 'Getting started is simple:\n1. You message me about your project\n2. I ask a few questions and propose a structure + budget\n3. After approval — 50% and we start\n4. You get a ready website\n\nMessage me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will begin.';
-      return 'Empezar es simple:\n1. Me escribe sobre su proyecto\n2. Le hago unas preguntas y le propongo estructura + presupuesto\n3. Al aprobar — 50 % y empezamos\n4. Recibe su sitio listo\n\nEscríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo vemos.';
+      if (ru) return 'Начать просто:\n1. Вы пишете мне о своём проекте\n2. Я задаю вопросы и предлагаю структуру + бюджет\n3. После согласования — 50% и старт работ\n4. Вы получаете готовый сайт\n\nНапишите в <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>, и начнём.';
+      if (en) return 'Getting started is simple:\n1. You message me about your project\n2. I ask a few questions and propose a structure + budget\n3. After approval — 50% and we start\n4. You get a ready website\n\nMessage me on <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will begin.';
+      return 'Empezar es simple:\n1. Me escribe sobre su proyecto\n2. Le hago unas preguntas y le propongo estructura + presupuesto\n3. Al aprobar — 50 % y empezamos\n4. Recibe su sitio listo\n\nEscríbame por <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo vemos.';
     }
 
     // contact
     if (/contact|whatsapp|telegram|correo|email|escribir|hablar|контакт|связ|написать|почт/.test(t)) {
-      if (ru) return 'Можно связаться напрямую:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
-      if (en) return 'You can reach me directly:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
-      return 'Puede contactarme directo:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
+      if (ru) return 'Можно связаться напрямую:\n• WhatsApp: <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">+7 985 509-12-19</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
+      if (en) return 'You can reach me directly:\n• WhatsApp: <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">+7 985 509-12-19</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
+      return 'Puede contactarme directo:\n• WhatsApp: <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">+7 985 509-12-19</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
     }
 
     // tech
@@ -567,23 +650,23 @@
 
     // maintenance
     if (/mantenimiento|soporte|mantener|maintenance|support|поддержк|обслуж/.test(t)) {
-      if (ru) return 'Да, предлагаю поддержку после запуска: изменения, новые разделы, обновления и сопровождение. Также можно передать сайт полностью вам. В планах Business — 60 дней поддержки, в Pro — 90 дней.';
-      if (en) return 'Yes, I offer post-launch support: changes, new sections, updates and ongoing help. You can also take full ownership and manage it yourself. Business includes 60 days of support, Pro includes 90.';
-      return 'Sí, ofrezco soporte después del lanzamiento: cambios, nuevas secciones, actualizaciones y acompañamiento. También puede quedarse con todo y gestionarlo usted. Business incluye 60 días de soporte, Pro incluye 90.';
+      if (ru) return 'Да, предлагаю поддержку после запуска: изменения, новые разделы, обновления и сопровождение. Также можно передать сайт полностью вам. В планах Business — 30 дней поддержки, в Pro — 60 дней.';
+      if (en) return 'Yes, I offer post-launch support: changes, new sections, updates and ongoing help. You can also take full ownership and manage it yourself. Business includes 30 days of support, Pro includes 60.';
+      return 'Sí, ofrezco soporte después del lanzamiento: cambios, nuevas secciones, actualizaciones y acompañamiento. También puede quedarse con todo y gestionarlo usted. Business incluye 30 días de soporte, Pro incluye 60.';
     }
 
     // greeting
     if (/^(hola|buenas|buenos dias|buenas tardes|hey|hi|hello|привет|здравствуйте|добрый день)[!., ]*$/.test(t)) {
-      if (ru) return 'Привет 👋 Я ассистент SEDERG. Могу ответить на вопросы о ценах, сроках, услугах и о том, как начать. Что вас интересует?';
-      if (en) return 'Hi 👋 I am SEDERG’s assistant. I can answer questions about pricing, timelines, services and how to get started. What would you like to know?';
-      return 'Hola 👋 Soy el asistente de SEDERG. Puedo responder dudas sobre precios, plazos, servicios y cómo empezar. ¿Qué le gustaría saber?';
+      if (ru) return 'Привет 👋 Я ассистент SedergSoft. Могу ответить на вопросы о ценах, сроках, услугах и о том, как начать. Что вас интересует?';
+      if (en) return 'Hi 👋 I am SedergSoft’s assistant. I can answer questions about pricing, timelines, services and how to get started. What would you like to know?';
+      return 'Hola 👋 Soy el asistente de SedergSoft. Puedo responder dudas sobre precios, plazos, servicios y cómo empezar. ¿Qué le gustaría saber?';
     }
 
     // thanks
     if (/gracias|thank|спасибо|благодар/.test(t)) {
-      if (ru) return 'Пожалуйста. Если хотите, я подготовлю предложение по вашему проекту — напишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
-      if (en) return 'You are welcome. If you want, I can prepare a proposal for your project — message me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
-      return 'Con gusto. Si quiere, le preparo una propuesta para su proyecto: escríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (ru) return 'Пожалуйста. Если хотите, я подготовлю предложение по вашему проекту — напишите в <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (en) return 'You are welcome. If you want, I can prepare a proposal for your project — message me on <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      return 'Con gusto. Si quiere, le preparo una propuesta para su proyecto: escríbame por <a href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
     }
 
     return null;

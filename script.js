@@ -1,12 +1,12 @@
 /* ============================================================
-   SEDERG · Desarrollo web — Portafolio
+   SedergSoft · Software studio — Portafolio
    Interacciones: menú, animaciones, carrusel, FAQ y formulario
    ============================================================ */
 
 (function () {
   'use strict';
 
-  var WHATSAPP = '5363152212';
+  var WHATSAPP = '79855091219';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Año actual ---------- */
@@ -101,6 +101,8 @@
     '.service-card',
     '.journey__step',
     '.price-card',
+    '.pricing__promo',
+    '.pricing__care',
     '.project-card',
     '.process-step',
     '.included-card',
@@ -311,7 +313,7 @@
 
       var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
       var tr2 = function (k, fallback) { return (window.SEDERG_I18N && window.SEDERG_I18N.t(k, getLang())) || fallback; };
-      if (status) status.textContent = tr2('ct.opening', 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +53 6315 2212.');
+      if (status) status.textContent = tr2('ct.opening', 'Abriendo WhatsApp con su mensaje… Si no se abre, escríbame directamente al +7 985 509-12-19.');
 
       var opened = window.open(url, '_blank', 'noopener');
       if (!opened) window.location.href = url;

@@ -1,26 +1,30 @@
 /* ============================================================
-   SEDERG · Desarrollo web — Portafolio
-   Sitio estático · HTML + CSS + JS
+   SedergSoft · Portafolio de desarrollo de software
+   Sitio estático · HTML + CSS + JS con tendencias 2026
    ============================================================ */
 
 :root {
-  --blue: #0b68fd;
-  --blue-dark: #0754cc;
-  --blue-soft: #eaf1ff;
-  --navy: #051327;
-  --navy-2: #0b1b33;
-  --ink: #0f1b2d;
-  --text: #33405a;
-  --muted: #5a6473;
-  --line: #e6ecf5;
-  --page: #fafbfd;
-  --white: #fff;
-  --green: #22c55e;
-  --radius: 16px;
-  --shadow-sm: 0 6px 18px rgba(16, 42, 86, .06);
-  --shadow-md: 0 16px 44px rgba(16, 42, 86, .10);
-  --shadow-lg: 0 30px 80px rgba(16, 42, 86, .16);
-  --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --primary: #068af7;
+  --primary-dark: #0466c8;
+  --primary-soft: #e8f4ff;
+  --navy: #0a0f2a;
+  --navy-2: #0e1428;
+  --ink: #0e1e3a;
+  --text: #2d3a50;
+  --muted: #6a7a98;
+  --line: #e4e8f0;
+  --page: #fafafa;
+  --white: #ffffff;
+  --accent: #00d4aa;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, .05);
+  --shadow-md: 0 12px 36px rgba(0, 0, 0, .08);
+  --shadow-lg: 0 30px 60px rgba(0, 0, 0, .12);
+  --font: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --transition: all .25s var(--cubic, var(--cubic-bezier, .4, 0, .2, 1));
+  --cubic: cubic-bezier(.4, 0, .2, 1);
 }
 
 *,
@@ -41,6 +45,14 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  background-attachment: fixed;
+  background-size: 400% 400%;
+  animation: bgGradient 15s ease infinite;
+  @keyframes bgGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -419,7 +431,7 @@ svg { display: block; }
   border: 1px solid #dbe5f2;
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-xl);
 }
 .browser__bar {
   display: flex;
@@ -958,7 +970,77 @@ svg { display: block; }
 }
 .pricing__foot .ic { color: var(--blue); font-size: 16px; }
 
-/* Método de cálculo */
+/* Promoción de lanzamiento */
+.pricing__promo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  padding: 18px 20px;
+  border: 1px solid #cfe0ff;
+  border-radius: 18px;
+  background:
+    radial-gradient(520px 160px at 0% 0%, rgba(11, 104, 253, .10), transparent 70%),
+    #f6faff;
+}
+.pricing__promo-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pricing__promo-copy { flex: 1; min-width: 0; }
+.pricing__promo-copy strong { display: block; font-size: 14.5px; line-height: 1.35; }
+.pricing__promo-copy span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.pricing__promo-btn { flex: 0 0 auto; }
+.pricing__promo + .pricing-grid { margin-top: 26px; }
+
+/* Plan Care */
+.pricing__care {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 22px;
+  padding: 24px 28px;
+  border: 1px solid #dbe6f7;
+  border-radius: 20px;
+  background: #f7faff;
+}
+.pricing__care-kicker {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.pricing__care h3 { margin-top: 6px; font-size: 24px; letter-spacing: -.02em; }
+.pricing__care p { max-width: 720px; margin-top: 6px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.pricing__care .btn { flex: 0 0 auto; }
+
+
+.price-card:hover {transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.price-card__price {font-size:48px;line-height:1}
+.price-card__term {color:var(--muted);font-size:13px}
+.pricing__promo {border-radius:var(--radius-lg);border:1px solid var(--line);background:linear-gradient(135deg,var(--primary-soft) 0%,var(--page) 100%);padding:24px 28px;margin-top:32px}
+.pricing__promo-badge {background:var(--primary);color:#fff;border-radius:999px;padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:.06em text-transform:uppercase}
+.pricing__care {border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--white);padding:28px 32px;margin-top:32px;display:flex;align-items:center;justify-content:space-between}
+.pricing__care-kicker {color:var(--primary);font-size:11px;font-weight:700;letter-spacing:.1em text-transform:uppercase}
+.pricing__care h3 {margin:0;font-size:22px;letter-spacing:-.02em}
+.pricing__care p {margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.pricing__method-list li {padding:14px 16px;border-radius:var(--radius-sm);margin-bottom:8px;background:var(--primary-soft);transition:background .2s}
+.pricing__method-list li:hover {background:var(--primary-soft)}
+.pricing__method-note {color:var(--muted);font-size:12px;margin-top:16px}
+
 .pricing__method {
   margin-top: 34px;
   padding: 36px;
@@ -1771,6 +1853,10 @@ svg { display: block; }
   .pricing__method { padding: 24px 18px; border-radius: 20px; }
   .pricing__method-head h3 { font-size: 24px; }
   .pricing__method-list li { padding: 15px; }
+  .pricing__promo { flex-direction: column; align-items: flex-start; padding: 18px; }
+  .pricing__promo-btn { width: 100%; }
+  .pricing__care { flex-direction: column; align-items: flex-start; padding: 22px 18px; }
+  .pricing__care .btn { width: 100%; }
 
   .portfolio__controls { display: none; }
   .portfolio__track { margin-top: 30px; gap: 16px; }
@@ -1840,6 +1926,8 @@ svg { display: block; }
   .service-card { padding: 22px 20px; }
   .section-head h2, .session-head h2, .portfolio__head h2 { font-size: 29px; }
   .price-card { padding: 24px 20px; }
+  .pricing__promo-copy strong { font-size: 14px; }
+  .pricing__care h3 { font-size: 21px; }
   .included-grid { grid-template-columns: 1fr; }
   .project-card__actions { flex-direction: column; }
   .project-card__actions .btn { width: 100%; }
@@ -2008,7 +2096,7 @@ svg { display: block; }
   cursor: pointer;
   transition: transform .2s, box-shadow .2s;
 }
-.chat-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(16, 40, 80, .26); }
+.chat-fab:hover { transform: translateY(-4px); box-shadow:var(--shadow-lg) }
 .chat-fab__avatar {
   display: grid;
   place-items: center;
