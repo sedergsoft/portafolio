@@ -12,6 +12,7 @@ portafolio/
 ├── privacidad.html         Política de privacidad
 ├── styles.css              Estilos completos y responsive (tokens, componentes, animaciones)
 ├── script.js               Menú móvil, nav activa, animaciones, carrusel, FAQ, formulario
+├── i18n.js                 Traducciones ES/EN/RU, detección de idioma por IP y chatbot
 ├── README.md
 └── assets/
     ├── favicon.svg         Marca SEDERG (SVG)
@@ -43,9 +44,9 @@ Luego abrir `http://localhost:8080` (o el puerto que indique la herramienta).
 ## Secciones de la página
 
 1. **Hero** con propuesta de valor, doble CTA, mockup de navegador y tarjetas flotantes.
-2. **Servicios** (6 tarjetas): landing pages, webs corporativas, tiendas online, sistemas a medida, rediseño y SEO/rendimiento.
+2. **Servicios** (6 tarjetas): landing pages, webs corporativas, catálogos y tiendas, rediseño y migración, SEO técnico y mantenimiento.
 3. **Estructura que convierte** (5 pasos tipo journey).
-4. **Tarifas**: Start desde **$299 USD**, Business desde **$599 USD** (destacado) y Pro desde **$1,190 USD**; 50 % al inicio y 50 % al publicar.
+4. **Tarifas**: Start desde **$600 USD** (≈15 h), Business desde **$1,400 USD** (≈35 h, destacado) y Pro desde **$2,800 USD** (≈70 h); 50 % al inicio y 50 % al publicar. Incluye bloque «Método de cálculo» con la fórmula, la tarifa base y las referencias.
 5. **Portafolio** en carrusel con proyectos reales:
    - [Gutierrez S.U.R.L.](https://sedergsoft.github.io/gutierrezsurl/) — sitio en producción.
    - [SEDERG PAY](https://sedergsoft.github.io/SedergPay_oficial/) — demo pública.
@@ -54,6 +55,40 @@ Luego abrir `http://localhost:8080` (o el puerto que indique la herramienta).
 7. **Contacto** (sección oscura) con formulario que valida en el navegador y abre WhatsApp con el mensaje redactado.
 8. **Qué incluye**, **Por qué SEDERG**, stack tecnológico, **FAQ** (acordeón, una respuesta abierta a la vez) y CTA final.
 9. **Footer** y **widget flotante de WhatsApp**.
+
+## Precios: cómo se calculan
+
+Los precios publicados no son una tarifa fija de catálogo: salen de una estimación bottom-up por tareas. El modelo que se muestra en la web es:
+
+| Plan | Alcance | Horas estimadas | Precio (USD) |
+|---|---|---:|---:|
+| Start | Landing de 1 página, hasta 6 bloques | ≈15 h | 600 |
+| Business | Web corporativa de hasta 8 páginas | ≈35 h | 1,400 |
+| Pro | Catálogo o tienda con panel, carrito y pagos | ≈70 h | 2,800 |
+
+`Precio = horas estimadas × $40/h`
+
+Las horas incluyen descubrimiento, estructura, diseño UI, desarrollo, SEO técnico, pruebas y publicación. La tarifa base de **$40/h** queda por debajo del rango habitual de agencias ($50–100/h) y cerca de la mediana de EE. UU. ($45.85/h, BLS). El resultado se contrasta con métodos formales de estimación —function points (IFPUG / ISO/IEC 20926), use case points y COCOMO II— y con benchmarks de mercado (GoodFirms 2026). El presupuesto se cierra por escrito tras el brief con un margen de estimación de ±15 %; dominio y hosting se pagan aparte al proveedor.
+
+Las cifras viven en dos sitios que deben mantenerse sincronizados:
+
+- `index.html`: tarjetas de precios, bloque de método, FAQ inicial, metadatos y JSON-LD.
+- `i18n.js`: `META`, claves `pr.*`, respuestas del chatbot y `FAQ` en ES/EN/RU.
+
+## Idiomas y detección por IP
+
+La interfaz está disponible en **español, inglés y ruso**. El idioma se resuelve así:
+
+1. Si el visitante eligió un idioma manualmente, se usa el valor guardado en `localStorage` (`sederg-lang`). Esa preferencia manda siempre.
+2. Si no hay preferencia guardada, se muestra de inmediato el idioma de `navigator.language` (`es*` → `es`, `ru*` → `ru`, cualquier otro → `en`) para evitar un destello en otro idioma.
+3. En paralelo se consulta el país de la IP con `https://get.geojs.io/v1/ip/country.json` (CORS abierto, sin clave, timeout de 2.5 s). Países hispanohablantes → `es`; países con ruso oficial o de uso empresarial amplio (RU, BY, KZ, KG, UZ, TJ, TM, AM, AZ, MD) → `ru`; resto → `en`.
+4. El resultado de la IP se aplica solo si el visitante no ha elegido idioma mientras tanto. Si la consulta falla o tarda demasiado, queda el idioma de `navigator.language`.
+
+La detección automática **no** se guarda en `localStorage`; solo se persiste cuando el usuario pulsa una opción del selector. El aviso de esta consulta externa está en `privacidad.html`.
+
+## Chatbot
+
+El asistente es una base de conocimiento por reglas, sin IA ni backend. Las respuestas están en `i18n.js` (`chatAnswer`), los accesos rápidos en `CHAT_CHIPS` y la interfaz en `initChat()`. Reconoce saludos, precios, objeciones de precio, plazos, servicios, contenido incluido, pagos, inicio del proyecto, contacto, tecnología, ubicación, mantenimiento, tiendas/landing y agradecimientos. Si no reconoce la pregunta, ofrece WhatsApp y Telegram. Para añadir una intención, agrega una rama antes del `return null` y una entrada en los tres idiomas.
 
 ## Formulario de contacto
 
@@ -79,10 +114,11 @@ Para cambiar el número de destino, edita la constante `WHATSAPP` en `script.js`
 | Qué cambiar | Dónde |
 |---|---|
 | Colores, radios, sombras y tipografía | Variables `:root` al inicio de `styles.css` |
-| Textos, precios y preguntas frecuentes | `index.html` |
-| Planes y enlaces de proyectos | `index.html` (sección `#tarifas` y `#proyectos`) |
+| Traducciones, texto del chatbot y FAQ | `i18n.js` |
+| Precios visibles, planes y enlaces de proyectos | `index.html` (secciones `#tarifas` y `#proyectos`) |
 | SEO, canonical, Open Graph y JSON-LD | `<head>` de `index.html` (bloque inicial) |
 | Número de WhatsApp del formulario | `script.js` y enlaces `wa.me` del HTML |
+| Países que activan cada idioma | `ES_COUNTRIES` y `RU_COUNTRIES` en `i18n.js` |
 | Fecha de actualización de privacidad | `privacidad.html` |
 
 > **URLs canónicas:** `index.html` usa `https://sedergsoft.github.io/portafolio/` como URL canónica y base de las etiquetas Open Graph (`og:url`, `og:image`, `twitter:image`). Si publica el sitio en otro dominio o ruta, actualice esas URLs en el `<head>`. Las rutas de assets son relativas y funcionan tanto en la raíz de un dominio como en un subdirectorio.
@@ -91,11 +127,11 @@ Para cambiar el número de destino, edita la constante `WHATSAPP` en `script.js`
 
 Al ser estático, se puede publicar en cualquier hosting:
 
-- **GitHub Pages:** publicar el contenido de `portafolio/` en la rama `gh-pages` o en la carpeta `/docs` del repositorio.
+- **GitHub Pages (producción):** el repositorio `sedergsoft/portafolio` publica la raíz de la rama `main` en <https://sedergsoft.github.io/portafolio/>. Un `git push` a `main` dispara el redespliegue.
 - **Netlify / Vercel / Cloudflare Pages:** subir la carpeta `portafolio` como directorio de salida (sin comando de build).
 - **Hosting tradicional:** copiar por FTP/SSH el contenido de `portafolio/` a `public_html`.
 
-La página carga la fuente Onest desde Google Fonts; no hay otras dependencias externas.
+La página carga la fuente Onest desde Google Fonts y consulta GeoJS para el idioma inicial; no hay otras dependencias externas ni proceso de build.
 
 ## Regenerar imágenes OG y de perfil
 
@@ -114,9 +150,9 @@ Promise.all([
 
 ## Accesibilidad y rendimiento
 
-- HTML semántico, `lang="es"`, enlace «Saltar al contenido» y foco visible.
+- HTML semántico, `lang` dinámico (`es`/`en`/`ru`), enlace «Saltar al contenido» y foco visible.
 - Menú móvil con `aria-expanded`/`aria-label`, cierre con `Escape` y clic fuera.
 - Carrusel navegable con teclado (flechas ←/→) cuando hay desbordamiento.
 - Soporte de `prefers-reduced-motion`: desactiva animaciones y scroll suave.
-- Sin frameworks, sin cookies propias y sin analítica; solo Google Fonts como recurso externo.
+- Sin frameworks, sin cookies propias y sin analítica. Recursos externos: Google Fonts y la consulta de país a GeoJS.
 - Imágenes con `loading="lazy"` y `decoding="async"` fuera de la primera pantalla.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sitios web llave en mano | SEDERG · Desarrollo web</title>
-  <meta name="description" content="Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $299 USD. Contacto directo por WhatsApp, Telegram o email.">
+  <meta name="description" content="Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $600 USD, con precio calculado por horas y tarifa base. Contacto directo por WhatsApp, Telegram o email.">
   <meta name="author" content="SEDERG">
   <meta name="theme-color" content="#0b68fd">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="SEDERG · Desarrollo web">
   <meta property="og:title" content="Sitios web llave en mano que trabajan por su negocio | SEDERG">
-  <meta property="og:description" content="Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $299 USD.">
+  <meta property="og:description" content="Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $600 USD, con estimación transparente por horas.">
   <meta property="og:url" content="https://sedergsoft.github.io/portafolio/">
   <meta property="og:image" content="https://sedergsoft.github.io/portafolio/assets/og-sederg.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="SEDERG · Sitios web llave en mano">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sitios web llave en mano | SEDERG">
-  <meta name="twitter:description" content="Diseño y desarrollo web a medida. Del concepto al dominio. Desde $299 USD.">
+  <meta name="twitter:description" content="Diseño y desarrollo web a medida. Del concepto al dominio. Desde $600 USD.">
   <meta name="twitter:image" content="https://sedergsoft.github.io/portafolio/assets/og-sederg.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
     "url": "https://sedergsoft.github.io/portafolio/",
     "email": "sederg01@gmail.com",
     "telephone": "+53 6315 2212",
-    "priceRange": "$299 - $1,190+ USD",
+    "priceRange": "$600 - $2,800+ USD",
     "areaServed": "Mundial",
     "address": { "@type": "PostalAddress", "addressLocality": "La Habana", "addressCountry": "CU" },
     "sameAs": [
@@ -53,9 +53,9 @@
       "@type": "OfferCatalog",
       "name": "Servicios de desarrollo web",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitio web llave en mano" }, "priceCurrency": "USD", "price": "299" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa a medida" }, "priceCurrency": "USD", "price": "599" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Catálogo o tienda en línea" }, "priceCurrency": "USD", "price": "1190" }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitio web llave en mano" }, "priceCurrency": "USD", "price": "600" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa a medida" }, "priceCurrency": "USD", "price": "1400" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Catálogo o tienda en línea" }, "priceCurrency": "USD", "price": "2800" }
       ]
     }
   }
@@ -338,81 +338,108 @@
             <p class="kicker"><span class="kicker__num">03</span> <span data-i18n="pr.kicker">Tarifas y alcance</span></p>
             <h2><span data-i18n-html="pr.title">¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span></span></h2>
           </div>
-          <p class="pricing__note">Precios de referencia en USD. El presupuesto final depende del alcance, las integraciones y los contenidos.</p>
+          <p class="pricing__note" data-i18n="pr.note">Precios de referencia en USD, calculados por horas estimadas × tarifa base. El presupuesto final se cierra por escrito según el alcance, las integraciones y los contenidos.</p>
         </div>
 
         <div class="pricing-grid">
           <article class="price-card">
-            <span class="price-card__chip">Presencia rápida</span>
+            <span class="price-card__chip" data-i18n="pr.1.chip">Presencia rápida</span>
             <h3 class="price-card__name">Start</h3>
-            <p class="price-card__desc">Para lanzar una página profesional cuanto antes, con lo esencial bien hecho.</p>
-            <p class="price-card__price"><small>desde</small> $299 <span>USD</span></p>
-            <p class="price-card__term">3 – 5 días · 1 página</p>
-            <p class="price-card__text">Ideal para una service, un producto o una campaña concreta cuando los textos y las fotos ya están disponibles.</p>
+            <p class="price-card__desc" data-i18n="pr.1.desc">Para lanzar una página profesional cuanto antes, con lo esencial bien hecho.</p>
+            <p class="price-card__price"><small data-i18n="pr.from">desde</small> $600 <span data-i18n="pr.currency">USD</span></p>
+            <p class="price-card__term" data-i18n="pr.1.term">3 – 5 días · 1 página</p>
+            <p class="price-card__text" data-i18n="pr.1.text">Ideal para un servicio, un producto o una campaña concreta cuando los textos y las fotos ya están disponibles.</p>
             <ul class="price-card__list">
-              <li>Landing de hasta 6 bloques</li>
-              <li>Estructura y textos base guiados</li>
-              <li>Diseño adaptable a móvil</li>
-              <li>Botones de WhatsApp y Telegram</li>
-              <li>Formulario de contacto</li>
-              <li>SEO básico y metadatos</li>
-              <li>Conexión de dominio</li>
-              <li>2 rondas de ajustes</li>
+              <li data-i18n="pr.1.i1">Landing de hasta 6 bloques</li>
+              <li data-i18n="pr.1.i2">Estructura y textos base guiados</li>
+              <li data-i18n="pr.1.i3">Diseño adaptable a móvil</li>
+              <li data-i18n="pr.1.i4">Botones de WhatsApp y Telegram</li>
+              <li data-i18n="pr.1.i5">Formulario de contacto</li>
+              <li data-i18n="pr.1.i6">SEO básico y metadatos</li>
+              <li data-i18n="pr.1.i7">Conexión de dominio</li>
+              <li data-i18n="pr.1.i8">2 rondas de ajustes</li>
             </ul>
-            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Start%20(desde%20%24299)." target="_blank" rel="noopener noreferrer">Quiero el plan Start <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Start%20(desde%20%24600)." target="_blank" rel="noopener noreferrer"><span data-i18n="pr.1.btn">Quiero el plan Start</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
 
           <article class="price-card price-card--dark">
-            <span class="price-card__chip">Más elegido</span>
+            <span class="price-card__chip" data-i18n="pr.2.chip">Más elegido</span>
             <h3 class="price-card__name">Business</h3>
-            <p class="price-card__desc">Diseño y desarrollo a medida para un negocio que necesita una presencia completa.</p>
-            <p class="price-card__price"><small>desde</small> $599 <span>USD</span></p>
-            <p class="price-card__term">7 – 14 días · hasta 8 páginas</p>
-            <p class="price-card__text">Para empresas que quieren explicar bien sus servicios, diferenciarse y recibir contactos de calidad.</p>
+            <p class="price-card__desc" data-i18n="pr.2.desc">Diseño y desarrollo a medida para un negocio que necesita una presencia completa.</p>
+            <p class="price-card__price"><small data-i18n="pr.from">desde</small> $1,400 <span data-i18n="pr.currency">USD</span></p>
+            <p class="price-card__term" data-i18n="pr.2.term">7 – 14 días · hasta 8 páginas</p>
+            <p class="price-card__text" data-i18n="pr.2.text">Para empresas que quieren explicar bien sus servicios, diferenciarse y recibir contactos de calidad.</p>
             <ul class="price-card__list">
-              <li>Análisis del negocio y la competencia</li>
-              <li>Arquitectura de la información</li>
-              <li>Prototipo de bloques y navegación</li>
-              <li>Diseño UX/UI personalizado</li>
-              <li>Desarrollo en Astro o React</li>
-              <li>Animaciones e interacciones</li>
-              <li>Formularios e integraciones</li>
-              <li>SEO técnico y datos estructurados</li>
-              <li>Velocidad y accesibilidad</li>
-              <li>Publicación y dominio</li>
-              <li>3 rondas de ajustes</li>
-              <li>60 días de soporte</li>
+              <li data-i18n="pr.2.i1">Análisis del negocio y la competencia</li>
+              <li data-i18n="pr.2.i2">Arquitectura de la información</li>
+              <li data-i18n="pr.2.i3">Prototipo de bloques y navegación</li>
+              <li data-i18n="pr.2.i4">Diseño UX/UI personalizado</li>
+              <li data-i18n="pr.2.i5">Desarrollo en Astro o React</li>
+              <li data-i18n="pr.2.i6">Animaciones e interacciones</li>
+              <li data-i18n="pr.2.i7">Formularios e integraciones</li>
+              <li data-i18n="pr.2.i8">SEO técnico y datos estructurados</li>
+              <li data-i18n="pr.2.i9">Velocidad y accesibilidad</li>
+              <li data-i18n="pr.2.i10">Publicación y dominio</li>
+              <li data-i18n="pr.2.i11">3 rondas de ajustes</li>
+              <li data-i18n="pr.2.i12">60 días de soporte</li>
             </ul>
-            <a class="btn btn--primary price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Business%20(desde%20%24599)." target="_blank" rel="noopener noreferrer">Quiero el plan Business <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--primary price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Business%20(desde%20%241%2C400)." target="_blank" rel="noopener noreferrer"><span data-i18n="pr.2.btn">Quiero el plan Business</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
 
           <article class="price-card">
-            <span class="price-card__chip">Proyecto completo</span>
+            <span class="price-card__chip" data-i18n="pr.3.chip">Proyecto completo</span>
             <h3 class="price-card__name">Pro</h3>
-            <p class="price-card__desc">Catálogo, tienda o plataforma con panel de administración y procesos de venta.</p>
-            <p class="price-card__price"><small>desde</small> $1,190 <span>USD</span></p>
-            <p class="price-card__term">21 días o más · a medida</p>
-            <p class="price-card__text">Para negocios que venden productos o gestionan un catálogo amplio y necesitan autonomía para actualizarlo.</p>
+            <p class="price-card__desc" data-i18n="pr.3.desc">Catálogo, tienda o plataforma con panel de administración y procesos de venta.</p>
+            <p class="price-card__price"><small data-i18n="pr.from">desde</small> $2,800 <span data-i18n="pr.currency">USD</span></p>
+            <p class="price-card__term" data-i18n="pr.3.term">21 – 35 días · a medida</p>
+            <p class="price-card__text" data-i18n="pr.3.text">Para negocios que venden productos o gestionan un catálogo amplio y necesitan autonomía para actualizarlo.</p>
             <ul class="price-card__list">
-              <li>Todo lo incluido en Business</li>
-              <li>Catálogo con categorías y búsqueda</li>
-              <li>Fichas de producto</li>
-              <li>Panel de administración</li>
-              <li>Carrito y pedidos (o consulta directa)</li>
-              <li>Pasarela de pago según el país</li>
-              <li>Integración con inventario (opcional)</li>
-              <li>Analítica y embudos</li>
-              <li>Capacitación de uso</li>
-              <li>90 días de soporte</li>
+              <li data-i18n="pr.3.i1">Todo lo incluido en Business</li>
+              <li data-i18n="pr.3.i2">Catálogo con categorías y búsqueda</li>
+              <li data-i18n="pr.3.i3">Fichas de producto</li>
+              <li data-i18n="pr.3.i4">Panel de administración</li>
+              <li data-i18n="pr.3.i5">Carrito y pedidos (o consulta directa)</li>
+              <li data-i18n="pr.3.i6">Pasarela de pago según el país</li>
+              <li data-i18n="pr.3.i7">Integración con inventario (opcional)</li>
+              <li data-i18n="pr.3.i8">Analítica y embudos</li>
+              <li data-i18n="pr.3.i9">Capacitación de uso</li>
+              <li data-i18n="pr.3.i10">90 días de soporte</li>
             </ul>
-            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Pro%20(desde%20%241%2C190)." target="_blank" rel="noopener noreferrer">Quiero el plan Pro <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline price-card__btn" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20me%20interesa%20el%20plan%20Pro%20(desde%20%242%2C800)." target="_blank" rel="noopener noreferrer"><span data-i18n="pr.3.btn">Quiero el plan Pro</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
 
         <div class="pricing__foot">
-          <span><svg class="ic"><use href="#i-shield"/></svg> Sin costes ocultos</span>
-          <span><svg class="ic"><use href="#i-check"/></svg> 50 % para empezar, 50 % al publicar</span>
-          <span><svg class="ic"><use href="#i-globe"/></svg> Dominio y hosting a su nombre</span>
+          <span><svg class="ic"><use href="#i-shield"/></svg> <span data-i18n="pr.foot1">Sin costes ocultos</span></span>
+          <span><svg class="ic"><use href="#i-check"/></svg> <span data-i18n="pr.foot2">50 % para empezar, 50 % al publicar</span></span>
+          <span><svg class="ic"><use href="#i-globe"/></svg> <span data-i18n="pr.foot3">Dominio y hosting a su nombre</span></span>
+        </div>
+
+        <div class="pricing__method">
+          <div class="pricing__method-head">
+            <p class="pricing__method-kicker" data-i18n="pr.method.kicker">Método de cálculo</p>
+            <h3 data-i18n="pr.method.title">El precio sale de un cálculo, no de un número al azar.</h3>
+            <p data-i18n="pr.method.lead">Estimo el trabajo por tareas, lo convierto en horas y aplico una tarifa base. Después contrasto el resultado con métodos formales de ingeniería de software y con el mercado.</p>
+          </div>
+          <ol class="pricing__method-list">
+            <li>
+              <span class="pricing__method-num">01</span>
+              <div><h4 data-i18n="pr.method.1.t">Alcance en horas</h4><p data-i18n="pr.method.1.d">Start ≈ 15 h · Business ≈ 35 h · Pro ≈ 70 h. Incluye diseño, desarrollo, SEO, pruebas y publicación.</p></div>
+            </li>
+            <li>
+              <span class="pricing__method-num">02</span>
+              <div><h4 data-i18n="pr.method.2.t">Tarifa base</h4><p data-i18n="pr.method.2.d">$40/h, por debajo del rango habitual de agencias ($50–100/h) y cerca de la mediana de EE. UU. ($45.85/h, BLS).</p></div>
+            </li>
+            <li>
+              <span class="pricing__method-num">03</span>
+              <div><h4 data-i18n="pr.method.3.t">Contraste técnico</h4><p data-i18n="pr.method.3.d">Function points (IFPUG / ISO 20926), use case points y COCOMO II para validar el orden de magnitud y no subestimar el alcance.</p></div>
+            </li>
+            <li>
+              <span class="pricing__method-num">04</span>
+              <div><h4 data-i18n="pr.method.4.t">Cierre y margen</h4><p data-i18n="pr.method.4.d">El presupuesto se cierra por escrito tras el brief, con un margen de estimación de ±15 %. Si el alcance cambia, se recalcula antes de seguir.</p></div>
+            </li>
+          </ol>
+          <p class="pricing__method-note" data-i18n="pr.method.note">Referencias: COCOMO II (Boehm), IFPUG / ISO/IEC 20926, use case points (Karzynski &amp; Minkiewicz) y benchmark de mercado 2026 (GoodFirms, BLS).</p>
         </div>
       </div>
     </section>
@@ -422,27 +449,27 @@
       <div class="container">
         <div class="portfolio__head">
           <div class="section-head">
-            <p class="kicker"><span class="kicker__num">04</span> Proyectos reales</p>
-            <h2>Sitios que ya están<br class="br-desktop"> <span class="blue">en línea.</span></h2>
+            <p class="kicker"><span class="kicker__num">04</span> <span data-i18n="pf.kicker">Proyectos reales</span></p>
+            <h2 data-i18n-html="pf.title">Sitios que ya están<br class="br-desktop"> <span class="blue">en línea.</span></h2>
           </div>
-          <div class="portfolio__controls" aria-label="Controles del carrusel">
-            <button class="round-btn" id="portfolio-prev" type="button" aria-label="Proyecto anterior"><svg class="ic"><use href="#i-arrow"/></svg></button>
-            <button class="round-btn" id="portfolio-next" type="button" aria-label="Proyecto siguiente"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <div class="portfolio__controls" aria-label="Controles del carrusel" data-i18n-aria="pf.controls">
+            <button class="round-btn" id="portfolio-prev" type="button" aria-label="Proyecto anterior" data-i18n-aria="pf.prev"><svg class="ic"><use href="#i-arrow"/></svg></button>
+            <button class="round-btn" id="portfolio-next" type="button" aria-label="Proyecto siguiente" data-i18n-aria="pf.next"><svg class="ic"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
 
-        <div class="portfolio__track" id="portfolio-track" tabindex="0" aria-label="Carrusel de proyectos">
+        <div class="portfolio__track" id="portfolio-track" tabindex="0" aria-label="Carrusel de proyectos" data-i18n-aria="pf.carousel">
           <article class="project-card">
             <a class="project-card__media" href="https://sedergsoft.github.io/gutierrezsurl/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio de Gutierrez S.U.R.L.">
               <img src="assets/proyectos/gutierrezsurl.png" alt="Vista del sitio web de Gutierrez S.U.R.L., empresa de aluminio y materiales de construcción" width="1200" height="630" loading="lazy">
             </a>
             <div class="project-card__body">
-              <div class="project-card__tags"><span>Astro</span><span>Catálogo</span><span>Panel admin</span></div>
+              <div class="project-card__tags"><span>Astro</span><span data-i18n="pf.tag.catalog">Catálogo</span><span data-i18n="pf.tag.admin">Panel admin</span></div>
               <h3>Gutierrez S.U.R.L.</h3>
-              <p>Sitio corporativo y catálogo para una empresa de aluminio y materiales de construcción en Cuba. 24 productos, fichas individuales, consultas por WhatsApp y un panel que publica cambios sin tocar el código.</p>
+              <p data-i18n="pf.1.desc">Sitio corporativo y catálogo para una empresa de aluminio y materiales de construcción en Cuba. 24 productos, fichas individuales, consultas por WhatsApp y un panel que publica cambios sin tocar el código.</p>
               <div class="project-card__actions">
-                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/gutierrezsurl/" target="_blank" rel="noopener noreferrer">Ver sitio <svg class="ic"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20el%20proyecto%20Gutierrez%20S.U.R.L.%20y%20quiero%20algo%20as%C3%AD." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/gutierrezsurl/" target="_blank" rel="noopener noreferrer"><span data-i18n="pf.visit">Ver sitio</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20el%20proyecto%20Gutierrez%20S.U.R.L.%20y%20quiero%20algo%20as%C3%AD." target="_blank" rel="noopener noreferrer" data-i18n="pf.want">Quiero algo así</a>
               </div>
             </div>
           </article>
@@ -454,10 +481,10 @@
             <div class="project-card__body">
               <div class="project-card__tags"><span>React</span><span>TypeScript</span><span>Yii2</span><span>PostgreSQL</span></div>
               <h3>SEDERG PAY</h3>
-              <p>Plataforma fintech para remesas entre Rusia y Cuba. Cotización en vivo, trazabilidad por operación, KYC, ledger de partida doble y panel administrativo, con interfaz en español y ruso.</p>
+              <p data-i18n="pf.2.desc">Plataforma fintech para remesas entre Rusia y Cuba. Cotización en vivo, trazabilidad por operación, KYC, ledger de partida doble y panel administrativo, con interfaz en español y ruso.</p>
               <div class="project-card__actions">
-                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/SedergPay_oficial/" target="_blank" rel="noopener noreferrer">Ver demo <svg class="ic"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20SEDERG%20PAY%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+                <a class="btn btn--primary btn--sm" href="https://sedergsoft.github.io/SedergPay_oficial/" target="_blank" rel="noopener noreferrer"><span data-i18n="pf.demo">Ver demo</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20vi%20SEDERG%20PAY%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-i18n="pf.want">Quiero algo así</a>
               </div>
             </div>
           </article>
@@ -467,12 +494,12 @@
               <img src="assets/proyectos/sederg-perfil.png" alt="Perfil de ingeniería de SEDERG con stack técnico y repositorios open source" width="1200" height="630" loading="lazy">
             </a>
             <div class="project-card__body">
-              <div class="project-card__tags"><span>Open source</span><span>Documentación</span><span>Ingeniería</span></div>
+              <div class="project-card__tags"><span data-i18n="pf.tag.opensource">Open source</span><span data-i18n="pf.tag.docs">Documentación</span><span data-i18n="pf.tag.eng">Ingeniería</span></div>
               <h3>SEDERG · Perfil técnico</h3>
-              <p>Identidad de ingeniería y documentación de proyectos: stack, arquitectura, decisiones técnicas y repositorios públicos. Una muestra de cómo trabajo y cómo explico lo que construyo.</p>
+              <p data-i18n="pf.3.desc">Identidad de ingeniería y documentación de proyectos: stack, arquitectura, decisiones técnicas y repositorios públicos. Una muestra de cómo trabajo y cómo explico lo que construyo.</p>
               <div class="project-card__actions">
-                <a class="btn btn--primary btn--sm" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer">Ver GitHub <svg class="ic"><use href="#i-arrow"/></svg></a>
-                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20revis%C3%A9%20tu%20perfil%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener noreferrer">Hablemos</a>
+                <a class="btn btn--primary btn--sm" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer"><span data-i18n="pf.github">Ver GitHub</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/5363152212?text=Hola%20SEDERG%2C%20revis%C3%A9%20tu%20perfil%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener noreferrer" data-i18n="pf.talk">Hablemos</a>
               </div>
             </div>
           </article>
@@ -481,7 +508,7 @@
         <div class="portfolio__dots" id="portfolio-dots" aria-hidden="true"></div>
 
         <div class="portfolio__all">
-          <a class="btn btn--outline" href="https://github.com/sedergsoft?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos los repositorios <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline" href="https://github.com/sedergsoft?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="pf.all">Explorar todos los repositorios</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -490,23 +517,23 @@
     <section class="section process" id="proceso">
       <div class="container">
         <div class="session-head">
-          <p class="kicker"><span class="kicker__num">05</span> Cómo trabajamos</p>
-          <h2>Un proceso claro,<br class="br-desktop"> <span class="blue">sin sorpresas.</span></h2>
-          <p class="lead">Usted siempre sabe en qué etapa estamos, qué falta y qué viene después. Cada fase termina con algo revisable.</p>
+          <p class="kicker"><span class="kicker__num">05</span> <span data-i18n="proc.kicker">Cómo trabajamos</span></p>
+          <h2 data-i18n-html="proc.title">Un proceso claro,<br class="br-desktop"> <span class="blue">sin sorpresas.</span></h2>
+          <p class="lead" data-i18n="proc.lead">Usted siempre sabe en qué etapa estamos, qué falta y qué viene después. Cada fase termina con algo revisable.</p>
         </div>
 
         <ol class="process-grid">
-          <li class="process-step"><span class="process-step__num">01</span><h3>Conversación inicial</h3><p>Objetivo, público, alcance y referencias. Sin compromiso.</p></li>
-          <li class="process-step"><span class="process-step__num">02</span><h3>Propuesta y alcance</h3><p>Qué incluye, cuánto cuesta y en qué plazo. Todo por escrito.</p></li>
-          <li class="process-step"><span class="process-step__num">03</span><h3>Brief y contenidos</h3><p>Información, textos, fotos y datos de contacto del negocio.</p></li>
-          <li class="process-step"><span class="process-step__num">04</span><h3>Estructura y prototipo</h3><p>Mapa de páginas y bloques antes de diseñar una sola pantalla.</p></li>
-          <li class="process-step"><span class="process-step__num">05</span><h3>Diseño UX/UI</h3><p>Identidad visual, componentes y adaptación a cada pantalla.</p></li>
-          <li class="process-step"><span class="process-step__num">06</span><h3>Desarrollo</h3><p>Astro o React, formularios, integraciones y contenido real.</p></li>
-          <li class="process-step"><span class="process-step__num">07</span><h3>Pruebas y SEO</h3><p>Navegadores, móvil, velocidad, metadatos y enlaces.</p></li>
-          <li class="process-step"><span class="process-step__num">08</span><h3>Publicación y entrega</h3><p>Dominio, analítica, accesos y una breve capacitación de uso.</p></li>
+          <li class="process-step"><span class="process-step__num">01</span><h3 data-i18n="proc.1.t">Conversación inicial</h3><p data-i18n="proc.1.d">Objetivo, público, alcance y referencias. Sin compromiso.</p></li>
+          <li class="process-step"><span class="process-step__num">02</span><h3 data-i18n="proc.2.t">Propuesta y alcance</h3><p data-i18n="proc.2.d">Qué incluye, cuánto cuesta y en qué plazo. Todo por escrito.</p></li>
+          <li class="process-step"><span class="process-step__num">03</span><h3 data-i18n="proc.3.t">Brief y contenidos</h3><p data-i18n="proc.3.d">Información, textos, fotos y datos de contacto del negocio.</p></li>
+          <li class="process-step"><span class="process-step__num">04</span><h3 data-i18n="proc.4.t">Estructura y prototipo</h3><p data-i18n="proc.4.d">Mapa de páginas y bloques antes de diseñar una sola pantalla.</p></li>
+          <li class="process-step"><span class="process-step__num">05</span><h3 data-i18n="proc.5.t">Diseño UX/UI</h3><p data-i18n="proc.5.d">Identidad visual, componentes y adaptación a cada pantalla.</p></li>
+          <li class="process-step"><span class="process-step__num">06</span><h3 data-i18n="proc.6.t">Desarrollo</h3><p data-i18n="proc.6.d">Astro o React, formularios, integraciones y contenido real.</p></li>
+          <li class="process-step"><span class="process-step__num">07</span><h3 data-i18n="proc.7.t">Pruebas y SEO</h3><p data-i18n="proc.7.d">Navegadores, móvil, velocidad, metadatos y enlaces.</p></li>
+          <li class="process-step"><span class="process-step__num">08</span><h3 data-i18n="proc.8.t">Publicación y entrega</h3><p data-i18n="proc.8.d">Dominio, analítica, accesos y una breve capacitación de uso.</p></li>
         </ol>
 
-        <p class="process__caption"><svg class="ic"><use href="#i-clock"/></svg> Tiempo típico: de 5 a 21 días según el plan y la disponibilidad de contenidos.</p>
+        <p class="process__caption"><svg class="ic"><use href="#i-clock"/></svg> <span data-i18n="proc.caption">Tiempo típico: de 5 a 35 días según el plan y la disponibilidad de contenidos.</span></p>
       </div>
     </section>
 
@@ -621,7 +648,7 @@
         </div>
 
         <div class="stack-strip">
-          <span>Herramientas con las que trabajo</span>
+          <span data-i18n="stack.label">Herramientas con las que trabajo</span>
           <ul>
             <li>Astro</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>PHP / Yii2</li><li>PostgreSQL</li><li>GitHub Actions</li>
           </ul>
@@ -633,59 +660,63 @@
     <section class="section section--tint faq" id="faq">
       <div class="container">
         <div class="section-head">
-          <p class="kicker"><span class="kicker__num">09</span> Preguntas frecuentes</p>
-          <h2>Lo que suele<br class="br-desktop"> <span class="blue">preguntarse.</span></h2>
-          <p class="lead">Precios, plazos, contenidos, pagos y qué pasa después de publicar. Si falta algo, escríbame y lo resolvemos.</p>
+          <p class="kicker"><span class="kicker__num">09</span> <span data-i18n="faq.kicker">Preguntas frecuentes</span></p>
+          <h2 data-i18n-html="faq.title">Respuestas claras antes<br class="br-desktop"> de <span class="blue">empezar.</span></h2>
+          <p class="lead" data-i18n="faq.lead">Si su duda no está aquí, escríbame y se la respondo sin rodeos.</p>
         </div>
 
         <div class="faq-list">
           <details>
-            <summary>¿Cuánto cuesta un sitio web?</summary>
-            <p>Depende del alcance. Un landing page parte de $299 USD, un sitio corporativo a medida desde $599 USD y un catálogo o tienda desde $1,190 USD. Después de una conversación breve le doy un presupuesto cerrado con lo que incluye y lo que no.</p>
+            <summary>¿Cómo se calcula el precio?</summary>
+            <p>Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈15 h → $600 USD; Business ≈35 h → $1,400 USD; Pro ≈70 h → $2,800 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye un sitio "llave en mano"?</summary>
+            <p>Incluye la estructura, el diseño, el desarrollo, la adaptación a móvil, el SEO técnico básico, la conexión del dominio y la publicación. Usted recibe el sitio funcionando, no un archivo a medio terminar.</p>
+          </details>
+          <details>
+            <summary>¿Necesito tener los textos y las fotos?</summary>
+            <p>Ayuda, pero no es obligatorio. Puedo trabajar con lo que tenga y proponer una estructura de textos base. Si necesita redacción completa o fotografía, lo presupuestamos aparte.</p>
           </details>
           <details>
             <summary>¿Cuánto tarda el proyecto?</summary>
-            <p>Entre 3 y 5 días para un landing, 7 a 14 días para un sitio corporativo y 21 días o más para un catálogo o tienda. El plazo empieza cuando están definidos el alcance y los contenidos principales.</p>
-          </details>
-          <details>
-            <summary>¿Qué necesito para empezar?</summary>
-            <p>Solo contar qué hace su negocio, a quién quiere llegar y qué necesita lograr con el sitio. Si tiene logo, fotos o textos, mejor; si no, trabajamos con lo que haya y definimos qué falta. No hace falta un documento técnico.</p>
-          </details>
-          <details>
-            <summary>¿Los textos y las fotos los pone usted?</summary>
-            <p>Puedo redactar los textos base a partir de la información que me dé. Las fotos profesionales las aporta el negocio o se seleccionan recursos con licencia. En el presupuesto queda claro qué incluye cada parte.</p>
-          </details>
-          <details>
-            <summary>¿El sitio será mío?</summary>
-            <p>Sí. El dominio, el hosting y las cuentas se crean a su nombre, y recibe los accesos al finalizar. El código y el contenido quedan bajo su control.</p>
-          </details>
-          <details>
-            <summary>¿Puedo editar el sitio yo mismo?</summary>
-            <p>En proyectos con panel de administración, sí: puede cambiar productos, servicios, imágenes y textos sin tocar código. En sitios más sencillos se editan los archivos de contenido o me pide los cambios. Siempre entrego una guía breve.</p>
+            <p>Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 35 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.</p>
           </details>
           <details>
             <summary>¿Cómo se paga?</summary>
-            <p>Normalmente 50 % para reservar el proyecto y comenzar, y 50 % al publicar. Para proyectos grandes se puede dividir en más etapas. Acepto transferencias y los métodos acordados según el país del cliente.</p>
+            <p>Se trabaja con un 50 % al iniciar y un 50 % al publicar. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).</p>
           </details>
           <details>
-            <summary>¿Trabaja con clientes de otros países?</summary>
-            <p>Sí. Trabajo en remoto desde La Habana, Cuba, con clientes de cualquier lugar. La comunicación es por WhatsApp, Telegram, email o videollamada, en español o ruso.</p>
+            <summary>¿El sitio será mío?</summary>
+            <p>Sí. El dominio, el hosting y el código quedan a su nombre. No lo dejo atado a una plataforma propietaria ni a mensualidades obligatorias para que el sitio siga existiendo.</p>
           </details>
           <details>
-            <summary>¿Incluye dominio y hosting?</summary>
-            <p>La configuración está incluida; el costo anual del dominio y del hosting lo paga el cliente directamente al proveedor. Para sitios estáticos se puede usar GitHub Pages sin coste de hosting.</p>
+            <summary>¿Podré editar el contenido después?</summary>
+            <p>Depende del plan. En los proyectos con catálogo o blog se incluye un panel de administración. En landings sencillas, los cambios pequeños se pueden hacer por soporte o con una guía.</p>
           </details>
           <details>
-            <summary>¿Hace SEO y publicidad?</summary>
-            <p>Incluyo SEO técnico: metadatos, datos estructurados, sitemap, velocidad y accesibilidad. La estrategia de contenidos y la publicidad pagada (Google Ads, Meta Ads, etc.) se cotizan aparte o se trabajan con un especialista.</p>
+            <summary>¿Trabaja con clientes fuera de Cuba?</summary>
+            <p>Sí. Trabajo de forma remota con clientes en cualquier país. La comunicación se hace por WhatsApp, Telegram, correo o videollamada, y los pagos se coordinan según el país.</p>
           </details>
           <details>
-            <summary>¿Qué pasa después de publicar?</summary>
-            <p>Incluyo un periodo de soporte según el plan. Después puede contratar mantenimiento mensual para actualizaciones, cambios de contenido, copias de seguridad y mejoras. No desaparece al entregar el sitio.</p>
+            <summary>¿Mi web aparecerá en Google?</summary>
+            <p>Se entrega con SEO técnico: metadatos, sitemap, estructura semántica, velocidad y datos estructurados. El posicionamiento orgánico también depende del contenido y del tiempo, pero la base queda bien puesta.</p>
           </details>
           <details>
-            <summary>¿Puedo contratar solo el diseño o solo el desarrollo?</summary>
-            <p>Sí, si ya tiene una parte hecha. Reviso el material, le digo qué se puede aprovechar y cotizo solo la parte que falta. Lo importante es que el resultado final funcione como un conjunto.</p>
+            <summary>¿Qué pasa si necesito algo que no está en los planes?</summary>
+            <p>Los planes son referencias. Si necesita una integración específica, un sistema a medida o una funcionalidad especial, lo revisamos y le doy un presupuesto personalizado.</p>
+          </details>
+          <details>
+            <summary>¿Ofrece mantenimiento después de publicar?</summary>
+            <p>Sí. Puedo encargarme de cambios, nuevas secciones, actualizaciones y soporte continuo. También puede quedarse con todo y gestionarlo por su cuenta.</p>
+          </details>
+          <details>
+            <summary>¿Qué tecnologías usa?</summary>
+            <p>Para sitios rápidos y estáticos: Astro, HTML, CSS y JavaScript. Para interfaces más dinámicas: React y TypeScript. Para backends y paneles: PHP (Yii2) y PostgreSQL. Elijo la herramienta por el problema, no al revés.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si no me gusta el diseño?</summary>
+            <p>Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.</p>
           </details>
         </div>
       </div>
@@ -695,8 +726,8 @@
     <section class="final-cta">
       <div class="container final-cta__inner">
         <div>
-          <p class="kicker"><span class="kicker__num">10</span> Siguiente paso</p>
-          <h2>¿Tiene un proyecto<br> en mente? <span class="blue">Hagámoslo real.</span></h2>
+          <p class="kicker"><span class="kicker__num">10</span> <span data-i18n="fcta.kicker">¿Listo para empezar?</span></p>
+          <h2 data-i18n-html="fcta.title">Su sitio web puede estar<br class="br-desktop"> <span class="blue">trabajando esta semana.</span></h2>
           <p data-i18n="fcta.sub">Cuénteme qué necesita. Le respondo con una propuesta clara, sin compromiso y sin tecnicismos innecesarios.</p>
         </div>
         <div class="final-cta__actions">

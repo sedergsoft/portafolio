@@ -8,6 +8,13 @@
   var STORAGE_KEY = 'sederg-lang';
   var DEFAULT_LANG = 'es';
   var SUPPORTED = ['es', 'en', 'ru'];
+  var manualChoice = false;
+  var IP_ENDPOINT = 'https://get.geojs.io/v1/ip/country.json';
+
+  // Spanish-speaking countries (ISO 3166-1 alpha-2).
+  var ES_COUNTRIES = ('ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ').split(' ');
+  // Countries where Russian is an official or widely used business language.
+  var RU_COUNTRIES = ('RU BY KZ KG UZ TJ TM AM AZ MD').split(' ');
 
   var T = {
     // NAV / BRAND
@@ -25,6 +32,8 @@
     'nav.burger':      { es: 'Abrir menú', en: 'Open menu', ru: 'Открыть меню' },
     'nav.burgerClose': { es: 'Cerrar menú', en: 'Close menu', ru: 'Закрыть меню' },
     'nav.langAria':    { es: 'Seleccionar idioma', en: 'Select language', ru: 'Выбрать язык' },
+    'aria.github':     { es: 'GitHub de SEDERG', en: 'SEDERG on GitHub', ru: 'SEDERG на GitHub' },
+    'aria.telegram':   { es: 'Telegram de SEDERG', en: 'SEDERG on Telegram', ru: 'SEDERG в Telegram' },
 
     // HERO
     'hero.kicker': { es: 'Diseño y desarrollo web · La Habana → el mundo', en: 'Web design & development · Havana → the world', ru: 'Веб-дизайн и разработка · Гавана → мир' },
@@ -111,12 +120,13 @@
     // PRICING
     'pr.kicker': { es: 'Tarifas y alcance', en: 'Pricing & scope', ru: 'Тарифы и объём' },
     'pr.title': { es: '¿Cuánto cuesta<br class="br-desktop"> <span class="blue">su sitio web?</span>', en: 'How much does<br class="br-desktop"> <span class="blue">your website cost?</span>', ru: 'Сколько стоит<br class="br-desktop"> <span class="blue">ваш сайт?</span>' },
-    'pr.note': { es: 'Precios de referencia en USD. El presupuesto final depende del alcance, las integraciones y los contenidos.', en: 'Reference prices in USD. The final quote depends on scope, integrations and content.', ru: 'Ориентировочные цены в USD. Итоговая стоимость зависит от объёма, интеграций и контента.' },
+    'pr.note': { es: 'Precios de referencia en USD, calculados por horas estimadas × tarifa base. El presupuesto final se cierra por escrito según el alcance, las integraciones y los contenidos.', en: 'Reference prices in USD, calculated as estimated hours × base rate. The final quote is fixed in writing according to scope, integrations and content.', ru: 'Ориентировочные цены в USD, рассчитанные как оценка часов × базовая ставка. Итоговая стоимость фиксируется письменно по объёму, интеграциям и контенту.' },
     'pr.from': { es: 'desde', en: 'from', ru: 'от' },
+    'pr.currency': { es: 'USD', en: 'USD', ru: 'USD' },
     'pr.1.chip': { es: 'Presencia rápida', en: 'Quick launch', ru: 'Быстрый старт' },
     'pr.1.desc': { es: 'Para lanzar una página profesional cuanto antes, con lo esencial bien hecho.', en: 'To launch a professional page as soon as possible, with the essentials done right.', ru: 'Чтобы запустить профессиональную страницу как можно быстрее, с качественной базой.' },
     'pr.1.term': { es: '3 – 5 días · 1 página', en: '3 – 5 days · 1 page', ru: '3 – 5 дней · 1 страница' },
-    'pr.1.text': { es: 'Ideal para una service, un producto o una campaña concreta cuando los textos y las fotos ya están disponibles.', en: 'Ideal for a service, a product or a specific campaign when copy and photos are already available.', ru: 'Идеально для услуги, продукта или кампании, когда тексты и фото уже готовы.' },
+    'pr.1.text': { es: 'Ideal para un servicio, un producto o una campaña concreta cuando los textos y las fotos ya están disponibles.', en: 'Ideal for a service, a product or a specific campaign when copy and photos are already available.', ru: 'Идеально для услуги, продукта или кампании, когда тексты и фото уже готовы.' },
     'pr.1.i1': { es: 'Landing de hasta 6 bloques', en: 'Landing page with up to 6 sections', ru: 'Лендинг до 6 блоков' },
     'pr.1.i2': { es: 'Estructura y textos base guiados', en: 'Guided structure and base copy', ru: 'Структура и базовые тексты под руководством' },
     'pr.1.i3': { es: 'Diseño adaptable a móvil', en: 'Mobile-responsive design', ru: 'Адаптивный мобильный дизайн' },
@@ -145,7 +155,7 @@
     'pr.2.btn': { es: 'Quiero el plan Business', en: 'Choose Business plan', ru: 'Выбрать план Business' },
     'pr.3.chip': { es: 'Proyecto completo', en: 'Full project', ru: 'Полный проект' },
     'pr.3.desc': { es: 'Catálogo, tienda o plataforma con panel de administración y procesos de venta.', en: 'Catalog, store or platform with an admin panel and sales workflows.', ru: 'Каталог, магазин или платформа с админ-панелью и процессами продаж.' },
-    'pr.3.term': { es: '21 días o más · a medida', en: '21+ days · custom', ru: 'от 21 дня · индивидуально' },
+    'pr.3.term': { es: '21 – 35 días · a medida', en: '21 – 35 days · custom', ru: '21 – 35 дней · индивидуально' },
     'pr.3.text': { es: 'Para negocios que venden productos o gestionan un catálogo amplio y necesitan autonomía para actualizarlo.', en: 'For businesses that sell products or manage a large catalog and need autonomy to update it.', ru: 'Для бизнеса, который продаёт товары или управляет большим каталогом и хочет обновлять его самостоятельно.' },
     'pr.3.i1': { es: 'Todo lo incluido en Business', en: 'Everything in Business', ru: 'Всё из плана Business' },
     'pr.3.i2': { es: 'Catálogo con categorías y búsqueda', en: 'Catalog with categories and search', ru: 'Каталог с категориями и поиском' },
@@ -161,6 +171,18 @@
     'pr.foot1': { es: 'Sin costes ocultos', en: 'No hidden costs', ru: 'Без скрытых платежей' },
     'pr.foot2': { es: '50 % para empezar, 50 % al publicar', en: '50% to start, 50% on launch', ru: '50% в начале, 50% при запуске' },
     'pr.foot3': { es: 'Dominio y hosting a su nombre', en: 'Domain and hosting in your name', ru: 'Домен и хостинг на ваше имя' },
+    'pr.method.kicker': { es: 'Método de cálculo', en: 'How the price is built', ru: 'Как формируется цена' },
+    'pr.method.title': { es: 'El precio sale de un cálculo, no de un número al azar.', en: 'The price comes from a calculation, not a random number.', ru: 'Цена — результат расчёта, а не случайное число.' },
+    'pr.method.lead': { es: 'Estimo el trabajo por tareas, lo convierto en horas y aplico una tarifa base. Después contrasto el resultado con métodos formales de ingeniería de software y con el mercado.', en: 'I estimate the work task by task, turn it into hours and apply a base rate. Then I cross-check the result against formal software engineering methods and the market.', ru: 'Оцениваю работу по задачам, перевожу в часы и применяю базовую ставку. Затем сверяю результат с формальными методами программной инженерии и рынком.' },
+    'pr.method.1.t': { es: 'Alcance en horas', en: 'Scope in hours', ru: 'Объём в часах' },
+    'pr.method.1.d': { es: 'Start ≈ 15 h · Business ≈ 35 h · Pro ≈ 70 h. Incluye diseño, desarrollo, SEO, pruebas y publicación.', en: 'Start ≈ 15 h · Business ≈ 35 h · Pro ≈ 70 h. Includes design, development, SEO, testing and launch.', ru: 'Start ≈ 15 ч · Business ≈ 35 ч · Pro ≈ 70 ч. Включает дизайн, разработку, SEO, тесты и запуск.' },
+    'pr.method.2.t': { es: 'Tarifa base', en: 'Base rate', ru: 'Базовая ставка' },
+    'pr.method.2.d': { es: '$40/h, por debajo del rango habitual de agencias ($50–100/h) y cerca de la mediana de EE. UU. ($45.85/h, BLS).', en: '$40/h, below the usual agency range ($50–100/h) and close to the US median ($45.85/h, BLS).', ru: '$40/ч — ниже обычного диапазона агентств ($50–100/ч) и близко к медиане США ($45.85/ч, BLS).' },
+    'pr.method.3.t': { es: 'Contraste técnico', en: 'Technical cross-check', ru: 'Техническая сверка' },
+    'pr.method.3.d': { es: 'Function points (IFPUG / ISO 20926), use case points y COCOMO II para validar el orden de magnitud y no subestimar el alcance.', en: 'Function points (IFPUG / ISO 20926), use case points and COCOMO II to validate the order of magnitude and avoid underestimating scope.', ru: 'Function points (IFPUG / ISO 20926), use case points и COCOMO II — чтобы проверить порядок величины и не недооценить объём.' },
+    'pr.method.4.t': { es: 'Cierre y margen', en: 'Fixed quote and margin', ru: 'Фиксация и запас' },
+    'pr.method.4.d': { es: 'El presupuesto se cierra por escrito tras el brief, con un margen de estimación de ±15 %. Si el alcance cambia, se recalcula antes de seguir.', en: 'The quote is fixed in writing after the brief, with a ±15% estimation margin. If the scope changes, it is recalculated before proceeding.', ru: 'Смета фиксируется письменно после брифа с запасом ±15 %. Если объём меняется, цена пересчитывается до продолжения работ.' },
+    'pr.method.note': { es: 'Referencias: COCOMO II (Boehm), IFPUG / ISO/IEC 20926, use case points (Karzynski & Minkiewicz) y benchmark de mercado 2026 (GoodFirms, BLS).', en: 'References: COCOMO II (Boehm), IFPUG / ISO/IEC 20926, use case points (Karzynski & Minkiewicz) and 2026 market benchmarks (GoodFirms, BLS).', ru: 'Источники: COCOMO II (Boehm), IFPUG / ISO/IEC 20926, use case points (Karzynski & Minkiewicz) и рыночные бенчмарки 2026 (GoodFirms, BLS).' },
 
     // PORTFOLIO
     'pf.kicker': { es: 'Proyectos reales', en: 'Real projects', ru: 'Реальные проекты' },
@@ -168,12 +190,18 @@
     'pf.prev': { es: 'Proyecto anterior', en: 'Previous project', ru: 'Предыдущий проект' },
     'pf.next': { es: 'Proyecto siguiente', en: 'Next project', ru: 'Следующий проект' },
     'pf.carousel': { es: 'Carrusel de proyectos', en: 'Project carousel', ru: 'Карусель проектов' },
+    'pf.controls': { es: 'Controles del carrusel', en: 'Carousel controls', ru: 'Управление каруселью' },
     'pf.visit': { es: 'Ver sitio', en: 'Visit site', ru: 'Открыть сайт' },
     'pf.demo': { es: 'Ver demo', en: 'View demo', ru: 'Смотреть демо' },
     'pf.github': { es: 'Ver GitHub', en: 'View GitHub', ru: 'Открыть GitHub' },
     'pf.want': { es: 'Quiero algo así', en: 'I want something like this', ru: 'Хочу такой же' },
     'pf.talk': { es: 'Hablemos', en: "Let's talk", ru: 'Обсудить' },
     'pf.all': { es: 'Explorar todos los repositorios', en: 'Explore all repositories', ru: 'Все репозитории' },
+    'pf.tag.catalog': { es: 'Catálogo', en: 'Catalog', ru: 'Каталог' },
+    'pf.tag.admin': { es: 'Panel admin', en: 'Admin panel', ru: 'Админ-панель' },
+    'pf.tag.opensource': { es: 'Open source', en: 'Open source', ru: 'Open source' },
+    'pf.tag.docs': { es: 'Documentación', en: 'Documentation', ru: 'Документация' },
+    'pf.tag.eng': { es: 'Ingeniería', en: 'Engineering', ru: 'Инженерия' },
     'pf.1.desc': { es: 'Sitio corporativo y catálogo para una empresa de aluminio y materiales de construcción en Cuba. 24 productos, fichas individuales, consultas por WhatsApp y un panel que publica cambios sin tocar el código.', en: 'Corporate website and catalog for an aluminum and construction materials company in Cuba. 24 products, detail pages, WhatsApp inquiries and an admin panel that publishes changes without touching code.', ru: 'Корпоративный сайт и каталог для компании по алюминию и стройматериалам на Кубе. 24 товара, карточки, заявки в WhatsApp и панель, которая публикует изменения без кода.' },
     'pf.2.desc': { es: 'Plataforma fintech para remesas entre Rusia y Cuba. Cotización en vivo, trazabilidad por operación, KYC, ledger de partida doble y panel administrativo, con interfaz en español y ruso.', en: 'Fintech platform for remittances between Russia and Cuba. Live rates, per-operation traceability, KYC, double-entry ledger and admin panel, with Spanish and Russian UI.', ru: 'Финтех-платформа для переводов между Россией и Кубой. Живой курс, трассировка операций, KYC, двойная бухгалтерия и админ-панель на испанском и русском.' },
     'pf.3.title': { es: 'SEDERG · Perfil técnico', en: 'SEDERG · Technical profile', ru: 'SEDERG · Технический профиль' },
@@ -199,7 +227,7 @@
     'proc.7.d': { es: 'Navegadores, móvil, velocidad, metadatos y enlaces.', en: 'Browsers, mobile, speed, metadata and links.', ru: 'Браузеры, мобильные, скорость, метаданные и ссылки.' },
     'proc.8.t': { es: 'Publicación y entrega', en: 'Launch & handoff', ru: 'Запуск и передача' },
     'proc.8.d': { es: 'Dominio, analítica, accesos y una breve capacitación de uso.', en: 'Domain, analytics, access and a short usage walkthrough.', ru: 'Домен, аналитика, доступы и краткое обучение.' },
-    'proc.caption': { es: 'Tiempo típico: de 5 a 21 días según el plan y la disponibilidad de contenidos.', en: 'Typical time: 5 to 21 days depending on the plan and content availability.', ru: 'Обычно: от 5 до 21 дня в зависимости от плана и готовности материалов.' },
+    'proc.caption': { es: 'Tiempo típico: de 5 a 35 días según el plan y la disponibilidad de contenidos.', en: 'Typical time: 5 to 35 days depending on the plan and content availability.', ru: 'Обычно: от 5 до 35 дней в зависимости от плана и готовности материалов.' },
 
     // CONTACT
     'ct.kicker': { es: 'Cuénteme su proyecto', en: 'Tell me about your project', ru: 'Расскажите о проекте' },
@@ -350,30 +378,31 @@
     'ft.s3': { es: 'Catálogo o tienda', en: 'Catalog or store', ru: 'Каталог или магазин' },
     'ft.s4': { es: 'Rediseño y SEO', en: 'Redesign & SEO', ru: 'Редизайн и SEO' },
     'ft.s5': { es: 'Mantenimiento', en: 'Maintenance', ru: 'Поддержка' },
-    'ft.faq': { es: 'Preguntas frecuentes', en: 'FAQ', ru: 'Частые вопросы' }
+    'ft.faq': { es: 'Preguntas frecuentes', en: 'FAQ', ru: 'Частые вопросы' },
+    'stack.label': { es: 'Herramientas con las que trabajo', en: 'Tools I work with', ru: 'Инструменты, с которыми я работаю' }
   };
 
   // ---- Meta / page-level translations ----
   var META = {
     es: {
       title: 'Sitios web llave en mano | SEDERG · Desarrollo web',
-      description: 'Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $299 USD. Contacto directo por WhatsApp, Telegram o email.',
+      description: 'Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $600 USD. Contacto directo por WhatsApp, Telegram o email.',
       ogTitle: 'Sitios web llave en mano que trabajan por su negocio | SEDERG',
-      ogDescription: 'Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $299 USD.',
+      ogDescription: 'Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $600 USD.',
       ogLocale: 'es_ES'
     },
     en: {
       title: 'Turnkey websites | SEDERG · Web development',
-      description: 'Turnkey website design and development for businesses: landing pages, corporate sites, catalogs and stores. Astro, React and TypeScript. From $299 USD. Direct contact via WhatsApp, Telegram or email.',
+      description: 'Turnkey website design and development for businesses: landing pages, corporate sites, catalogs and stores. Astro, React and TypeScript. From $600 USD. Direct contact via WhatsApp, Telegram or email.',
       ogTitle: 'Turnkey websites that work for your business | SEDERG',
-      ogDescription: 'From concept to domain: structure, design, development, SEO and launch. Custom sites from $299 USD.',
+      ogDescription: 'From concept to domain: structure, design, development, SEO and launch. Custom sites from $600 USD.',
       ogLocale: 'en_US'
     },
     ru: {
       title: 'Сайты под ключ | SEDERG · Веб-разработка',
-      description: 'Разработка сайтов под ключ для бизнеса: лендинги, корпоративные сайты, каталоги и магазины. Astro, React и TypeScript. От $299 USD. Связь через WhatsApp, Telegram или email.',
+      description: 'Разработка сайтов под ключ для бизнеса: лендинги, корпоративные сайты, каталоги и магазины. Astro, React и TypeScript. От $600 USD. Связь через WhatsApp, Telegram или email.',
       ogTitle: 'Сайты под ключ, которые работают на ваш бизнес | SEDERG',
-      ogDescription: 'От идеи до домена: структура, дизайн, разработка, SEO и запуск. Индивидуальные сайты от $299 USD.',
+      ogDescription: 'От идеи до домена: структура, дизайн, разработка, SEO и запуск. Индивидуальные сайты от $600 USD.',
       ogLocale: 'ru_RU'
     }
   };
@@ -381,9 +410,10 @@
   // ---- FAQ translations (by index, matching DOM order) ----
   var FAQ = {
     es: [
+      ['¿Cómo se calcula el precio?', 'Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈15 h → $600 USD; Business ≈35 h → $1,400 USD; Pro ≈70 h → $2,800 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte.'],
       ['¿Qué incluye un sitio "llave en mano"?', 'Incluye la estructura, el diseño, el desarrollo, la adaptación a móvil, el SEO técnico básico, la conexión del dominio y la publicación. Usted recibe el sitio funcionando, no un archivo a medio terminar.'],
       ['¿Necesito tener los textos y las fotos?', 'Ayuda, pero no es obligatorio. Puedo trabajar con lo que tenga y proponer una estructura de textos base. Si necesita redacción completa o fotografía, lo presupuestamos aparte.'],
-      ['¿Cuánto tarda el proyecto?', 'Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, desde 21 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.'],
+      ['¿Cuánto tarda el proyecto?', 'Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 35 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.'],
       ['¿Cómo se paga?', 'Se trabaja con un 50 % al iniciar y un 50 % al publicar. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).'],
       ['¿El sitio será mío?', 'Sí. El dominio, el hosting y el código quedan a su nombre. No lo dejo atado a una plataforma propietaria ni a mensualidades obligatorias para que el sitio siga existiendo.'],
       ['¿Podré editar el contenido después?', 'Depende del plan. En los proyectos con catálogo o blog se incluye un panel de administración. En landings sencillas, los cambios pequeños se pueden hacer por soporte o con una guía.'],
@@ -395,9 +425,10 @@
       ['¿Qué pasa si no me gusta el diseño?', 'Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.']
     ],
     en: [
+      ['How is the price calculated?', 'I estimate hours per task and apply a $40/h base rate: Start ≈15 h → $600 USD; Business ≈35 h → $1,400 USD; Pro ≈70 h → $2,800 USD. The result is cross-checked with function points, use case points and COCOMO II, and against the market. The quote is fixed in writing after the brief; domain and hosting are separate.'],
       ['What does a "turnkey" website include?', 'It includes structure, design, development, mobile adaptation, basic technical SEO, domain connection and launch. You receive a working website, not a half-finished file.'],
       ['Do I need to have the copy and photos ready?', "It helps, but it's not required. I can work with what you have and propose a base content structure. If you need full copywriting or photography, we can quote it separately."],
-      ['How long does a project take?', 'A landing page is usually ready in 3 to 5 days. A corporate site takes 7 to 14 days. A catalog or store starts at 21 days. The real timeline depends on how quickly content is approved.'],
+      ['How long does a project take?', 'A landing page is usually ready in 3 to 5 days. A corporate site takes 7 to 14 days. A catalog or store takes 21 to 35 days. The real timeline depends on how quickly content is approved.'],
       ['How does payment work?', '50% at the start and 50% at launch. Larger projects can be split into more milestones. The payment method is agreed based on your country (transfer, crypto or another available option).'],
       ['Will the website be mine?', "Yes. The domain, hosting and code are in your name. I won't lock you into a proprietary platform or mandatory monthly fees just to keep the site online."],
       ['Will I be able to edit the content later?', 'It depends on the plan. Catalog or blog projects include an admin panel. For simple landing pages, small changes can be handled through support or a short guide.'],
@@ -409,9 +440,10 @@
       ["What if I don't like the design?", 'The structure and visual direction are validated before development. The process includes revision rounds (2 or 3 depending on the plan) so the final result feels like yours.']
     ],
     ru: [
+      ['Как рассчитывается цена?', 'Оцениваю часы по задачам и применяю базовую ставку $40/ч: Start ≈15 ч → $600 USD; Business ≈35 ч → $1,400 USD; Pro ≈70 ч → $2,800 USD. Результат сверяю с function points, use case points и COCOMO II, а также с рынком. Смета фиксируется письменно после брифа; домен и хостинг оплачиваются отдельно.'],
       ['Что входит в сайт «под ключ»?', 'Входит структура, дизайн, разработка, мобильная адаптация, базовое техническое SEO, подключение домена и запуск. Вы получаете работающий сайт, а не недоделанный файл.'],
       ['Нужны ли готовые тексты и фото?', 'Это помогает, но не обязательно. Я могу работать с тем, что есть, и предложить базовую структуру текстов. Если нужна полноценная копирайтинг или фотосъёмка — посчитаем отдельно.'],
-      ['Сколько занимает проект?', 'Лендинг обычно готов за 3–5 дней. Корпоративный сайт — за 7–14 дней. Каталог или магазин — от 21 дня. Реальный срок зависит от скорости согласования материалов.'],
+      ['Сколько занимает проект?', 'Лендинг обычно готов за 3–5 дней. Корпоративный сайт — за 7–14 дней. Каталог или магазин — 21–35 дней. Реальный срок зависит от скорости согласования материалов.'],
       ['Как происходит оплата?', '50% в начале и 50% при запуске. Крупные проекты можно разделить на больше этапов. Способ оплаты согласуем в зависимости от страны (перевод, крипто или другой вариант).'],
       ['Сайт будет моим?', 'Да. Домен, хостинг и код оформляются на ваше имя. Я не привязываю вас к проприетарной платформе или обязательной ежемесячной плате, чтобы сайт продолжал работать.'],
       ['Смогу ли я потом редактировать контент?', 'Зависит от плана. В проектах с каталогом или блогом есть админ-панель. Для простых лендингов небольшие изменения можно сделать через поддержку или по инструкции.'],
@@ -431,66 +463,108 @@
     ru: ['💰 Цены', '⏱️ Сроки', '🛠️ Услуги', '📦 Что входит?', '💳 Оплата', '🚀 Как начать?']
   };
 
+  function normalize(s) {
+    s = (s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s;
+  }
+
   function chatAnswer(lang, text) {
-    var t = (text || '').toLowerCase();
+    var t = normalize(text);
+    var en = lang === 'en';
+    var ru = lang === 'ru';
 
-    var isPrice = /precio|presupuesto|tarifa|\bcost\b|\bprice\b|budget|стои|цен[аыуеё]?|бюджет|сколько\s+стои|cu[aá]nto\s+(cuesta|vale|sale|cobra|es)/.test(t);
-    var isTime = /plazo|tiempo|tarda|demora|d[ií]as|cu[aá]ndo|how long|deadline|\bdays\b|срок|дней|когда|долго|врем|сколько\s+(времени|дней|занимает)|duraci/.test(t);
+    var explicitPrice = /precio|presupuesto|tarifa|coste|costo|\bprice\b|pricing|\bcost\b|budget|quote|стои|цен|бюджет|тариф/.test(t);
+    var explicitTime = /plazo|tiempo|tarda|tardan|demora|dias|semanas|how long|timeline|deadline|\bdays\b|\bweeks\b|срок|дней|недел|когда|долго|время/.test(t);
+    var priceQuestion = /cuanto (cuesta|vale|sale|cobra|es)|cuanto sale|precio|presupuesto|tarifa|coste|costo|price|pricing|cost|budget|quote|стои|цен|бюджет|сколько стоит|тариф/.test(t);
+    // If the visitor names a project type, the specific answer below is more useful
+    // than the generic price list (it still includes the relevant price).
+    var namedProject = /landing|pagina web|sitio web|web corporativa|website|corporate site|tienda|ecommerce|e-commerce|carrito|catalogo|shop|store|магазин|каталог|товар|лендинг|сайт|корпоратив/.test(t);
 
-    // timeline wins when question is about time (e.g. "cuánto tarda/takes/сколько времени")
-    if (isTime && !/cu[aá]nto\s+(cuesta|vale|sale|cobra)|стои|цен|price|cost|precio/.test(t)) {
-      if (lang === 'ru') return 'Обычные сроки:\n• Лендинг: 3–5 дней\n• Корпоративный сайт: 7–14 дней\n• Каталог/магазин: от 21 дня\n\nСрок зависит от объёма и скорости согласования материалов.';
-      if (lang === 'en') return 'Typical timelines:\n• Landing page: 3–5 days\n• Corporate site: 7–14 days\n• Catalog/store: 21+ days\n\nThe timeline depends on scope and how quickly content is approved.';
-      return 'Plazos habituales:\n• Landing page: 3–5 días\n• Sitio corporativo: 7–14 días\n• Catálogo/tienda: desde 21 días\n\nEl plazo depende del alcance y de la rapidez con la que se aprueben los contenidos.';
+    // timeline first when the question is explicitly about time
+    if (explicitTime && !explicitPrice) {
+      if (ru) return 'Обычные сроки:\n• <b>Start</b>: 3–5 дней (лендинг)\n• <b>Business</b>: 7–14 дней (корпоративный сайт)\n• <b>Pro</b>: 21–35 дней (каталог или магазин)\n\nСрок начинается после утверждения объёма и основного контента. Есть дедлайн? Напишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>, обсудим.';
+      if (en) return 'Typical timelines:\n• <b>Start</b>: 3–5 days (landing page)\n• <b>Business</b>: 7–14 days (corporate site)\n• <b>Pro</b>: 21–35 days (catalog or store)\n\nThe timeline starts once the scope and main content are approved. Do you have a deadline? Message me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will check it.';
+      return 'Plazos habituales:\n• <b>Start</b>: 3–5 días (landing)\n• <b>Business</b>: 7–14 días (web corporativa)\n• <b>Pro</b>: 21–35 días (catálogo o tienda)\n\nEl plazo empieza cuando están aprobados el alcance y los contenidos principales. ¿Tiene una fecha límite? Escríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo revisamos.';
     }
-    // pricing
-    if (isPrice) {
-      if (ru) return 'Обычные сроки:\n• Лендинг: 3–5 дней\n• Корпоративный сайт: 7–14 дней\n• Каталог/магазин: от 21 дня\n\nСрок зависит от объёма и скорости согласования материалов.';
-      if (en) return 'Typical timelines:\n• Landing page: 3–5 days\n• Corporate site: 7–14 days\n• Catalog/store: 21+ days\n\nThe timeline depends on scope and how quickly content is approved.';
-      return 'Plazos habituales:\n• Landing page: 3–5 días\n• Sitio corporativo: 7–14 días\n• Catálogo/tienda: desde 21 días\n\nEl plazo depende del alcance y de la rapidez con la que se aprueben los contenidos.';
+
+    // pricing (generic; specific project questions fall through to their branch)
+    if (priceQuestion && !namedProject) {
+      if (ru) return 'Ориентировочные цены (USD), с фиксированным объёмом:\n• <b>Start</b> — $600 · лендинг на 1 страницу · 3–5 дней\n• <b>Business</b> — $1,400 · корпоративный сайт до 8 страниц · 7–14 дней\n• <b>Pro</b> — $2,800 · каталог или магазин с админ-панелью · 21–35 дней\n\nЦена складывается из оценки часов × $40/ч, а не из случайного числа. Если объём меняется, цена пересчитывается. Нужен расчёт под ваш проект? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (en) return 'Reference prices (USD), with a fixed scope:\n• <b>Start</b> — $600 · 1-page landing · 3–5 days\n• <b>Business</b> — $1,400 · corporate site up to 8 pages · 7–14 days\n• <b>Pro</b> — $2,800 · catalog or store with admin panel · 21–35 days\n\nThe price comes from estimated hours × $40/h, not a random number. If the scope changes, it is recalculated. Want a quote for your case? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      return 'Precios de referencia (USD), con alcance cerrado:\n• <b>Start</b> — $600 · landing de 1 página · 3–5 días\n• <b>Business</b> — $1,400 · web corporativa de hasta 8 páginas · 7–14 días\n• <b>Pro</b> — $2,800 · catálogo o tienda con panel · 21–35 días\n\nEl precio sale de las horas estimadas × $40/h, no de un número al azar. Si el alcance cambia, se recalcula. ¿Quiere un presupuesto para su caso? <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
     }
+
+    // price objection
+    if (/caro|costoso|expensive|too much|дорого|дороговато/.test(t)) {
+      if (ru) return 'Понимаю. В цену входят дизайн, разработка, SEO, публикация и поддержка — это не просто «страница». Если бюджет ограничен, можно начать с меньшего объёма и расширять поэтапно. Давайте обсудим, что для вашего бизнеса важнее всего.';
+      if (en) return 'I understand. The price includes design, development, SEO, launch and support; it is not just “a page”. If the budget is tight, I can propose a smaller initial scope and expand it in stages. Let us talk and see what is most important for your business.';
+      return 'Entiendo. El precio incluye diseño, desarrollo, SEO, publicación y soporte; no es solo “una página”. Si el presupuesto es ajustado, puedo proponer un alcance inicial más pequeño y ampliarlo por etapas. Hablemos y vemos qué es prioritario para su negocio.';
+    }
+
+    // store / ecommerce project
+    if (/tienda|ecommerce|e-commerce|carrito|catalogo|shop|store|магазин|каталог|товар/.test(t)) {
+      if (ru) return 'Для магазина или каталога план <b>Pro</b> начинается от <b>$2,800</b>: каталог с категориями и поиском, карточки товаров, админ-панель, корзина и заказы, платёжный шлюз для вашей страны, аналитика и 90 дней поддержки. Если каталог без онлайн-оплаты, объём корректируется и цена снижается. Примерно сколько у вас товаров?';
+      if (en) return 'For a store or catalog, the <b>Pro</b> plan starts at <b>$2,800</b> and includes a catalog with categories and search, product pages, admin panel, cart and orders, a payment gateway for your country, analytics and 90 days of support. If it is a catalog without online payment, the scope is adjusted and the price goes down. Roughly how many products do you have?';
+      return 'Para una tienda o catálogo, el plan <b>Pro</b> parte de <b>$2,800</b> e incluye catálogo con categorías y búsqueda, fichas de producto, panel de administración, carrito y pedidos, pasarela de pago según el país, analítica y 90 días de soporte. Si es un catálogo sin pago online, el alcance se ajusta y baja el precio. ¿Cuántos productos tiene aproximadamente?';
+    }
+
+    // landing / corporate project
+    if (/landing|pagina web|sitio web|web corporativa|website|corporate site|лендинг|сайт|корпоратив/.test(t)) {
+      if (ru) return 'Для лендинга план <b>Start</b> начинается от <b>$600</b> (1 страница, 3–5 дней). Если нужно несколько страниц, индивидуальный дизайн и более полное SEO, план <b>Business</b> начинается от <b>$1,400</b> (до 8 страниц, 7–14 дней). Расскажите, какой у вас бизнес?';
+      if (en) return 'For a landing page, the <b>Start</b> plan starts at <b>$600</b> (1 page, 3–5 days). If you need several pages, custom design and fuller SEO, the <b>Business</b> plan starts at <b>$1,400</b> (up to 8 pages, 7–14 days). What kind of business do you have?';
+      return 'Para una landing page, el plan <b>Start</b> parte de <b>$600</b> (1 página, 3–5 días). Si necesita varias páginas, diseño a medida y SEO más completo, el plan <b>Business</b> parte de <b>$1,400</b> (hasta 8 páginas, 7–14 días). ¿Me cuenta qué tipo de negocio es?';
+    }
+
     // services
-    if (/servicio|qu[eé] haces|ofreces|hacen|service|what do you|услуг|делаете|предлага/.test(t)) {
+    if (/servicio|que haces|ofreces|hacen|service|what do you|услуг|делаете|предлага/.test(t)) {
       if (ru) return 'Основные услуги:\n• Лендинги\n• Корпоративные сайты\n• Каталоги и магазины\n• Редизайн и перенос\n• Техническое SEO\n• Поддержка после запуска\n\nВсё делается под ключ: структура, дизайн, разработка и публикация.';
       if (en) return 'Main services:\n• Landing pages\n• Corporate websites\n• Catalogs and online stores\n• Redesign & migration\n• Technical SEO\n• Post-launch maintenance\n\nEverything is delivered turnkey: structure, design, development and launch.';
       return 'Servicios principales:\n• Landing pages\n• Sitios corporativos\n• Catálogos y tiendas\n• Rediseño y migración\n• SEO técnico\n• Mantenimiento post-lanzamiento\n\nTodo se entrega llave en mano: estructura, diseño, desarrollo y publicación.';
     }
+
     // includes
     if (/incluye|inclu|include|what.*get|входит|включ/.test(t)) {
-      if (ru) return 'Сайт «под ключ» включает: структуру, дизайн, разработку, адаптацию под мобильные, базовое SEO, подключение домена, формы/кнопки связи и публикацию. Вы получаете готовый работающий сайт.';
-      if (en) return 'A turnkey website includes: structure, design, development, mobile adaptation, basic SEO, domain connection, contact forms/buttons and launch. You get a ready-to-use working site.';
-      return 'Un sitio llave en mano incluye: estructura, diseño, desarrollo, adaptación a móvil, SEO básico, conexión de dominio, formularios/botones de contacto y publicación. Recibe un sitio listo para funcionar.';
+      if (ru) return 'Сайт «под ключ» включает: структуру, дизайн, разработку, адаптацию под мобильные, базовое SEO, подключение домена, формы и кнопки связи, публикацию. Домен и хостинг оплачиваются отдельно провайдеру и оформляются на ваше имя. Вы получаете готовый работающий сайт.';
+      if (en) return 'A turnkey website includes: structure, design, development, mobile adaptation, basic SEO, domain connection, contact forms and buttons, and launch. Domain and hosting are paid separately to the provider and registered in your name. You get a ready-to-use working site.';
+      return 'Un sitio llave en mano incluye: estructura, diseño, desarrollo, adaptación a móvil, SEO básico, conexión de dominio, formularios y botones de contacto, y publicación. El dominio y el hosting se pagan aparte al proveedor y quedan a su nombre. Recibe un sitio listo para funcionar.';
     }
+
     // payment
     if (/pago|pagar|forma de pago|payment|pay|how to pay|оплат|платеж|заплат/.test(t)) {
       if (ru) return 'Оплата: 50% в начале и 50% при запуске. Для крупных проектов возможна разбивка на этапы. Способ оплаты согласуем по вашей стране (перевод, крипто или другой доступный вариант).';
       if (en) return 'Payment: 50% to start and 50% on launch. Larger projects can be split into milestones. The payment method is agreed based on your country (transfer, crypto or another available option).';
       return 'Pago: 50 % al iniciar y 50 % al publicar. Para proyectos grandes se puede dividir en hitos. El método se acuerda según su país (transferencia, cripto u otro medio disponible).';
     }
+
     // start / process
     if (/empez|comenz|iniciar|proceso|start|begin|how.*work|process|начать|старт|процесс|как работ/.test(t)) {
       if (ru) return 'Начать просто:\n1. Вы пишете мне о своём проекте\n2. Я задаю вопросы и предлагаю структуру + бюджет\n3. После согласования — 50% и старт работ\n4. Вы получаете готовый сайт\n\nНапишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>, и начнём.';
-      if (en) return 'Getting started is simple:\n1. You message me about your project\n2. I ask a few questions and propose a structure + budget\n3. After approval — 50% and we start\n4. You get a ready website\n\nMessage me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we\'ll begin.';
+      if (en) return 'Getting started is simple:\n1. You message me about your project\n2. I ask a few questions and propose a structure + budget\n3. After approval — 50% and we start\n4. You get a ready website\n\nMessage me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will begin.';
       return 'Empezar es simple:\n1. Me escribe sobre su proyecto\n2. Le hago unas preguntas y le propongo estructura + presupuesto\n3. Al aprobar — 50 % y empezamos\n4. Recibe su sitio listo\n\nEscríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a> y lo vemos.';
     }
+
     // contact
     if (/contact|whatsapp|telegram|correo|email|escribir|hablar|контакт|связ|написать|почт/.test(t)) {
       if (ru) return 'Можно связаться напрямую:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
       if (en) return 'You can reach me directly:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
       return 'Puede contactarme directo:\n• WhatsApp: <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">+53 6315 2212</a>\n• Telegram: <a href="https://t.me/sederg" target="_blank" rel="noopener noreferrer">@sederg</a>\n• Email: <a href="mailto:sederg01@gmail.com">sederg01@gmail.com</a>';
     }
+
     // tech
-    if (/tecnolog|stack|astro|react|wordpress|технолог|стек/.test(t)) {
+    if (/tecnolog|technolog|stack|astro|react|wordpress|технолог|стек/.test(t)) {
       if (ru) return 'Использую современные технологии под задачу: Astro, HTML/CSS/JS для быстрых сайтов; React + TypeScript для динамичных интерфейсов; PHP (Yii2) + PostgreSQL для бэкенда и панелей. Без тяжёлых конструкторов — чистый, быстрый код.';
       if (en) return 'I use modern tech chosen for the job: Astro, HTML/CSS/JS for fast sites; React + TypeScript for dynamic interfaces; PHP (Yii2) + PostgreSQL for backends and panels. No heavy page builders — clean, fast code.';
       return 'Uso tecnología moderna según el problema: Astro, HTML/CSS/JS para sitios rápidos; React + TypeScript para interfaces dinámicas; PHP (Yii2) + PostgreSQL para backend y paneles. Sin constructores pesados: código limpio y rápido.';
     }
+
     // language/location
-    if (/idioma|language|ruso|ingl[eé]s|espa[ñn]ol|russian|english|язык|русск|английск|испанск|cuba|habana|havana|donde|where|где|куб/.test(t)) {
+    if (/idioma|language|ruso|ingles|espanol|russian|english|язык|русск|английск|испанск|cuba|habana|havana|donde|where|где|куб/.test(t)) {
       if (ru) return 'Я нахожусь в Гаване (Куба) и работаю удалённо с клиентами из любой страны. Могу вести проект на испанском, английском или русском.';
       if (en) return "I'm based in Havana, Cuba and work remotely with clients from any country. I can handle projects in Spanish, English, or Russian.";
       return 'Estoy en La Habana, Cuba y trabajo de forma remota con clientes de cualquier país. Puedo llevar el proyecto en español, inglés o ruso.';
     }
+
     // maintenance
     if (/mantenimiento|soporte|mantener|maintenance|support|поддержк|обслуж/.test(t)) {
       if (ru) return 'Да, предлагаю поддержку после запуска: изменения, новые разделы, обновления и сопровождение. Также можно передать сайт полностью вам. В планах Business — 60 дней поддержки, в Pro — 90 дней.';
@@ -498,19 +572,75 @@
       return 'Sí, ofrezco soporte después del lanzamiento: cambios, nuevas secciones, actualizaciones y acompañamiento. También puede quedarse con todo y gestionarlo usted. Business incluye 60 días de soporte, Pro incluye 90.';
     }
 
+    // greeting
+    if (/^(hola|buenas|buenos dias|buenas tardes|hey|hi|hello|привет|здравствуйте|добрый день)[!., ]*$/.test(t)) {
+      if (ru) return 'Привет 👋 Я ассистент SEDERG. Могу ответить на вопросы о ценах, сроках, услугах и о том, как начать. Что вас интересует?';
+      if (en) return 'Hi 👋 I am SEDERG’s assistant. I can answer questions about pricing, timelines, services and how to get started. What would you like to know?';
+      return 'Hola 👋 Soy el asistente de SEDERG. Puedo responder dudas sobre precios, plazos, servicios y cómo empezar. ¿Qué le gustaría saber?';
+    }
+
+    // thanks
+    if (/gracias|thank|спасибо|благодар/.test(t)) {
+      if (ru) return 'Пожалуйста. Если хотите, я подготовлю предложение по вашему проекту — напишите в <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      if (en) return 'You are welcome. If you want, I can prepare a proposal for your project — message me on <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+      return 'Con gusto. Si quiere, le preparo una propuesta para su proyecto: escríbame por <a href="https://wa.me/5363152212" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+    }
+
     return null;
   }
 
   // ---- i18n engine ----
-  function getLang() {
+  function savedLang() {
     try {
       var saved = localStorage.getItem(STORAGE_KEY);
       if (SUPPORTED.indexOf(saved) !== -1) return saved;
     } catch (e) {}
+    return null;
+  }
+
+  function guessByNavigator() {
     var nav = (navigator.language || '').toLowerCase();
     if (nav.indexOf('ru') === 0) return 'ru';
-    if (nav.indexOf('en') === 0) return 'en';
-    return DEFAULT_LANG;
+    if (nav.indexOf('es') === 0) return 'es';
+    return nav ? 'en' : DEFAULT_LANG;
+  }
+
+  function countryToLang(code) {
+    if (!code) return null;
+    code = String(code).toUpperCase();
+    if (ES_COUNTRIES.indexOf(code) !== -1) return 'es';
+    if (RU_COUNTRIES.indexOf(code) !== -1) return 'ru';
+    return 'en';
+  }
+
+  function detectLangByIP() {
+    if (!window.fetch || typeof window.AbortController === 'undefined') {
+      return Promise.resolve(null);
+    }
+    return new Promise(function (resolve) {
+      var settled = false;
+      var controller = new window.AbortController();
+      var timer = setTimeout(function () { controller.abort(); done(null); }, 2500);
+      function done(lang) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(lang);
+      }
+      window.fetch(IP_ENDPOINT, {
+        signal: controller.signal,
+        credentials: 'omit',
+        cache: 'no-store',
+        referrerPolicy: 'no-referrer'
+      })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) { done(countryToLang(data && data.country)); })
+        .catch(function () { done(null); });
+    });
+  }
+
+  function getLang() {
+    return savedLang() || guessByNavigator();
   }
 
   function setMeta(lang) {
@@ -537,10 +667,12 @@
     return entry[lang] || entry.es || null;
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
     document.documentElement.lang = lang;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    if (persist !== false) {
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    }
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'), lang);
@@ -616,7 +748,8 @@
     menu.addEventListener('click', function (e) {
       var b = e.target.closest('[data-lang]');
       if (!b) return;
-      applyLang(b.getAttribute('data-lang'));
+      manualChoice = true;
+      applyLang(b.getAttribute('data-lang'), true);
       wrap.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');
     });
@@ -738,12 +871,32 @@
   }
 
   // ---- Expose for script.js (burger label uses language) ----
-  window.SEDERG_I18N = { t: t, getLang: getLang, applyLang: applyLang };
+  window.SEDERG_I18N = {
+    t: t,
+    getLang: getLang,
+    applyLang: applyLang,
+    chatAnswer: chatAnswer,
+    countryToLang: countryToLang,
+    detectLangByIP: detectLangByIP
+  };
 
   function init() {
     initLangSelector();
     initChat();
-    applyLang(getLang());
+
+    var saved = savedLang();
+    if (saved) {
+      applyLang(saved, false);
+      return;
+    }
+
+    // Show a sensible language immediately, then refine it with the visitor's
+    // country. The manual selector and a saved preference always win.
+    applyLang(guessByNavigator(), false);
+    detectLangByIP().then(function (detected) {
+      if (!detected || manualChoice || savedLang()) return;
+      if (detected !== window.__sedergLang) applyLang(detected, false);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
