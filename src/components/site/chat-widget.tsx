@@ -89,29 +89,34 @@ export default function ChatWidget() {
     FALLBACK_CHIPS.es;
 
   async function askAI(history: { role: string; content: string }[], userText: string): Promise<string> {
-    // 1) Endpoint propio (solo si existe; en GitHub Pages no existe)
+    const system = `Eres el asistente virtual de SedergSoft (estudio de software, La Habana, servicio remoto mundial).
+Objetivo: ayudar a visitantes, recomendar el plan adecuado y guiarlos a contactar por WhatsApp https://wa.me/79855091219 o sederg01@gmail.com.
+Responde en el idioma del usuario (es/en/ru). Sé claro, breve y honesto. No inventes datos.
+Datos: Start $490 (landing, 3-5 días), Business $990 (corporativa, 7-14 días), Pro $1,990 (catálogo/tienda, 21-30 días), Custom desde $3,500, Care $39/mes.
+Pago 50/50, 5% descuento por pago completo. Dominio/hosting aparte. Primeros 10 proyectos: dominio gratis 1er año + 1 mes Care.
+Tecnologías: Astro/HTML/CSS/JS, React/TypeScript, PHP(Yii2)+PostgreSQL. SEO técnico e IA aplicada.
+Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a cómo SedergSoft puede ayudar. Idioma preferido: ${lang}.`;
+
+    // 1) Pollinations (gratuito, sin API key, CORS)
     try {
       const ctrl = new AbortController();
-      const tid = window.setTimeout(() => ctrl.abort(), 3500);
-      const res = await fetch("/api/chat", {
+      const tid = window.setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch("https://text.pollinations.ai/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang, messages: history }),
+        body: JSON.stringify({
+          model: "openai",
+          messages: [{ role: "system", content: system }, ...history],
+        }),
         signal: ctrl.signal,
       }).finally(() => window.clearTimeout(tid));
       if (res.ok) {
-        const data = (await res.json()) as { answer?: string };
-        const answer = (data.answer || "").trim();
-        if (answer) return answer;
+        const text = (await res.text()).trim();
+        if (text && !text.toLowerCase().includes("free limit reached") && text.length < 4000) {
+          return text;
+        }
       }
-      // 404/501 = no hay backend: usar respaldo local de inmediato.
-      if (res.status === 404 || res.status === 501) throw new Error("no_backend");
-    } catch (e: any) {
-      // Si no hay backend, seguimos directo al respaldo local.
-      if (e?.message !== "no_backend") {
-        // otro error de red: también caemos al respaldo local
-      }
-    }
+    } catch {}
 
     // 2) Respaldo local (rápido y confiable)
     return (
