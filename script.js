@@ -68,7 +68,7 @@
   }
 
   /* ---------- Navegación activa ---------- */
-  var sectionIds = ['inicio', 'servicios', 'tarifas', 'proyectos', 'proceso', 'faq'];
+  var sectionIds = ['inicio', 'servicios', 'ia', 'tarifas', 'proyectos', 'proceso', 'faq'];
   var navLinks = {};
   sectionIds.forEach(function (id) {
     var link = document.querySelector('.nav > a[href="#' + id + '"]');

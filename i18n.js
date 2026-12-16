@@ -929,6 +929,27 @@
       if (panel.classList.contains('is-open')) closeChat(); else openChat();
     });
 
+    // Cualquier botón de la página puede abrir el asistente.
+    document.querySelectorAll('[data-chat-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openChat();
+        if (window.innerWidth < 760) panel.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      });
+    });
+
+    var closeBtn = document.getElementById('chat-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+    var resetBtn = document.getElementById('chat-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        body.innerHTML = '';
+        greeted = false;
+        ensureGreeting();
+        input.focus();
+      });
+    }
+
     function handleUser(text) {
       var msg = (text || '').trim();
       if (!msg) return;

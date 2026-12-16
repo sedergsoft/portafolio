@@ -176,7 +176,7 @@ Prioridad por impacto esperado en 90 días:
 
 **Seguimiento 2 (7 días):**
 
-> Hola [nombre], cierro el seguimiento para no molestar. Si más adelante necesita renovar la web, quedo a la orden. Le dejo el enlace con precios y ejemplos: https://sedergsoft.github.io/portafolio/
+> Hola [nombre], cierro el seguimiento para no molestar. Si más adelante necesita renovar la web, quedo a la orden. Le dejo el enlace con precios y ejemplos: https://sedergsoft.dev/
 
 ### 6.2 Referidos y partners
 

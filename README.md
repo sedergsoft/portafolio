@@ -1,8 +1,8 @@
-# SEDERG · Desarrollo web — Portafolio
+# SedergSoft · Software studio — Portafolio
 
 Sitio web estático (HTML + CSS + JavaScript, sin build ni dependencias) que ofrece servicios de **desarrollo de sitios web llave en mano**: landing pages, sitios corporativos, tiendas, portales y sistemas a medida.
 
-Inspirado en la estructura y estética de [Feya Studio](https://feyastudio.ru): tipografía Onest, azul `#0b68fd`, azul marino `#051327`, botones tipo píldora, tarjetas redondeadas, carrusel de proyectos, planes de precios, FAQ y formulario de contacto.
+Inspirado en la estructura y estética de [Feya Studio](https://feyastudio.ru): tipografía Onest, paleta azul eléctrico `#2563eb` → violeta `#7c3aed` → cian `#0891b2`, azul marino `#0b1220`, botones tipo píldora, tarjetas redondeadas con glassmorphism, carrusel de proyectos, planes de precios, FAQ, sección de IA y asistente conversacional.
 
 ## Estructura
 
@@ -16,7 +16,7 @@ portafolio/
 ├── ESTRATEGIA-PROMOCION.md Precios competitivos, programa fundador y plan de promoción
 ├── README.md
 └── assets/
-    ├── favicon.svg         Marca SEDERG (SVG)
+    ├── favicon.svg         Marca SedergSoft (SVG)
     ├── og-sederg.png       Imagen Open Graph 1200×630 (generada)
     ├── og-sederg.svg       Fuente editable de la imagen OG
     └── proyectos/
@@ -51,10 +51,10 @@ Luego abrir `http://localhost:8080` (o el puerto que indique la herramienta).
 5. **Portafolio** en carrusel con proyectos reales:
    - [Gutierrez S.U.R.L.](https://sedergsoft.github.io/gutierrezsurl/) — sitio en producción.
    - [SEDERG PAY](https://sedergsoft.github.io/SedergPay_oficial/) — demo pública.
-   - [Perfil técnico de SEDERG en GitHub](https://github.com/sedergsoft).
+   - [Perfil técnico de SedergSoft en GitHub](https://github.com/sedergsoft).
 6. **Proceso** en 8 pasos.
 7. **Contacto** (sección oscura) con formulario que valida en el navegador y abre WhatsApp con el mensaje redactado.
-8. **Qué incluye**, **Por qué SEDERG**, stack tecnológico, **FAQ** (acordeón, una respuesta abierta a la vez) y CTA final.
+8. **Qué incluye**, **Por qué SedergSoft**, stack tecnológico, **FAQ** (acordeón, una respuesta abierta a la vez) y CTA final.
 9. **Footer** y **widget flotante de WhatsApp**.
 
 ## Precios: cómo se calculan
@@ -99,16 +99,16 @@ El asistente es una base de conocimiento por reglas, sin IA ni backend. Las resp
 El sitio no tiene backend ni base de datos. Al enviar el formulario:
 
 1. `script.js` valida nombre, contacto, descripción y consentimiento.
-2. Si todo es correcto, compone un mensaje y abre `https://wa.me/5363152212?text=...` en una pestaña nueva (o en la misma si el navegador bloquea la ventana).
+2. Si todo es correcto, compone un mensaje y abre `https://wa.me/79855091219?text=...` en una pestaña nueva (o en la misma si el navegador bloquea la ventana).
 3. Si algo falta, muestra errores por campo y enfoca el primer campo con error.
 
 Para cambiar el número de destino, edita la constante `WHATSAPP` en `script.js` y los enlaces `wa.me/...` en `index.html` y `privacidad.html`.
 
 ## Datos de contacto y marca
 
-- **Marca:** SEDERG · Desarrollo web
+- **Marca:** SedergSoft · Software studio
 - **Email:** sederg01@gmail.com
-- **WhatsApp:** +53 6315 2212 (`https://wa.me/5363152212`)
+- **WhatsApp:** +7 985 509-12-19 (`https://wa.me/79855091219`)
 - **Telegram:** https://t.me/sederg
 - **GitHub:** https://github.com/sedergsoft
 - **Ubicación:** La Habana, Cuba · trabajo remoto
@@ -127,13 +127,13 @@ Para cambiar el número de destino, edita la constante `WHATSAPP` en `script.js`
 | Países que activan cada idioma | `ES_COUNTRIES` y `RU_COUNTRIES` en `i18n.js` |
 | Fecha de actualización de privacidad | `privacidad.html` |
 
-> **URLs canónicas:** `index.html` usa `https://sedergsoft.github.io/portafolio/` como URL canónica y base de las etiquetas Open Graph (`og:url`, `og:image`, `twitter:image`). Si publica el sitio en otro dominio o ruta, actualice esas URLs en el `<head>`. Las rutas de assets son relativas y funcionan tanto en la raíz de un dominio como en un subdirectorio.
+> **URLs canónicas:** `index.html` usa `https://sedergsoft.dev/` como URL canónica y base de las etiquetas Open Graph (`og:url`, `og:image`, `twitter:image`). Si publica el sitio en otro dominio o ruta, actualice esas URLs en el `<head>`. Las rutas de assets son relativas y funcionan tanto en la raíz de un dominio como en un subdirectorio.
 
 ## Despliegue
 
 Al ser estático, se puede publicar en cualquier hosting:
 
-- **GitHub Pages (producción):** el repositorio `sedergsoft/portafolio` publica la raíz de la rama `main` en <https://sedergsoft.github.io/portafolio/>. Un `git push` a `main` dispara el redespliegue.
+- **GitHub Pages (producción):** el repositorio `sedergsoft/portafolio` publica la raíz de la rama `main` en <https://sedergsoft.dev/>. Un `git push` a `main` dispara el redespliegue.
 - **Netlify / Vercel / Cloudflare Pages:** subir la carpeta `portafolio` como directorio de salida (sin comando de build).
 - **Hosting tradicional:** copiar por FTP/SSH el contenido de `portafolio/` a `public_html`.
 
