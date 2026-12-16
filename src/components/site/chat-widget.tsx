@@ -98,26 +98,31 @@ Tecnologías: Astro/HTML/CSS/JS, React/TypeScript, PHP(Yii2)+PostgreSQL. SEO té
 Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a cómo SedergSoft puede ayudar. Idioma preferido: ${lang}.`;
 
     // 1) Pollinations (gratuito, sin API key, CORS)
-    try {
-      const ctrl = new AbortController();
-      const tid = window.setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch("https://text.pollinations.ai/openai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "openai-fast",
-          messages: [{ role: "system", content: system }, ...history],
-        }),
-        signal: ctrl.signal,
-      }).finally(() => window.clearTimeout(tid));
-      if (res.ok) {
-        const data = await res.json();
-        const text = (data?.choices?.[0]?.message?.content || "").toString().trim();
-        if (text && !text.toLowerCase().includes("free limit reached") && text.length < 4000) {
-          return text;
+    for (const model of ["openai-fast", "openai"]) {
+      try {
+        const ctrl = new AbortController();
+        const tid = window.setTimeout(() => ctrl.abort(), 12000);
+        const res = await fetch("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: "system", content: system }, ...history],
+          }),
+          signal: ctrl.signal,
+        }).finally(() => window.clearTimeout(tid));
+        if (res.ok) {
+          const data = await res.json();
+          const text = (data?.choices?.[0]?.message?.content || "").toString().trim();
+          if (text && !text.toLowerCase().includes("free limit reached") && !text.toLowerCase().includes("rate limit") && text.length < 4000) {
+            return text;
+          }
+        } else {
+          // si es rate limit o modelo inválido, probar siguiente
+          continue;
         }
-      }
-    } catch {}
+      } catch {}
+    }
 
     // 2) Respaldo local (rápido y confiable)
     return (
