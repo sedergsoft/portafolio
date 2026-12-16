@@ -1,0 +1,107 @@
+@import "tailwindcss";
+/* El CSS del sitio es intencionalmente "unlayered": gana a las
+   utilidades de Tailwind donde haga falta y conserva el diseño
+   original de las secciones estáticas. */
+@import "./site.css";
+
+/* ============================================================
+   SedergSoft · Design tokens (rojo + cian)
+   Los mismos valores viven en src/styles/site.css para el HTML
+   estático; aquí se exponen a Tailwind y a los componentes
+   shadcn/ui (button, card, accordion, dialog, input...).
+   ============================================================ */
+@theme {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  --color-primary: #dc2626;
+  --color-primary-dark: #b91c1c;
+  --color-primary-soft: #fef2f2;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #0e7490;
+  --color-secondary-dark: #155e75;
+  --color-secondary-soft: #ecfeff;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #0891b2;
+  --color-accent-foreground: #ffffff;
+
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #475569;
+
+  --color-destructive: #dc2626;
+  --color-border: #e2e8f0;
+  --color-input: #cbd5e1;
+  --color-ring: #dc2626;
+
+  --color-navy: #0b1220;
+  --color-cyan: #22d3ee;
+
+  --font-sans: "Onest", "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.24s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-in;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dialog-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+[data-slot="dialog-overlay"][data-state="open"] { animation: overlay-in 0.18s ease-out; }
+[data-slot="dialog-overlay"][data-state="closed"] { animation: overlay-out 0.15s ease-in; }
+[data-slot="dialog-content"][data-state="open"] { animation: overlay-in 0.16s ease-out; }
+[data-slot="dialog-content"][data-state="closed"] { animation: dialog-out 0.15s ease-in; }
+[data-slot="dropdown-menu-content"][data-state="open"] { animation: pop-in 0.14s ease-out; }
+
+/* El chat se desliza desde la esquina; no usa el zoom del diálogo. */
+.chat-dialog[data-state="open"] {
+  animation: chat-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accesibilidad: respeta la preferencia de menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

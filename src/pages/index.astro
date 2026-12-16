@@ -1,68 +1,96 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sitios web llave en mano | SedergSoft · Software development</title>
-  <meta name="description" content="Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $490 USD, con precio calculado por horas y tarifa base. Contacto directo por WhatsApp, Telegram o email.">
-  <meta name="author" content="SedergSoft">
-  <meta name="theme-color" content="#2563eb">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://sedergsoft.dev/">
+---
+import Base from "../layouts/Base.astro";
+import LanguageSwitcher from "../components/site/language-switcher";
+import Faq from "../components/site/faq";
+import ContactForm from "../components/site/contact-form";
+import ChatWidget from "../components/site/chat-widget";
 
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="SedergSoft · Software development">
-  <meta property="og:title" content="Sitios web llave en mano que trabajan por su negocio | SedergSoft">
-  <meta property="og:description" content="Del concepto al dominio: estructura, diseño, desarrollo, SEO y publicación. Sitios a medida desde $490 USD, con estimación transparente por horas.">
-  <meta property="og:url" content="https://sedergsoft.dev/">
-  <meta property="og:image" content="https://sedergsoft.dev/assets/og-sederg.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SedergSoft — Sitios web llave en mano desde $490 USD">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sitios web llave en mano | SedergSoft">
-  <meta name="twitter:description" content="Diseño y desarrollo web a medida. Del concepto al dominio. Desde $490 USD.">
-  <meta name="twitter:image" content="https://sedergsoft.dev/assets/og-sederg.png">
-
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "SedergSoft · Software studio",
-    "description": "Diseño y desarrollo de sitios web llave en mano: landing pages, sitios corporativos, catálogos y tiendas en línea, con IA aplicada.",
-    "url": "https://sedergsoft.dev/",
-    "email": "sederg01@gmail.com",
-    "telephone": "+7 985 509-12-19",
-    "priceRange": "$490 - $3,500+ USD",
-    "areaServed": "Mundial",
-    "address": { "@type": "PostalAddress", "addressLocality": "La Habana", "addressCountry": "CU" },
-    "sameAs": [
-      "https://github.com/sedergsoft",
-      "https://t.me/sederg",
-      "https://wa.me/79855091219"
-    ],
-    "knowsAbout": ["Astro", "React", "TypeScript", "Tailwind CSS", "PHP", "Yii2", "PostgreSQL", "SEO técnico"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Servicios de desarrollo web",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitio web llave en mano" }, "priceCurrency": "USD", "price": "490" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa a medida" }, "priceCurrency": "USD", "price": "990" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Catálogo o tienda en línea" }, "priceCurrency": "USD", "price": "1990" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema a medida" }, "priceCurrency": "USD", "price": "3500" }
-      ]
-    }
+const base = import.meta.env.BASE_URL;
+const logoMark = `${base}assets/logo-mark.svg`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "SedergSoft · Software studio",
+  "description": "Diseño y desarrollo de sitios web llave en mano: landing pages, sitios corporativos, catálogos y tiendas en línea, con IA aplicada.",
+  "url": "https://sedergsoft.dev/",
+  "email": "sederg01@gmail.com",
+  "telephone": "+7 985 509-12-19",
+  "priceRange": "$490 - $3,500+ USD",
+  "areaServed": "Mundial",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "La Habana",
+    "addressCountry": "CU"
+  },
+  "sameAs": [
+    "https://github.com/sedergsoft",
+    "https://t.me/sederg",
+    "https://wa.me/79855091219"
+  ],
+  "knowsAbout": [
+    "Astro",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "PHP",
+    "Yii2",
+    "PostgreSQL",
+    "SEO técnico"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de desarrollo web",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Sitio web llave en mano"
+        },
+        "priceCurrency": "USD",
+        "price": "490"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Web corporativa a medida"
+        },
+        "priceCurrency": "USD",
+        "price": "990"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Catálogo o tienda en línea"
+        },
+        "priceCurrency": "USD",
+        "price": "1990"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Sistema a medida"
+        },
+        "priceCurrency": "USD",
+        "price": "3500"
+      }
+    ]
   }
-  </script>
-</head>
-<body>
+};
+---
+
+<Base
+  title="Sitios web llave en mano | SedergSoft · Software development"
+  description="Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Astro, React y TypeScript. Desde $490 USD, con precio calculado por horas y tarifa base. Contacto directo por WhatsApp, Telegram o email."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+  </Fragment>
+
+
   <a class="skip-link" href="#contenido"><span data-i18n="nav.skip">Saltar al contenido</span></a>
 
   <!-- Sprite de iconos -->
@@ -99,10 +127,8 @@
   <header class="header" id="header">
     <div class="header__inner">
       <a href="#inicio" class="brand">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-        </span>
-        <span class="brand__text"><strong>SedergSoft</strong><small data-i18n="brand.sub">Software studio</small></span>
+        <span class="brand__mark" aria-hidden="true"><img src={logoMark} alt="" width="40" height="40" decoding="async" /></span>
+        <span class="brand__text"><strong>Sederg<span class="brand__soft">Soft</span></strong><small data-i18n="brand.sub">Software studio</small></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegación principal" data-i18n-aria="nav.aria">
@@ -120,18 +146,7 @@
       </nav>
 
       <div class="header__actions">
-        <div class="lang-select" id="lang-select">
-          <button class="lang-select__btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Seleccionar idioma">
-            <svg class="ic"><use href="#i-globe"/></svg>
-            <span class="lang-label" id="lang-current-label">ES</span>
-            <svg class="ic lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="lang-select__menu" id="lang-menu" role="listbox" aria-label="Idioma">
-            <button type="button" role="option" data-lang="es" class="is-active"><span class="lang-flag" aria-hidden="true">🇪🇸</span> Español</button>
-            <button type="button" role="option" data-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span> English</button>
-            <button type="button" role="option" data-lang="ru"><span class="lang-flag" aria-hidden="true">🇷🇺</span> Русский</button>
-          </div>
-        </div>
+        <LanguageSwitcher client:load />
         <a class="icon-btn" href="https://github.com/sedergsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SedergSoft" data-i18n-aria="aria.github"><svg class="ic ic--fill"><use href="#i-github"/></svg></a>
         <a class="icon-btn" href="https://t.me/sederg" target="_blank" rel="noopener noreferrer" aria-label="Telegram de SedergSoft" data-i18n-aria="aria.telegram"><svg class="ic ic--fill"><use href="#i-telegram"/></svg></a>
         <a class="btn btn--primary btn--header" href="https://wa.me/79855091219?text=Hola%20SedergSoft%2C%20quiero%20un%20sitio%20web%20llave%20en%20mano." target="_blank" rel="noopener noreferrer" id="header-cta">
@@ -318,7 +333,7 @@
             </ul>
 
             <div class="ai-actions">
-              <button class="btn btn--primary" type="button" data-chat-open>
+              <button class="btn btn--primary" type="button" data-chat-open onclick="window.__sedergOpenChat && window.__sedergOpenChat()">
                 <span data-i18n="ai.cta">Probar el asistente</span>
                 <svg class="ic"><use href="#i-spark"/></svg>
               </button>
@@ -651,45 +666,7 @@
           </div>
         </div>
 
-        <div class="form-card">
-          <h3 data-i18n="ct.formTitle">Cuénteme qué necesita</h3>
-          <p data-i18n="ct.formSub">Complete los campos y el mensaje se abrirá en WhatsApp, listo para enviar.</p>
-          <form class="form" id="project-form" novalidate>
-            <div class="field">
-              <label for="nombre"><span data-i18n="ct.name">Nombre</span> <span aria-hidden="true">*</span></label>
-              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Ana Pérez" required>
-              <span class="field__error" data-error-for="nombre" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="contacto-cliente"><span data-i18n="ct.contact">WhatsApp o email</span> <span aria-hidden="true">*</span></label>
-              <input id="contacto-cliente" name="contacto" type="text" autocomplete="email" placeholder="Ej.: +53 5 123 4567 o ana@correo.com" required>
-              <span class="field__error" data-error-for="contacto" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="tipo" data-i18n="ct.type">Qué necesita</label>
-              <select id="tipo" name="tipo">
-                <option value="" data-i18n="ct.type0">Seleccione una opción</option>
-                <option data-i18n="ct.type1">Landing page</option>
-                <option data-i18n="ct.type2">Sitio corporativo</option>
-                <option data-i18n="ct.type3">Catálogo / tienda</option>
-                <option data-i18n="ct.type4">Rediseño</option>
-                <option data-i18n="ct.type5">Otro / no estoy seguro</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mensaje"><span data-i18n="ct.msg">Cuénteme brevemente</span> <span aria-hidden="true">*</span></label>
-              <textarea id="mensaje" name="mensaje" rows="4" placeholder="Qué hace su negocio, qué necesita y para cuándo lo necesita." required></textarea>
-              <span class="field__error" data-error-for="mensaje" aria-live="polite"></span>
-            </div>
-            <label class="consent">
-              <input id="consent" name="consent" type="checkbox" required>
-              <span><span data-i18n="ct.consent">Acepto que SedergSoft use estos datos para responder a mi consulta.</span> <a href="privacidad.html" data-i18n="ct.privacy">Política de privacidad</a>.</span>
-            </label>
-            <span class="field__error" data-error-for="consent" aria-live="polite"></span>
-            <button class="btn btn--primary btn--lg form__submit" type="submit"><span data-i18n="ct.submit">Enviar por WhatsApp</span> <svg class="ic ic--fill"><use href="#i-whatsapp"/></svg></button>
-            <p class="form__status" id="form-status" role="status"></p>
-          </form>
-        </div>
+        <ContactForm client:visible />
       </div>
     </section>
 
@@ -756,60 +733,7 @@
           <p class="lead" data-i18n="faq.lead">Si su duda no está aquí, escríbame y se la respondo sin rodeos.</p>
         </div>
 
-        <div class="faq-list">
-          <details>
-            <summary>¿Cómo se calcula el precio?</summary>
-            <p>Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈12 h → $490 USD; Business ≈25 h → $990 USD; Pro ≈50 h → $1,990 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte. Los primeros 10 proyectos incluyen dominio gratis el primer año y un mes de Care.</p>
-          </details>
-          <details>
-            <summary>¿Qué incluye un sitio "llave en mano"?</summary>
-            <p>Incluye la estructura, el diseño, el desarrollo, la adaptación a móvil, el SEO técnico básico, la conexión del dominio y la publicación. Usted recibe el sitio funcionando, no un archivo a medio terminar.</p>
-          </details>
-          <details>
-            <summary>¿Necesito tener los textos y las fotos?</summary>
-            <p>Ayuda, pero no es obligatorio. Puedo trabajar con lo que tenga y proponer una estructura de textos base. Si necesita redacción completa o fotografía, lo presupuestamos aparte.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto tarda el proyecto?</summary>
-            <p>Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 35 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.</p>
-          </details>
-          <details>
-            <summary>¿Cómo se paga?</summary>
-            <p>Se trabaja con un 50 % al iniciar y un 50 % al publicar. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).</p>
-          </details>
-          <details>
-            <summary>¿El sitio será mío?</summary>
-            <p>Sí. El dominio, el hosting y el código quedan a su nombre. No lo dejo atado a una plataforma propietaria ni a mensualidades obligatorias para que el sitio siga existiendo.</p>
-          </details>
-          <details>
-            <summary>¿Podré editar el contenido después?</summary>
-            <p>Depende del plan. En los proyectos con catálogo o blog se incluye un panel de administración. En landings sencillas, los cambios pequeños se pueden hacer por soporte o con una guía.</p>
-          </details>
-          <details>
-            <summary>¿Trabaja con clientes fuera de Cuba?</summary>
-            <p>Sí. Trabajo de forma remota con clientes en cualquier país. La comunicación se hace por WhatsApp, Telegram, correo o videollamada, y los pagos se coordinan según el país.</p>
-          </details>
-          <details>
-            <summary>¿Mi web aparecerá en Google?</summary>
-            <p>Se entrega con SEO técnico: metadatos, sitemap, estructura semántica, velocidad y datos estructurados. El posicionamiento orgánico también depende del contenido y del tiempo, pero la base queda bien puesta.</p>
-          </details>
-          <details>
-            <summary>¿Qué pasa si necesito algo que no está en los planes?</summary>
-            <p>Los planes son referencias. Si necesita una integración específica, un sistema a medida o una funcionalidad especial, lo revisamos y le doy un presupuesto personalizado. Los sistemas a medida parten de $3,500.</p>
-          </details>
-          <details>
-            <summary>¿Ofrece mantenimiento después de publicar?</summary>
-            <p>Sí. Puedo encargarme de cambios, nuevas secciones, actualizaciones y soporte continuo. También puede quedarse con todo y gestionarlo por su cuenta.</p>
-          </details>
-          <details>
-            <summary>¿Qué tecnologías usa?</summary>
-            <p>Para sitios rápidos y estáticos: Astro, HTML, CSS y JavaScript. Para interfaces más dinámicas: React y TypeScript. Para backends y paneles: PHP (Yii2) y PostgreSQL. Elijo la herramienta por el problema, no al revés.</p>
-          </details>
-          <details>
-            <summary>¿Qué pasa si no me gusta el diseño?</summary>
-            <p>Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.</p>
-          </details>
-        </div>
+        <Faq client:idle />
       </div>
     </section>
 
@@ -834,8 +758,8 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#inicio" class="brand brand--footer">
-          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-          <span class="brand__text"><strong>SedergSoft</strong><small>Software studio</small></span>
+          <span class="brand__mark" aria-hidden="true"><img src={logoMark} alt="" width="40" height="40" decoding="async" /></span>
+          <span class="brand__text"><strong>Sederg<span class="brand__soft">Soft</span></strong><small>Software studio</small></span>
         </a>
         <p data-i18n="ft.tag">Sitios web llave en mano para negocios que quieren presentarse bien y recibir contactos reales.</p>
         <p class="footer__location"><svg class="ic"><use href="#i-globe"/></svg> <span data-i18n="ft.location">La Habana, Cuba · Trabajo remoto</span></p>
@@ -876,54 +800,14 @@
 
     <div class="container footer__bottom">
       <p>© <span id="year">2026</span> SedergSoft · <span data-i18n="ft.rights">Todos los derechos reservados.</span></p>
-      <p><a href="privacidad.html" data-i18n="ft.privacy">Política de privacidad</a> · <span data-i18n="ft.made">Desarrollo de software con criterio, desde Cuba hacia el mundo.</span></p>
+      <p><a href="privacidad/" data-i18n="ft.privacy">Política de privacidad</a> · <span data-i18n="ft.made">Desarrollo de software con criterio, desde Cuba hacia el mundo.</span></p>
     </div>
   </footer>
 
-  <!-- Asistente IA -->
-  <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
-    <span class="chat-fab__avatar" aria-hidden="true">S</span>
-    <span class="chat-fab__text">
-      <b>SedergSoft</b>
-      <small><i></i> <span data-i18n="chat.fabStatus">IA en línea · responde al instante</span></small>
-    </span>
-    <span class="chat-fab__close" aria-hidden="true"><svg class="ic"><use href="#i-close"/></svg></span>
-  </button>
+  <ChatWidget client:idle />
 
-  <div class="chat-panel" id="chat-panel" aria-hidden="true" role="dialog" aria-modal="false" aria-label="Asistente IA de SedergSoft">
-    <div class="chat-panel__head">
-      <div class="chat-panel__head-avatar" aria-hidden="true">S<span class="chat-panel__online"></span></div>
-      <div class="chat-panel__id">
-        <b data-i18n="chat.title">Asistente de SedergSoft</b>
-        <small><span data-i18n="chat.online">En línea</span> · <span data-i18n="chat.subtitle">IA + conocimiento del estudio</span></small>
-      </div>
-      <div class="chat-panel__tools">
-        <button class="chat-tool" id="chat-reset" type="button" aria-label="Empezar una conversación nueva" data-i18n-aria="chat.resetAria">
-          <svg class="ic"><use href="#i-refresh"/></svg>
-        </button>
-        <button class="chat-tool" id="chat-close" type="button" aria-label="Cerrar chat" data-i18n-aria="chat.close">
-          <svg class="ic"><use href="#i-close"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="chat-panel__body" id="chat-body" aria-live="polite"></div>
-    <div class="chat-chips" id="chat-chips"></div>
-    <form class="chat-panel__input" id="chat-form">
-      <input id="chat-input" type="text" autocomplete="off" placeholder="Cuénteme su proyecto o haga una pregunta…" aria-label="Escriba su pregunta" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.inputAria">
-      <button class="chat-send" type="submit" aria-label="Enviar" data-i18n-aria="chat.send">
-        <svg class="ic"><use href="#i-arrow"/></svg>
-      </button>
-    </form>
-    <div class="chat-panel__foot">
-      <p class="chat-disclaimer" data-i18n="chat.disclaimer">Asistente IA: puede cometer errores. Para datos sensibles, use WhatsApp.</p>
-      <a class="chat-handoff" href="https://wa.me/79855091219" target="_blank" rel="noopener noreferrer">
-        <svg class="ic ic--fill"><use href="#i-whatsapp"/></svg>
-        <span data-i18n="chat.handoff">Hablar con una persona</span>
-      </a>
-    </div>
-  </div>
-
-  <script src="i18n.js" defer></script>
-  <script src="script.js" defer></script>
-</body>
-</html>
+  <script>
+    import "../scripts/i18n.js";
+    import "../scripts/site.js";
+  </script>
+</Base>

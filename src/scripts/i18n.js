@@ -490,55 +490,6 @@
     }
   };
 
-  // ---- FAQ translations (by index, matching DOM order) ----
-  var FAQ = {
-    es: [
-      ['¿Cómo se calcula el precio?', 'Estimo las horas por tarea y aplico una tarifa base de $40/h: Start ≈12 h → $490 USD; Business ≈25 h → $990 USD; Pro ≈50 h → $1,990 USD. Ese resultado se contrasta con function points, use case points y COCOMO II, y con el mercado. El presupuesto se cierra por escrito tras el brief; dominio y hosting van aparte. Los primeros 10 proyectos incluyen dominio gratis el primer año y un mes de Care.'],
-      ['¿Qué incluye un sitio "llave en mano"?', 'Incluye la estructura, el diseño, el desarrollo, la adaptación a móvil, el SEO técnico básico, la conexión del dominio y la publicación. Usted recibe el sitio funcionando, no un archivo a medio terminar.'],
-      ['¿Necesito tener los textos y las fotos?', 'Ayuda, pero no es obligatorio. Puedo trabajar con lo que tenga y proponer una estructura de textos base. Si necesita redacción completa o fotografía, lo presupuestamos aparte.'],
-      ['¿Cuánto tarda el proyecto?', 'Una landing suele estar lista en 3 a 5 días. Un sitio corporativo, entre 7 y 14 días. Un catálogo o tienda, de 21 a 30 días. El plazo real depende de la rapidez con la que se aprueben los contenidos.'],
-      ['¿Cómo se paga?', 'Se trabaja con un 50 % al iniciar y un 50 % al publicar. Si paga el 100 % por adelantado, aplico un 5 % de descuento. Para proyectos grandes se puede dividir en más hitos. El método de pago se acuerda según el país (transferencia, cripto u otro medio disponible).'],
-      ['¿El sitio será mío?', 'Sí. El dominio, el hosting y el código quedan a su nombre. No lo dejo atado a una plataforma propietaria ni a mensualidades obligatorias para que el sitio siga existiendo.'],
-      ['¿Podré editar el contenido después?', 'Depende del plan. En los proyectos con catálogo o blog se incluye un panel de administración. En landings sencillas, los cambios pequeños se pueden hacer por soporte o con una guía.'],
-      ['¿Trabaja con clientes fuera de Cuba?', 'Sí. Trabajo de forma remota con clientes en cualquier país. La comunicación se hace por WhatsApp, Telegram, correo o videollamada, y los pagos se coordinan según el país.'],
-      ['¿Mi web aparecerá en Google?', 'Se entrega con SEO técnico: metadatos, sitemap, estructura semántica, velocidad y datos estructurados. El posicionamiento orgánico también depende del contenido y del tiempo, pero la base queda bien puesta.'],
-      ['¿Qué pasa si necesito algo que no está en los planes?', 'Los planes son referencias. Si necesita una integración específica, un sistema a medida o una funcionalidad especial, lo revisamos y le doy un presupuesto personalizado. Los sistemas a medida parten de $3,500.'],
-      ['¿Ofrece mantenimiento después de publicar?', 'Sí. Puedo encargarme de cambios, nuevas secciones, actualizaciones y soporte continuo. También puede quedarse con todo y gestionarlo por su cuenta.'],
-      ['¿Qué tecnologías usa?', 'Para sitios rápidos y estáticos: Astro, HTML, CSS y JavaScript. Para interfaces más dinámicas: React y TypeScript. Para backends y paneles: PHP (Yii2) y PostgreSQL. Elijo la herramienta por el problema, no al revés.'],
-      ['¿Qué pasa si no me gusta el diseño?', 'Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.']
-    ],
-    en: [
-      ['How is the price calculated?', 'I estimate hours per task and apply a $40/h base rate: Start ≈12 h → $490 USD; Business ≈25 h → $990 USD; Pro ≈50 h → $1,990 USD. The result is cross-checked with function points, use case points and COCOMO II, and against the market. The quote is fixed in writing after the brief; domain and hosting are separate. The first 10 projects include a free domain for the first year and one month of Care.'],
-      ['What does a "turnkey" website include?', 'It includes structure, design, development, mobile adaptation, basic technical SEO, domain connection and launch. You receive a working website, not a half-finished file.'],
-      ['Do I need to have the copy and photos ready?', "It helps, but it's not required. I can work with what you have and propose a base content structure. If you need full copywriting or photography, we can quote it separately."],
-      ['How long does a project take?', 'A landing page is usually ready in 3 to 5 days. A corporate site takes 7 to 14 days. A catalog or store takes 21 to 30 days. The real timeline depends on how quickly content is approved.'],
-      ['How does payment work?', '50% at the start and 50% at launch. If you pay 100% upfront, I apply a 5% discount. Larger projects can be split into more milestones. The payment method is agreed based on your country (transfer, crypto or another available option).'],
-      ['Will the website be mine?', "Yes. The domain, hosting and code are in your name. I won't lock you into a proprietary platform or mandatory monthly fees just to keep the site online."],
-      ['Will I be able to edit the content later?', 'It depends on the plan. Catalog or blog projects include an admin panel. For simple landing pages, small changes can be handled through support or a short guide.'],
-      ['Do you work with clients outside Cuba?', 'Yes. I work remotely with clients in any country. Communication happens via WhatsApp, Telegram, email or video call, and payments are coordinated based on your country.'],
-      ['Will my website show up on Google?', "It's delivered with technical SEO: metadata, sitemap, semantic structure, speed and structured data. Organic ranking also depends on content and time, but the foundation is set properly."],
-      ["What if I need something not in the plans?", "The plans are reference points. If you need a specific integration, a custom system or a special feature, we'll review it and I'll give you a custom quote. Custom systems start at $3,500."],
-      ['Do you offer maintenance after launch?', 'Yes. I can handle changes, new sections, updates and ongoing support. You can also keep everything and manage it yourself.'],
-      ['What technologies do you use?', 'For fast static sites: Astro, HTML, CSS and JavaScript. For more dynamic interfaces: React and TypeScript. For backends and panels: PHP (Yii2) and PostgreSQL. I choose the tool for the problem, not the other way around.'],
-      ["What if I don't like the design?", 'The structure and visual direction are validated before development. The process includes revision rounds (2 or 3 depending on the plan) so the final result feels like yours.']
-    ],
-    ru: [
-      ['Как рассчитывается цена?', 'Оцениваю часы по задачам и применяю базовую ставку $40/ч: Start ≈12 ч → $490 USD; Business ≈25 ч → $990 USD; Pro ≈50 ч → $1,990 USD. Результат сверяю с function points, use case points и COCOMO II, а также с рынком. Смета фиксируется письменно после брифа; домен и хостинг оплачиваются отдельно. Первые 10 проектов включают бесплатный домен на первый год и месяц Care.'],
-      ['Что входит в сайт «под ключ»?', 'Входит структура, дизайн, разработка, мобильная адаптация, базовое техническое SEO, подключение домена и запуск. Вы получаете работающий сайт, а не недоделанный файл.'],
-      ['Нужны ли готовые тексты и фото?', 'Это помогает, но не обязательно. Я могу работать с тем, что есть, и предложить базовую структуру текстов. Если нужна полноценная копирайтинг или фотосъёмка — посчитаем отдельно.'],
-      ['Сколько занимает проект?', 'Лендинг обычно готов за 3–5 дней. Корпоративный сайт — за 7–14 дней. Каталог или магазин — 21–30 дней. Реальный срок зависит от скорости согласования материалов.'],
-      ['Как происходит оплата?', '50% в начале и 50% при запуске. При полной предоплате действует скидка 5 %. Крупные проекты можно разделить на больше этапов. Способ оплаты согласуем в зависимости от страны (перевод, крипто или другой вариант).'],
-      ['Сайт будет моим?', 'Да. Домен, хостинг и код оформляются на ваше имя. Я не привязываю вас к проприетарной платформе или обязательной ежемесячной плате, чтобы сайт продолжал работать.'],
-      ['Смогу ли я потом редактировать контент?', 'Зависит от плана. В проектах с каталогом или блогом есть админ-панель. Для простых лендингов небольшие изменения можно сделать через поддержку или по инструкции.'],
-      ['Вы работаете с клиентами вне Кубы?', 'Да. Я работаю удалённо с клиентами из любой страны. Общение — через WhatsApp, Telegram, email или видеозвонок, а оплату согласуем в зависимости от страны.'],
-      ['Мой сайт появится в Google?', 'Сайт сдаётся с техническим SEO: метаданные, sitemap, семантическая структура, скорость и структурированные данные. Органическое продвижение зависит и от контента, и от времени, но основа будет правильной.'],
-      ['Что если мне нужно что-то не из тарифов?', 'Тарифы — это ориентиры. Если нужна особая интеграция, индивидуальная система или специальная функция, мы обсудим это и я подготовлю персональный расчёт. Индивидуальные системы — от $3,500.'],
-      ['Есть ли поддержка после запуска?', 'Да. Я могу взять на себя изменения, новые разделы, обновления и постоянную поддержку. Также вы можете забрать всё и управлять сайтом самостоятельно.'],
-      ['Какие технологии вы используете?', 'Для быстрых статических сайтов: Astro, HTML, CSS и JavaScript. Для динамичных интерфейсов: React и TypeScript. Для бэкенда и панелей: PHP (Yii2) и PostgreSQL. Выбираю инструмент под задачу, а не наоборот.'],
-      ['Что если мне не понравится дизайн?', 'Структура и визуальное направление согласуются до разработки. В процессе есть раунды правок (2 или 3 в зависимости от плана), чтобы результат был вашим.']
-    ]
-  };
-
   // ---- Chatbot knowledge ----
   var CHAT_CHIPS = {
     es: ['💰 Precios', '⏱️ Plazos', '🛠️ Servicios', '📦 ¿Qué incluye?', '💳 Pagos', '🚀 ¿Cómo empezamos?'],
@@ -722,6 +673,12 @@
     });
   }
 
+  function setLang(lang, persist) {
+    if (SUPPORTED.indexOf(lang) === -1) return;
+    manualChoice = true;
+    applyLang(lang, persist !== false);
+  }
+
   function getLang() {
     return savedLang() || guessByNavigator();
   }
@@ -774,220 +731,30 @@
       if (v != null) el.setAttribute('aria-label', v);
     });
 
-    // FAQ
-    var faqItems = document.querySelectorAll('.faq-list details');
-    var faqData = FAQ[lang] || FAQ.es;
-    faqItems.forEach(function (d, i) {
-      if (!faqData[i]) return;
-      var s = d.querySelector('summary');
-      var p = d.querySelector('p');
-      if (s) s.textContent = faqData[i][0];
-      if (p) p.textContent = faqData[i][1];
-    });
-
-    // Form labels/options/placeholders that weren't keyed
-    var namePh = document.getElementById('nombre');
-    if (namePh) namePh.placeholder = t('ct.namePh', lang);
-    var contactPh = document.getElementById('contacto-cliente');
-    if (contactPh) contactPh.placeholder = t('ct.contactPh', lang);
-    var msgPh = document.getElementById('mensaje');
-    if (msgPh) msgPh.placeholder = t('ct.msgPh', lang);
-    var typeSel = document.getElementById('tipo');
-    if (typeSel && typeSel.options.length >= 6) {
-      var typeKeys = ['ct.type0','ct.type1','ct.type2','ct.type3','ct.type4','ct.type5'];
-      typeKeys.forEach(function(k,i){ if(typeSel.options[i]) typeSel.options[i].textContent = t(k,lang); });
-    }
-
-    // lang UI
-    var label = document.getElementById('lang-current-label');
-    if (label) label.textContent = lang.toUpperCase();
-    document.querySelectorAll('[data-lang]').forEach(function (btn) {
-      var active = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-    var langBtn = document.getElementById('lang-btn');
-    if (langBtn) langBtn.setAttribute('aria-label', t('nav.langAria', lang));
-
     setMeta(lang);
     window.__sedergLang = lang;
 
-    // Update chat chips/greeting language
-    if (window.__sedergChatRender) window.__sedergChatRender(lang, true);
-  }
+    // Avisa a las islas de React (selector, asistente, formulario y FAQ).
+    try {
+      window.dispatchEvent(new CustomEvent('sederg:lang', { detail: { lang: lang } }));
+    } catch (e) {}
 
-  // ---- Language selector ----
-  function initLangSelector() {
-    var wrap = document.getElementById('lang-select');
-    var btn = document.getElementById('lang-btn');
-    var menu = document.getElementById('lang-menu');
-    if (!wrap || !btn || !menu) return;
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = wrap.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-    });
-    menu.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-lang]');
-      if (!b) return;
-      manualChoice = true;
-      applyLang(b.getAttribute('data-lang'), true);
-      wrap.classList.remove('is-open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!wrap.contains(e.target)) {
-        wrap.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
-    });
-  }
-
-  // ---- Chatbot ----
-  function initChat() {
-    var fab = document.getElementById('chat-fab');
-    var panel = document.getElementById('chat-panel');
-    var body = document.getElementById('chat-body');
-    var chips = document.getElementById('chat-chips');
-    var form = document.getElementById('chat-form');
-    var input = document.getElementById('chat-input');
-    if (!fab || !panel || !body || !form || !input) return;
-
-    var greeted = false;
-
-    function lang() { return window.__sedergLang || getLang(); }
-
-    function scrollBottom() { body.scrollTop = body.scrollHeight; }
-
-    function addMsg(text, who, isHtml) {
-      var div = document.createElement('div');
-      div.className = 'chat-msg chat-msg--' + who;
-      var p = document.createElement('p');
-      if (isHtml) p.innerHTML = text.replace(/\n/g, '<br>');
-      else p.textContent = text;
-      div.appendChild(p);
-      body.appendChild(div);
-      scrollBottom();
-      return div;
-    }
-
-    function renderChips(l) {
-      if (!chips) return;
-      chips.innerHTML = '';
-      (CHAT_CHIPS[l] || CHAT_CHIPS.es).forEach(function (label) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chat-chip';
-        b.textContent = label;
-        b.addEventListener('click', function () {
-          handleUser(label);
-        });
-        chips.appendChild(b);
-      });
-    }
-
-    function ensureGreeting() {
-      if (greeted) return;
-      greeted = true;
-      addMsg(t('chat.greeting', lang()), 'bot', false);
-      renderChips(lang());
-    }
-
-    window.__sedergChatRender = function (l, keepMessages) {
-      renderChips(l);
-      // update greeting only if it's the only message
-      if (keepMessages && body.children.length === 1) {
-        var first = body.querySelector('.chat-msg--bot p');
-        if (first) first.textContent = t('chat.greeting', l);
-      }
-      var inp = document.getElementById('chat-input');
-      if (inp) inp.placeholder = t('chat.placeholder', l);
-    };
-
-    function openChat() {
-      panel.classList.add('is-open');
-      fab.classList.add('is-open');
-      panel.setAttribute('aria-hidden', 'false');
-      fab.setAttribute('aria-expanded', 'true');
-      fab.setAttribute('aria-label', lang() === 'ru' ? 'Закрыть чат' : (lang() === 'en' ? 'Close chat' : 'Cerrar chat'));
-      ensureGreeting();
-      setTimeout(function () { input.focus(); }, 120);
-    }
-    function closeChat() {
-      panel.classList.remove('is-open');
-      fab.classList.remove('is-open');
-      panel.setAttribute('aria-hidden', 'true');
-      fab.setAttribute('aria-expanded', 'false');
-      fab.setAttribute('aria-label', lang() === 'ru' ? 'Открыть чат' : (lang() === 'en' ? 'Open chat' : 'Abrir chat'));
-    }
-
-    fab.addEventListener('click', function () {
-      if (panel.classList.contains('is-open')) closeChat(); else openChat();
-    });
-
-    // Cualquier botón de la página puede abrir el asistente.
-    document.querySelectorAll('[data-chat-open]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openChat();
-        if (window.innerWidth < 760) panel.scrollIntoView({ behavior: 'smooth', block: 'end' });
-      });
-    });
-
-    var closeBtn = document.getElementById('chat-close');
-    if (closeBtn) closeBtn.addEventListener('click', closeChat);
-
-    var resetBtn = document.getElementById('chat-reset');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        body.innerHTML = '';
-        greeted = false;
-        ensureGreeting();
-        input.focus();
-      });
-    }
-
-    function handleUser(text) {
-      var msg = (text || '').trim();
-      if (!msg) return;
-      addMsg(msg, 'user', false);
-      input.value = '';
-      var typing = document.createElement('div');
-      typing.className = 'chat-typing';
-      typing.textContent = lang() === 'ru' ? 'Печатает…' : (lang() === 'en' ? 'Typing…' : 'Escribiendo…');
-      body.appendChild(typing);
-      scrollBottom();
-      setTimeout(function () {
-        typing.remove();
-        var answer = chatAnswer(lang(), msg);
-        if (!answer) answer = t('chat.fallback', lang());
-        addMsg(answer, 'bot', true);
-      }, 350);
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      handleUser(input.value);
-    });
   }
 
   // ---- Expose for script.js (burger label uses language) ----
   window.SEDERG_I18N = {
     t: t,
     getLang: getLang,
+    setLang: setLang,
     applyLang: applyLang,
     chatAnswer: chatAnswer,
     countryToLang: countryToLang,
-    detectLangByIP: detectLangByIP
+    detectLangByIP: detectLangByIP,
+    CHIPS: CHAT_CHIPS,
+    T: T
   };
 
   function init() {
-    initLangSelector();
-    initChat();
-
     var saved = savedLang();
     if (saved) {
       applyLang(saved, false);

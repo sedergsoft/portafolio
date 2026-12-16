@@ -1,44 +1,37 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Política de privacidad | SedergSoft</title>
-  <meta name="description" content="Política de privacidad del portafolio de SedergSoft: qué datos se recogen, cómo se usan y cómo contactar.">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#2563eb">
-  <link rel="canonical" href="https://sedergsoft.dev/privacidad.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SedergSoft · Software studio">
-  <meta property="og:title" content="Política de privacidad | SedergSoft">
-  <meta property="og:description" content="Qué datos recoge SedergSoft, cómo se usan y cómo ejercer sus derechos.">
-  <meta property="og:url" content="https://sedergsoft.dev/privacidad.html">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+---
+import Base from "../layouts/Base.astro";
+
+const base = import.meta.env.BASE_URL;
+const home = base;
+const logoMark = `${base}assets/logo-mark.svg`;
+---
+
+<Base
+  title="Política de privacidad | SedergSoft"
+  description="Política de privacidad del portafolio de SedergSoft: qué datos se recogen, cómo se usan y cómo contactar."
+  ogTitle="Política de privacidad | SedergSoft"
+  ogDescription="Qué datos recoge SedergSoft, cómo se usan y cómo ejercer sus derechos."
+  path="privacidad/"
+>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   </svg>
 
   <header class="header" id="header">
     <div class="header__inner">
-      <a href="index.html" class="brand">
+      <a href={home} class="brand">
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M26 11H18.5a4.5 4.5 0 0 0 0 9h3a4.5 4.5 0 0 1 0 9H13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          <img src={logoMark} alt="" width="40" height="40" decoding="async" />
         </span>
-        <span class="brand__text"><strong>SedergSoft</strong><small>Software studio</small></span>
+        <span class="brand__text"><strong>Sederg<span class="brand__soft">Soft</span></strong><small>Software studio</small></span>
       </a>
-      <a class="btn btn--primary btn--header legal__back" href="index.html">Volver al inicio <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--primary btn--header legal__back" href={home}>Volver al inicio <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
   </header>
 
   <main class="legal">
     <div class="container">
-      <nav class="legal__crumb" aria-label="Miga de pan"><a href="index.html">Inicio</a> <span>/</span> Política de privacidad</nav>
+      <nav class="legal__crumb" aria-label="Miga de pan"><a href={home}>Inicio</a> <span>/</span> Política de privacidad</nav>
       <h1>Política de privacidad</h1>
       <p class="legal__updated">Última actualización: 16 de diciembre de 2026</p>
 
@@ -71,6 +64,7 @@
         <p>Este sitio no utiliza cookies propias, píxeles publicitarios ni herramientas de analítica. Las fuentes tipográficas se cargan desde Google Fonts, lo que implica una conexión a servidores de Google; puede consultar su política de privacidad en <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
         <p>Para elegir el idioma inicial, el sitio consulta el país asociado a su dirección IP a través del servicio externo <a href="https://www.geojs.io/" target="_blank" rel="noopener noreferrer">GeoJS</a>. La consulta se hace directamente desde su navegador y devuelve únicamente un código de país; no se solicitan ni se almacenan la IP, la ciudad ni coordenadas precisas. El resultado se usa solo para mostrar el sitio en español, inglés o ruso y no se guarda. Puede consultar la política de GeoJS en <a href="https://www.geojs.io/privacy/" target="_blank" rel="noopener noreferrer">geojs.io/privacy</a>.</p>
         <p>Si cambia el idioma manualmente, su elección se guarda en el almacenamiento local del navegador (clave <code>sederg-lang</code>). Ese dato no se envía a ningún servidor y puede borrarlo desde la configuración de su navegador.</p>
+        <p>El asistente IA funciona en su navegador con conocimiento local del estudio. Las conversaciones no se envían a un servidor ni se almacenan; al recargar la página se reinician.</p>
         <p>Los enlaces a WhatsApp, Telegram, GitHub y correo electrónico le llevan a servicios externos con sus propias políticas de privacidad.</p>
       </section>
 
@@ -104,8 +98,7 @@
   <footer class="footer">
     <div class="container footer__bottom">
       <p>© 2026 SedergSoft · Todos los derechos reservados.</p>
-      <p><a href="index.html">Volver al portafolio</a> · La Habana, Cuba</p>
+      <p><a href={home}>Volver al portafolio</a> · La Habana, Cuba</p>
     </div>
   </footer>
-</body>
-</html>
+</Base>
