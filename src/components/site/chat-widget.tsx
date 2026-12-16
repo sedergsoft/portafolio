@@ -88,6 +88,71 @@ export default function ChatWidget() {
     FALLBACK_CHIPS[lang] ||
     FALLBACK_CHIPS.es;
 
+  async function askAI(history: { role: string; content: string }[], userText: string): Promise<string> {
+    const system = `Eres el asistente virtual de SedergSoft (estudio de software, La Habana, servicio remoto mundial).
+Objetivo: ayudar a visitantes, recomendar el plan adecuado y guiarlos a contactar por WhatsApp https://wa.me/79855091219 o sederg01@gmail.com.
+Responde en el idioma del usuario (es/en/ru). Sé claro, breve y honesto. No inventes datos.
+Datos: Start $490 (landing), Business $990 (corporativa), Pro $1,990 (catálogo/tienda), Custom desde $3,500, Care $39/mes. Pago 50/50, 5% descuento por pago completo. Dominio/hosting aparte. Primeros 10 proyectos: dominio gratis 1er año + 1 mes Care.
+Tecnologías: Astro/HTML/CSS/JS, React/TypeScript, PHP(Yii2)+PostgreSQL. SEO técnico e IA aplicada.
+Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a cómo SedergSoft puede ayudar.`;
+
+    // 1) Endpoint propio (si existe)
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, messages: history }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { answer?: string };
+        const answer = (data.answer || "").trim();
+        if (answer) return answer;
+      }
+    } catch {}
+
+    // 2) Puter.js (gratuito, funciona en sitios estáticos/GitHub Pages)
+    try {
+      const w = window as any;
+      if (!w.puter?.ai?.chat) {
+        await new Promise<void>((resolve, reject) => {
+          const existing = document.querySelector('script[data-puter="1"]') as HTMLScriptElement | null;
+          if (existing) {
+            existing.addEventListener("load", () => resolve(), { once: true });
+            existing.addEventListener("error", () => reject(new Error("puter_load")), { once: true });
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = "https://js.puter.com/v2/";
+          s.defer = true;
+          s.dataset.puter = "1";
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error("puter_load"));
+          document.head.appendChild(s);
+        });
+      }
+      const w2 = window as any;
+      if (w2.puter?.ai?.chat) {
+        const result = await w2.puter.ai.chat(
+          [{ role: "system", content: system + "\nIdioma preferido: " + lang }, ...history],
+          { model: "gpt-4o-mini" }
+        );
+        const answer =
+          (typeof result === "string"
+            ? result
+            : result?.message?.content?.[0]?.text || result?.message?.content || result?.text || "")
+            .toString()
+            .trim();
+        if (answer) return answer;
+      }
+    } catch {}
+
+    // 3) Respaldo local
+    return (
+      chatAnswer(lang, userText) ||
+      t("chat.fallback", lang, "No tengo esa respuesta a mano. ¿Me lo cuenta por WhatsApp?")
+    );
+  }
+
   async function send(raw: string) {
     const text = raw.trim();
     if (!text) return;
@@ -98,7 +163,6 @@ export default function ChatWidget() {
     setMessages(nextMessages);
     setTyping(true);
 
-    // Historial para el modelo (sin el saludo inicial).
     const history = nextMessages
       .filter((m) => !m.greeting)
       .slice(-10)
@@ -108,26 +172,7 @@ export default function ChatWidget() {
       }));
 
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang, messages: history }),
-      });
-
-      if (res.ok) {
-        const data = (await res.json()) as { answer?: string };
-        const answer = (data.answer || "").trim();
-        if (answer) {
-          setMessages((prev) => [...prev, { id: nextId.current++, who: "bot", text: answer }]);
-          return;
-        }
-      }
-      throw new Error("bad_response");
-    } catch {
-      // Respaldo local si la IA no está disponible.
-      const answer =
-        chatAnswer(lang, text) ||
-        t("chat.fallback", lang, "No tengo esa respuesta a mano. ¿Me lo cuenta por WhatsApp?");
+      const answer = await askAI(history, text);
       setMessages((prev) => [...prev, { id: nextId.current++, who: "bot", text: answer }]);
     } finally {
       setTyping(false);
