@@ -88,23 +88,51 @@ export default function ChatWidget() {
     FALLBACK_CHIPS[lang] ||
     FALLBACK_CHIPS.es;
 
-  function send(raw: string) {
+  async function send(raw: string) {
     const text = raw.trim();
     if (!text) return;
 
     setValue("");
-    setMessages((prev) => [...prev, { id: nextId.current++, who: "user", text }]);
+    const userMsg: Message = { id: nextId.current++, who: "user", text };
+    const nextMessages = [...messages, userMsg];
+    setMessages(nextMessages);
     setTyping(true);
 
-    if (timer.current) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
+    // Historial para el modelo (sin el saludo inicial).
+    const history = nextMessages
+      .filter((m) => !m.greeting)
+      .slice(-10)
+      .map((m) => ({
+        role: m.who === "user" ? "user" : "assistant",
+        content: m.text.replace(/<br\s*\/?>/gi, "\n"),
+      }));
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, messages: history }),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as { answer?: string };
+        const answer = (data.answer || "").trim();
+        if (answer) {
+          setMessages((prev) => [...prev, { id: nextId.current++, who: "bot", text: answer }]);
+          return;
+        }
+      }
+      throw new Error("bad_response");
+    } catch {
+      // Respaldo local si la IA no está disponible.
       const answer =
         chatAnswer(lang, text) ||
         t("chat.fallback", lang, "No tengo esa respuesta a mano. ¿Me lo cuenta por WhatsApp?");
       setMessages((prev) => [...prev, { id: nextId.current++, who: "bot", text: answer }]);
+    } finally {
       setTyping(false);
       inputRef.current?.focus();
-    }, 420);
+    }
   }
 
   function reset() {
