@@ -503,10 +503,24 @@
     return s;
   }
 
+  function detectTextLang(text) {
+    var raw = text || '';
+    if (/[\u0400-\u04FF]/.test(raw)) return 'ru';
+    var lower = raw.toLowerCase();
+    var enWords = (lower.match(/\b(hello|hi|how|what|price|cost|website|web|need|want|can|you|do|the|and|please|thank|much|time|days|work|make|build|offer|services|which|recommend)\\b/g) || []).length;
+    var esWords = (lower.match(/\b(hola|cuanto|cuesta|precio|quiero|necesito|sitio|web|pagina|hacer|como|dias|tiempo|gracias|tienen|pueden|para|negocio|servicios|ofrecen|cual|recomiendas)\\b/g) || []).length;
+    if (enWords > esWords && enWords > 0) return 'en';
+    if (esWords > 0) return 'es';
+    if (/^[a-z0-9\s\?\!\.,'"-]+$/i.test(raw.trim()) && /[a-z]/i.test(raw)) return 'en';
+    return null;
+  }
+
   function chatAnswer(lang, text) {
     var t = normalize(text);
-    var en = lang === 'en';
-    var ru = lang === 'ru';
+    var detected = detectTextLang(text);
+    var L = detected || lang || getLang();
+    var en = L === 'en';
+    var ru = L === 'ru';
 
     var explicitPrice = /precio|presupuesto|tarifa|coste|costo|\bprice\b|pricing|\bcost\b|budget|quote|стои|цен|бюджет|тариф/.test(t);
     var explicitTime = /plazo|tiempo|tarda|tardan|demora|dias|semanas|how long|timeline|deadline|\bdays\b|\bweeks\b|срок|дней|недел|когда|долго|время|занима/.test(t);
