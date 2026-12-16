@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 const base = process.env.ASTRO_BASE || '/portafolio/';
 
 export default defineConfig({
-  site: 'https://sedergsoft.dev',
+  site: 'https://sedergsoft.github.io',
   base,
   trailingSlash: 'always',
   integrations: [react(), sitemap()],

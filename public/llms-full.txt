@@ -5,7 +5,7 @@
 ## Identity
 - Legal/brand name: SedergSoft
 - Descriptor: Software studio
-- Website: https://sedergsoft.dev/
+- Website: https://sedergsoft.github.io/portafolio/
 - Email: sederg01@gmail.com
 - WhatsApp: +7 985 509-12-19 (https://wa.me/79855091219)
 - Telegram: https://t.me/sederg
@@ -86,7 +86,7 @@ Q: ¿Qué pasa si no me gusta el diseño?
 A: Antes de desarrollar se valida la estructura y la dirección visual. El proceso incluye rondas de ajustes (2 o 3 según el plan) para que el resultado final se sienta suyo.
 
 ## Policies
-- Privacy policy: https://sedergsoft.dev/privacidad/
+- Privacy policy: https://sedergsoft.github.io/portafolio/privacidad/
 - The website does not use its own analytics cookies. Contact form data is not stored on a server; it opens WhatsApp with a user-composed message.
 - Initial language may be detected by country via GeoJS (country code only); manual language choice is stored locally in the browser.
 
