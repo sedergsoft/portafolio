@@ -101,7 +101,7 @@ Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a 
     try {
       const ctrl = new AbortController();
       const tid = window.setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch("https://text.pollinations.ai/", {
+      const res = await fetch("https://text.pollinations.ai/openai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -111,7 +111,8 @@ Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a 
         signal: ctrl.signal,
       }).finally(() => window.clearTimeout(tid));
       if (res.ok) {
-        const text = (await res.text()).trim();
+        const data = await res.json();
+        const text = (data?.choices?.[0]?.message?.content || "").toString().trim();
         if (text && !text.toLowerCase().includes("free limit reached") && text.length < 4000) {
           return text;
         }
