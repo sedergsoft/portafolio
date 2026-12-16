@@ -49,7 +49,7 @@ astro.config.mjs
 El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages al hacer push a `main`.
 
 1. En GitHub: **Settings → Pages → Source = GitHub Actions**.
-2. El dominio configurado en `astro.config.mjs` es `https://sedergsoft.dev` con `base: '/'`.
-3. Para servir en `https://sedergsoft.github.io/portafolio/` (sin dominio propio) compila con `ASTRO_BASE=/portafolio`.
+2. Por defecto compila para `https://sedergsoft.github.io/portafolio/` (`base: /portafolio/`).
+3. Cuando `sedergsoft.dev` tenga DNS activo, crea `public/CNAME` con `sedergsoft.dev` y compila con `ASTRO_BASE=/`.
 
-> Nota: `sedergsoft.dev` debe estar registrado y con DNS apuntando a GitHub Pages antes de configurar el dominio personalizado. Mientras tanto, no añadas `public/CNAME`.
+> Nota: `sedergsoft.dev` debe estar registrado y con DNS apuntando a GitHub Pages antes de activar el dominio personalizado.

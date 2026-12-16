@@ -3,9 +3,9 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// El sitio se publica en la raíz del dominio propio.
-// Para previsualizar en https://usuario.github.io/repo/ usa ASTRO_BASE=/repo
-const base = process.env.ASTRO_BASE || '/';
+// Por defecto se publica en https://sedergsoft.github.io/portafolio/.
+// Cuando sedergsoft.dev esté activo con DNS, compila con ASTRO_BASE=/
+const base = process.env.ASTRO_BASE || '/portafolio/';
 
 export default defineConfig({
   site: 'https://sedergsoft.dev',
