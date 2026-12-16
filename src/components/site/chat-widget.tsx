@@ -89,64 +89,31 @@ export default function ChatWidget() {
     FALLBACK_CHIPS.es;
 
   async function askAI(history: { role: string; content: string }[], userText: string): Promise<string> {
-    const system = `Eres el asistente virtual de SedergSoft (estudio de software, La Habana, servicio remoto mundial).
-Objetivo: ayudar a visitantes, recomendar el plan adecuado y guiarlos a contactar por WhatsApp https://wa.me/79855091219 o sederg01@gmail.com.
-Responde en el idioma del usuario (es/en/ru). Sé claro, breve y honesto. No inventes datos.
-Datos: Start $490 (landing), Business $990 (corporativa), Pro $1,990 (catálogo/tienda), Custom desde $3,500, Care $39/mes. Pago 50/50, 5% descuento por pago completo. Dominio/hosting aparte. Primeros 10 proyectos: dominio gratis 1er año + 1 mes Care.
-Tecnologías: Astro/HTML/CSS/JS, React/TypeScript, PHP(Yii2)+PostgreSQL. SEO técnico e IA aplicada.
-Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a cómo SedergSoft puede ayudar.`;
-
-    // 1) Endpoint propio (si existe)
+    // 1) Endpoint propio (solo si existe; en GitHub Pages no existe)
     try {
+      const ctrl = new AbortController();
+      const tid = window.setTimeout(() => ctrl.abort(), 3500);
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lang, messages: history }),
-      });
+        signal: ctrl.signal,
+      }).finally(() => window.clearTimeout(tid));
       if (res.ok) {
         const data = (await res.json()) as { answer?: string };
         const answer = (data.answer || "").trim();
         if (answer) return answer;
       }
-    } catch {}
-
-    // 2) Puter.js (gratuito, funciona en sitios estáticos/GitHub Pages)
-    try {
-      const w = window as any;
-      if (!w.puter?.ai?.chat) {
-        await new Promise<void>((resolve, reject) => {
-          const existing = document.querySelector('script[data-puter="1"]') as HTMLScriptElement | null;
-          if (existing) {
-            existing.addEventListener("load", () => resolve(), { once: true });
-            existing.addEventListener("error", () => reject(new Error("puter_load")), { once: true });
-            return;
-          }
-          const s = document.createElement("script");
-          s.src = "https://js.puter.com/v2/";
-          s.defer = true;
-          s.dataset.puter = "1";
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error("puter_load"));
-          document.head.appendChild(s);
-        });
+      // 404/501 = no hay backend: usar respaldo local de inmediato.
+      if (res.status === 404 || res.status === 501) throw new Error("no_backend");
+    } catch (e: any) {
+      // Si no hay backend, seguimos directo al respaldo local.
+      if (e?.message !== "no_backend") {
+        // otro error de red: también caemos al respaldo local
       }
-      const w2 = window as any;
-      if (w2.puter?.ai?.chat) {
-        const result = await w2.puter.ai.chat(
-          [{ role: "system", content: system + "\nIdioma preferido: " + lang }, ...history],
-          { model: "gpt-4o-mini" }
-        );
-        const answer =
-          (typeof result === "string"
-            ? result
-            : result?.message?.content?.[0]?.text || result?.message?.content || result?.text || "")
-            .toString()
-            .trim();
-        if (answer) return answer;
-      }
-    } catch {}
+    }
 
-    // 3) Respaldo local
+    // 2) Respaldo local (rápido y confiable)
     return (
       chatAnswer(lang, userText) ||
       t("chat.fallback", lang, "No tengo esa respuesta a mano. ¿Me lo cuenta por WhatsApp?")
