@@ -43,6 +43,7 @@
               localStorage.setItem(STORAGE_KEY, String(v));
               localStorage.setItem(STORAGE_TS, String(Date.now()));
             } catch (e) {}
+            try { window.dispatchEvent(new CustomEvent('sederg:currency', { detail: { rate: v } })); } catch (e) {}
             return rate;
           }
         } catch (e) {}
@@ -124,7 +125,7 @@
   function shouldSkip(node) {
     const p = node.parentElement;
     if (!p) return true;
-    if (p.closest('script,style,noscript')) return true;
+    if (p.closest('script,style,noscript,astro-island')) return true;
     if (p.closest('[data-price-usd]')) return true;
     if (p.isContentEditable) return true;
     return false;

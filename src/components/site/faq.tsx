@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +13,19 @@ const FAQ = faqData as Record<Lang, [string, string][]>;
 
 export default function Faq() {
   const lang = useLang();
-  const items = FAQ[lang] ?? FAQ.es;
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const bump = () => setTick((n) => n + 1);
+    window.addEventListener("sederg:currency", bump);
+    return () => window.removeEventListener("sederg:currency", bump);
+  }, []);
+
+  const raw = FAQ[lang] ?? FAQ.es;
+  const cur = (globalThis as any).window?.SEDERG_CURRENCY;
+  const items = (lang === "ru" && cur?.replacePricesInText)
+    ? raw.map(([q, a]) => [q, cur.replacePricesInText(a, "ru")] as [string, string])
+    : raw;
 
   return (
     <Accordion

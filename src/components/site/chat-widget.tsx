@@ -272,7 +272,12 @@ Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a 
                     : "mr-auto max-w-[90%] rounded-2xl rounded-bl-md border border-border bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-foreground shadow-sm"
                 }
                 // El conocimiento del asistente es local y de confianza (admite <b>).
-                dangerouslySetInnerHTML={{ __html: message.text.replace(/\n/g, "<br>") }}
+                dangerouslySetInnerHTML={{
+                  __html: ((lang === "ru" && (globalThis as any).window?.SEDERG_CURRENCY?.replacePricesInText)
+                    ? (globalThis as any).window.SEDERG_CURRENCY.replacePricesInText(message.text, "ru")
+                    : message.text
+                  ).replace(/\n/g, "<br>"),
+                }}
               />
             ))}
 
