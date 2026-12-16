@@ -105,7 +105,7 @@ Si preguntan algo fuera de web/software/negocio digital, redirige amablemente a 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "openai",
+          model: "openai-fast",
           messages: [{ role: "system", content: system }, ...history],
         }),
         signal: ctrl.signal,
