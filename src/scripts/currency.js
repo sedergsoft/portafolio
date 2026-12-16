@@ -173,7 +173,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach((node) => {
       if (!node.__priceOriginal) node.__priceOriginal = node.nodeValue;
-      node.nodeValue = (lang === 'ru') ? convertText(node.__priceOriginal, lang) : node.__priceOriginal;
+      node.nodeValue = (lang === 'ru') ? replacePricesInText(node.__priceOriginal, 'ru') : node.__priceOriginal;
     });
   }
 
