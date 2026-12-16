@@ -4,81 +4,148 @@ import LanguageSwitcher from "../components/site/language-switcher";
 import Faq from "../components/site/faq";
 import ContactForm from "../components/site/contact-form";
 import ChatWidget from "../components/site/chat-widget";
+import faqData from "../data/faq.json";
 
 const base = import.meta.env.BASE_URL;
 const logoMark = `${base}assets/logo-mark.svg`;
+
+const siteUrl = "https://sedergsoft.dev/";
+const faqEs = (faqData as Record<string, [string, string][]>).es ?? [];
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "SedergSoft · Software studio",
-  "description": "Diseño y desarrollo de sitios web llave en mano: landing pages, sitios corporativos, catálogos y tiendas en línea, con IA aplicada.",
-  "url": "https://sedergsoft.dev/",
-  "email": "sederg01@gmail.com",
-  "telephone": "+7 985 509-12-19",
-  "priceRange": "$490 - $3,500+ USD",
-  "areaServed": "Mundial",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "La Habana",
-    "addressCountry": "CU"
-  },
-  "sameAs": [
-    "https://github.com/sedergsoft",
-    "https://t.me/sederg",
-    "https://wa.me/79855091219"
-  ],
-  "knowsAbout": [
-    "Astro",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "PHP",
-    "Yii2",
-    "PostgreSQL",
-    "SEO técnico"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Servicios de desarrollo web",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Sitio web llave en mano"
-        },
-        "priceCurrency": "USD",
-        "price": "490"
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": siteUrl + "#business",
+      "name": "SedergSoft",
+      "alternateName": "SedergSoft · Software studio",
+      "description": "Estudio de desarrollo de software que diseña y construye sitios web llave en mano: landing pages, sitios corporativos, catálogos y tiendas en línea, con IA aplicada.",
+      "url": siteUrl,
+      "image": siteUrl + "assets/og-sederg.png",
+      "logo": siteUrl + "assets/logo-mark.svg",
+      "email": "sederg01@gmail.com",
+      "telephone": "+7-985-509-12-19",
+      "priceRange": "$490 - $3,500+ USD",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["es", "en", "ru"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "La Habana",
+        "addressCountry": "CU"
       },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Web corporativa a medida"
-        },
-        "priceCurrency": "USD",
-        "price": "990"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Catálogo o tienda en línea"
-        },
-        "priceCurrency": "USD",
-        "price": "1990"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Sistema a medida"
-        },
-        "priceCurrency": "USD",
-        "price": "3500"
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+7-985-509-12-19",
+          "email": "sederg01@gmail.com",
+          "availableLanguage": ["Spanish", "English", "Russian"],
+          "url": "https://wa.me/79855091219"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/sedergsoft",
+        "https://t.me/sederg",
+        "https://wa.me/79855091219"
+      ],
+      "knowsAbout": [
+        "Desarrollo web",
+        "Landing pages",
+        "Sitios corporativos",
+        "Tiendas en línea",
+        "SEO técnico",
+        "Astro",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PHP",
+        "Yii2",
+        "PostgreSQL",
+        "Integración de IA"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de desarrollo web",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Start",
+            "description": "Landing page profesional: 1 página, diseño a medida, responsive, formulario/WhatsApp, SEO base.",
+            "price": "490",
+            "priceCurrency": "USD",
+            "url": siteUrl + "#tarifas",
+            "itemOffered": { "@type": "Service", "name": "Landing page llave en mano", "serviceType": "Web development" }
+          },
+          {
+            "@type": "Offer",
+            "name": "Business",
+            "description": "Web corporativa a medida: hasta 5 secciones, SEO técnico, analítica, blog opcional.",
+            "price": "990",
+            "priceCurrency": "USD",
+            "url": siteUrl + "#tarifas",
+            "itemOffered": { "@type": "Service", "name": "Web corporativa a medida", "serviceType": "Web development" }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "description": "Catálogo o tienda en línea: hasta 30 productos, pagos/integraciones, panel de administración.",
+            "price": "1990",
+            "priceCurrency": "USD",
+            "url": siteUrl + "#tarifas",
+            "itemOffered": { "@type": "Service", "name": "Catálogo o tienda en línea", "serviceType": "E-commerce development" }
+          },
+          {
+            "@type": "Offer",
+            "name": "Custom",
+            "description": "Sistema a medida según alcance.",
+            "price": "3500",
+            "priceCurrency": "USD",
+            "url": siteUrl + "#tarifas",
+            "itemOffered": { "@type": "Service", "name": "Sistema a medida", "serviceType": "Custom software development" }
+          },
+          {
+            "@type": "Offer",
+            "name": "Care",
+            "description": "Cuidado mensual: hosting gestionado, cambios menores y soporte.",
+            "price": "39",
+            "priceCurrency": "USD",
+            "url": siteUrl + "#tarifas",
+            "itemOffered": { "@type": "Service", "name": "Mantenimiento web mensual", "serviceType": "Website maintenance" }
+          }
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "#website",
+      "url": siteUrl,
+      "name": "SedergSoft",
+      "description": "Sitios web llave en mano para negocios: diseño, desarrollo, SEO e IA aplicada.",
+      "inLanguage": ["es", "en", "ru"],
+      "publisher": { "@id": siteUrl + "#business" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": siteUrl + "#webpage",
+      "url": siteUrl,
+      "name": "Sitios web llave en mano | SedergSoft",
+      "description": "Diseño y desarrollo de sitios web llave en mano para negocios: landings, webs corporativas, catálogos y tiendas. Desde $490 USD.",
+      "isPartOf": { "@id": siteUrl + "#website" },
+      "about": { "@id": siteUrl + "#business" },
+      "inLanguage": "es",
+      "primaryImageOfPage": siteUrl + "assets/og-sederg.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": siteUrl + "#faq",
+      "mainEntity": faqEs.map(([q, a]) => ({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": { "@type": "Answer", "text": a }
+      }))
+    }
+  ]
 };
 ---
 

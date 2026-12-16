@@ -1,0 +1,41 @@
+# SedergSoft
+
+> SedergSoft is a software studio that designs and builds turnkey websites for businesses (landing pages, corporate sites, catalogs, and online stores), with optional AI assistants trained on business knowledge. Service is remote and worldwide.
+
+## Key facts
+- Name: SedergSoft (Software studio)
+- Website: https://sedergsoft.dev/
+- Primary language: Spanish (site also available in English and Russian; language can be selected manually)
+- Location: Havana, Cuba (serves clients worldwide remotely)
+- Contact: WhatsApp +7 985 509-12-19 (https://wa.me/79855091219) | Email sederg01@gmail.com | Telegram https://t.me/sederg
+- GitHub: https://github.com/sedergsoft
+
+## Services
+- Landing page / one-page website (Start)
+- Corporate website (Business)
+- Catalog / online store (Pro)
+- Custom systems / web applications (Custom)
+- Monthly care/maintenance (Care)
+
+## Pricing (USD, reference; final quote after brief)
+- Start: $490 (≈12h, 1 page, custom design, responsive, WhatsApp/form, basic SEO, delivery 3-5 days)
+- Business: $990 (≈25h, up to 5 sections, technical SEO, analytics, delivery 7-14 days)
+- Pro: $1,990 (≈50h, catalog/store up to ~30 products, integrations/admin panel, delivery 21-30 days)
+- Custom: from $3,500 (based on scope)
+- Care: $39/month (managed hosting, minor changes, support)
+- Payment: 50% to start + 50% on launch; 5% discount for 100% upfront. Domain/hosting billed separately unless agreed. First 10 projects: free domain first year + 1 month Care.
+
+## AI feature
+- Optional AI assistant for websites: answers common customer questions using the business's own information (services, prices, hours, policies). Human handoff to WhatsApp available. The on-site demo assistant is local (rule-based, no external AI API).
+
+## Technology
+- Fast static sites: Astro, HTML, CSS, JavaScript
+- Dynamic interfaces: React, TypeScript
+- Backend/panels: PHP (Yii2), PostgreSQL
+- Also: Tailwind CSS, technical SEO, structured data
+
+## Important pages
+- Home: https://sedergsoft.dev/
+- Privacy policy: https://sedergsoft.dev/privacidad/
+- Sitemap: https://sedergsoft.dev/sitemap-index.xml
+- Full LLM context: https://sedergsoft.dev/llms-full.txt

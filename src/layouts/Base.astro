@@ -35,20 +35,55 @@ const asset = (file: string) =>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="SedergSoft" />
+    <meta name="creator" content="SedergSoft" />
+    <meta name="publisher" content="SedergSoft" />
+    <meta name="application-name" content="SedergSoft" />
     <meta name="theme-color" content="#dc2626" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="keywords"
+      content="SedergSoft, desarrollo web, diseño web, sitios web llave en mano, landing page, web corporativa, tienda online, catálogo web, Astro, React, TypeScript, SEO técnico, IA para negocios, software a medida"
+    />
     <meta
       name="robots"
-      content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}
+      content={noindex
+        ? "noindex,follow"
+        : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"}
+    />
+    <meta
+      name="googlebot"
+      content={noindex
+        ? "noindex,follow"
+        : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"}
     />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="ru" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link
+      rel="sitemap"
+      type="application/xml"
+      title="Sitemap"
+      href={new URL(`${base}sitemap-index.xml`, site).toString()}
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs"
+      href={new URL(`${base}llms.txt`, site).toString()}
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
     <meta property="og:site_name" content="SedergSoft · Software studio" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={asset("/assets/og-sederg.png")} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -59,8 +94,10 @@ const asset = (file: string) =>
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={asset("/assets/og-sederg.png")} />
+    <meta name="twitter:image:alt" content="SedergSoft — Sitios web llave en mano desde $490 USD" />
 
     <link rel="icon" href={asset("/assets/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset("/assets/logo-mark.svg")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
